@@ -1,0 +1,16 @@
+# Exact FetchPush-v1 mapping from RL Zoo v2.7.0 hyperparams/tqc.yml.
+# The only recipe change is the environment key FetchPush-v1 -> FetchPush-v4.
+FetchPush-v4:
+  n_timesteps: !!float 1e6
+  policy: 'MultiInputPolicy'
+  buffer_size: 1000000
+  batch_size: 2048
+  gamma: 0.95
+  learning_rate: !!float 1e-3
+  tau: 0.05
+  replay_buffer_class: HerReplayBuffer
+  replay_buffer_kwargs: "dict(
+    goal_selection_strategy='future',
+    n_sampled_goal=4,
+  )"
+  policy_kwargs: "dict(net_arch=[512, 512, 512], n_critics=2)"

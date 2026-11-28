@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_cross_domain_latent_resolution_r30",
+  "status": "frozen_before_r30_development_regressions",
+  "method_reference": "projects/tfsn_consequence_value_iteration/R30_LATENT_RESOLUTION_METHOD_SPECIFICATION.md",
+  "method_reference_sha256": "bf089d0400d87640f07acd5a3f367108e066e72c7f827458934eae6b25ae87e0",
+  "method_revision": "tfsn_cross_domain_latent_resolution_r30",
+  "base_method_revision": "tfsn_frozen_antmaze_r74_cross_domain",
+  "claim_level": "exposed_development_revision_only",
+  "declared_deviations": [],
+  "oracle_inputs": [],
+  "rho_min": {
+    "estimator": "one_half_median_of_all_adjacent_primitive_goal_space_displacements_in_reward_free_preparation",
+    "movement_filter": null,
+    "zero_estimate_policy": "fail_without_fallback"
+  },
+  "hub_bank": "unchanged_one_recorded_node_per_occupied_landing_sigma_cell",
+  "hub_coverage": {
+    "landing_distribution": "isotropic_gaussian_centered_at_hub_with_covariance_sigma_squared_identity",
+    "integration": "spherical_radial_2D_cubature_offsets_plus_or_minus_sqrt_D_sigma_basis_vectors",
+    "integration_point_count": "twice_executor_goal_dimension",
+    "environment_specific_setting": null
+  },
+  "evidence_update": "every_primitive_goal_space_state",
+  "success_radius_read_by_planner": false,
+  "task_reward_used": false,
+  "native_ogbench_evaluation_panel_accessed": false,
+  "regressions": {
+    "pointmaze": {
+      "goals": 24,
+      "panels": ["original9", "disjoint15"]
+    },
+    "gymnasium_antmaze": {
+      "goals": 9
+    },
+    "ogbench_antmaze_large": {
+      "goal_source": "fresh_held_out_validation_rows",
+      "native_five_goals_sealed": true
+    }
+  }
+}

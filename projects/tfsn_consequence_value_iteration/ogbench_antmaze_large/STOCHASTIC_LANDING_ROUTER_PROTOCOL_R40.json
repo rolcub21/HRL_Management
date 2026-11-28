@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_explicit_unsupported_landing_r40",
+  "status": "frozen_after_R39_preflight_failure_and_before_R40_gate_outcomes",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision": "tfsn_ogbench_antmaze_large_explicit_unsupported_landing_r40",
+  "base_method_revision": "tfsn_ogbench_antmaze_large_stochastic_landing_router_r39",
+  "base_preparation_revision": "tfsn_frozen_r74_ogbench_antmaze_large_preparation_r23",
+  "claim_level": "post_sealed_explicit_unsupported_stochastic_router_development",
+  "declared_deviations": [
+    {
+      "name": "R39_negligible_truncation_contract_falsified",
+      "scope": "transition_representation",
+      "reason": "R39 remains failed; R40 explicitly assigns unsupported mass to an absorbing zero-value state instead of changing the observed threshold."
+    },
+    {
+      "name": "native_panel_already_accessed",
+      "scope": "evidence_status",
+      "reason": "R40 is post-sealed development and loads neither native task rows nor the sealed hidden-goal panel."
+    },
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The unchanged official CRL executor has 18 percent inverted ten-command chains versus the predeclared 5 percent screen."
+    },
+    {
+      "name": "component_mean_quadrature",
+      "scope": "consequence_integration",
+      "reason": "The frozen method uses weighted mixture-component-mean quadrature rather than within-component Gaussian integration."
+    }
+  ],
+  "oracle_inputs": [
+    "R38_direct_XY_outcomes_used_as_the_fixed_post_sealed_gate_comparison",
+    "maze_geometry_used_only_for_posthoc_progress_and_worst_bridge_diagnostics"
+  ],
+  "unsupported_endpoint_semantics": "explicit_absorbing_zero_value_state_conservative_not_true",
+  "inverted_landing_semantics": "separate_absorbing_dead_state_value_zero",
+  "renormalize_represented_mass": false,
+  "online_correction": "model_distribution_prior_weight_one_plus_similar_realized_endpoint_point_masses",
+  "model_prior_weight": 1.0,
+  "landing_alias_truncation_sigmas": 3.0,
+  "landing_alias_truncation_source": "shared/method_manifest.json:categories.global_computational.situation_density_truncation_sigmas",
+  "same_backup_scope": [
+    "supplied_goal",
+    "return",
+    "hub_reachability"
+  ],
+  "worst_bridge_diagnostic": {
+    "count": 20,
+    "ranking": "ensemble_mean_unsupported_mass_descending",
+    "geometry_role": "diagnostic_only_not_planner_or_training_input"
+  },
+  "pinned_inputs": {
+    "R39_transition_metadata": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/stochastic_landing_router_r39/transitions/metadata.json",
+      "sha256": "8f132a9135ecbadfec52b2ddc5a05f42728272d1007c1c21cbcfbc9467749961"
+    },
+    "R37_panel": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/long_route_paired_r37/panel.json",
+      "sha256": "1a7e0be0874d92f2834bcc4005fa868ae7d6a913b3c222937a22b05e753f8441"
+    },
+    "R38_direct_XY_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/direct_xy_command_r38/summary.json",
+      "sha256": "f95370f28c4d6ee4c3e5fcda2ad831081f7943f34ecf5cdd5bc12542f0c8ee83"
+    }
+  },
+  "execution": {
+    "tasks": 5,
+    "episodes_per_task": 5,
+    "primitive_steps_per_episode": 1000,
+    "fixed_command_duration": 100,
+    "commands_per_episode": 10,
+    "commands_per_episode_derivation": "1000 / 100",
+    "evaluation_seed": 37100000,
+    "success_radius_m_evaluator_only": 0.5,
+    "success_radius_read_by_planner": false,
+    "task_reward_used": false,
+    "environment_reward_consumed": false,
+    "task_gradient_updates": 0,
+    "online_correction_scope": "reset_every_physical_episode"
+  },
+  "gate": {
+    "direct_XY_success_count": 22,
+    "episodes": 25,
+    "direct_XY_success_rate": 0.88,
+    "direct_XY_progress_per_100_steps_m": 8.909379090728017,
+    "requirements": [
+      "R40_success_count_at_least_22_of_25",
+      "R40_geodesic_progress_per_100_steps_at_least_8p909379090728017",
+      "all_values_bounded_in_zero_one",
+      "starting_value_calibration_reported",
+      "selected_command_unsupported_mass_reported",
+      "selected_command_landing_calibration_reported"
+    ]
+  },
+  "native_task_rows_loaded_by_r40": false,
+  "sealed_hidden_goal_panel_loaded_by_r40": false
+}

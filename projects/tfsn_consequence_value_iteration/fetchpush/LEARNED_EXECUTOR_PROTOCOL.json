@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "protocol_id": "fetchpush_td3_her_chained_executor_r22",
+  "status": "frozen_before_executor_training",
+  "method_reference": "projects/tfsn_consequence_value_iteration/fetchpush/LEARNED_EXECUTOR_REFERENCE.md",
+  "method_reference_sha256": "740325771e2a48c3fa5c7d5237a79639410dc6644b7a69681e11c8ae8f553873",
+  "claim_level": "learned_executor_and_cross_domain_transfer_development_only",
+  "environment_contract": {
+    "environment": "FetchPush-v4",
+    "gymnasium_robotics_commit": "5fb0abd17eee741a903c52baddda77498c864209",
+    "stable_baselines3_version": "2.7.1",
+    "gymnasium_version": "1.1.1",
+    "torch_version": "2.8.0+cu128"
+  },
+  "implementation": {
+    "trainer_and_screen": "projects/tfsn_consequence_value_iteration/fetchpush/learned_executor.py",
+    "trainer_and_screen_sha256": "b6746a798e1b5a0e93347ea5a6ec739d6f90f8ad596a685f86045e940c39365f"
+  },
+  "execution_order": {
+    "fetch_training_may_run_in_parallel_with_antmaze_large_finetuning": true,
+    "terminal_antmaze_gate_required": false,
+    "antmaze_artifacts_are_fetch_inputs": false,
+    "scientific_dependency_on_antmaze": false,
+    "supersedes": "fetchpush_td3_her_chained_executor_r20",
+    "reason_for_revision": "parallel_execution_authorized_before_executor_training"
+  },
+  "artifacts": {
+    "root": "projects/tfsn_consequence_value_iteration/results/fetchpush/learned_executor_r22",
+    "screen_bank": "screen_bank/bank.npz",
+    "screen_bank_manifest": "screen_bank/manifest.json",
+    "executor_checkpoint": "training/final_model.zip",
+    "executor_record": "training/executor.json",
+    "screen_report": "screen/screen.json",
+    "gate": "screen/gate.json",
+    "training_attempt_directory": "training/attempts",
+    "training_lock": "training/train.lock"
+  },
+  "executor_training": {
+    "environment": "FetchPush-v4",
+    "algorithm": "stable_baselines3_TD3_with_HerReplayBuffer",
+    "training_seed": 20020001,
+    "environment_steps": 3000000,
+    "max_episode_steps": 100,
+    "policy": "MultiInputPolicy",
+    "learning_rate": 0.001,
+    "replay_buffer_size": 1000000,
+    "learning_starts": 10000,
+    "batch_size": 256,
+    "discount": 0.95,
+    "target_update_tau": 0.005,
+    "train_frequency_episodes": 1,
+    "gradient_steps": -1,
+    "action_noise_normal_sigma": 0.2,
+    "policy_delay": 2,
+    "target_policy_noise": 0.2,
+    "target_noise_clip": 0.5,
+    "policy_hidden_layers": [256, 256, 256],
+    "activation": "ReLU",
+    "her_sampled_goals": 4,
+    "her_goal_selection_strategy": "future",
+    "her_copy_info_dict": false,
+    "native_reward_type": "sparse_goal_achievement_minus_one_or_zero",
+    "policy_observation_keys": [
+      "observation",
+      "achieved_goal",
+      "desired_goal"
+    ],
+    "checkpoint_recovery_policy": "restart_from_scratch_after_interruption",
+    "attempt_accounting": "persist_each_attempt_environment_step_counter_and_sum_all_attempts_into_E",
+    "eligible_checkpoint": "final_3000000_steps_only",
+    "generic_goal_source": "unmodified_FetchPush_v4_native_reset_distribution",
+    "hindsight_goal_source": "future_achieved_goals_from_the_same_generic_training_episodes",
+    "generic_goal_achievement_signal_used": true,
+    "hindsight_relabelled_goal_achievement_signal_used": true,
+    "literal_no_reward_signal_claim": false,
+    "reward_free_with_respect_to_downstream_hidden_task": true,
+    "evaluation_goal_bank_accessed": false,
+    "hidden_task_reward_used": false
+  },
+  "chained_screen": {
+    "bank_status": "freeze_before_executor_training",
+    "physical_start_source": "independent_unmodified_FetchPush_v4_resets_saved_as_full_simulator_snapshots",
+    "chains": 256,
+    "commands_per_chain": 2,
+    "command_duration_primitive_steps": 100,
+    "screen_environment_steps": 51200,
+    "start_seed": 20021001,
+    "goal_seed": 20022001,
+    "goal_source": "independent_unmodified_FetchPush_v4_native_reset_goals",
+    "evaluation_goal_bank_accessed": false,
+    "success_radius_m": 0.05,
+    "minimum_first_command_contact_rate": 0.8,
+    "minimum_second_to_first_contact_rate_ratio": 1.0,
+    "maximum_catastrophic_chain_rate": 0.05,
+    "policy_actions_deterministic": true,
+    "lost_block_definition": {
+      "measurement": "achieved_goal_z_below_assigned_native_goal_plane",
+      "drop_m": 0.05,
+      "aggregation": "any_primitive_step_in_chain"
+    },
+    "stuck_against_gripper_definition": {
+      "requires_command_failure": true,
+      "terminal_contact_window_steps": 10,
+      "requires_contact_on_every_window_step": true,
+      "block_motion_measurement": "maximum_pairwise_euclidean_block_displacement_within_terminal_window",
+      "maximum_block_motion_over_window_m": 0.01
+    },
+    "reset_after_command_success": false,
+    "reset_after_command_failure": false,
+    "decision": "pass_final_checkpoint_or_stop; any_change_requires_new_protocol_revision"
+  },
+  "tfsn_handoff": {
+    "method_revision": "fetchpush_learned_td3_her_executor_transfer_r23",
+    "result_variant": "learned_td3_her_transfer_r23",
+    "gate_must_pass_before_preparation": true,
+    "reuse_scripted_r17_artifacts": false,
+    "preparation_commands": 36000,
+    "command_duration_primitive_steps": 100,
+    "preparation_environment_steps": 3600000,
+    "task_time_gradient_updates": 0
+  },
+  "comparison_budget": {
+    "planned_uninterrupted_executor_training_environment_steps": 3000000,
+    "actual_executor_training_environment_steps_symbol": "E",
+    "actual_executor_training_environment_steps_rule": "sum_every_environment_step_from_every_executor_training_attempt_including_interrupted_or_restarted_attempts",
+    "tfsn_preparation_environment_steps": 3600000,
+    "total_primary_environment_steps_if_no_restarts": 6600000,
+    "actual_total_primary_environment_steps_formula": "E + 3600000",
+    "executor_screen_environment_steps_reported_separately": 51200,
+    "mega_fetchpush_environment_steps_if_no_restarts": 6600000,
+    "mega_budget_rule": "same_actual_E_plus_3600000_primary_environment_steps_as_TF_SN",
+    "fetchpush_efficiency_claim_permitted": false,
+    "fetchpush_claim": "cross_domain_applicability_not_sample_efficiency"
+  },
+  "declared_deviations": [
+    "executor_uses_generic_goal_achievement_and_hindsight_relabelled_signals_but_never_the_downstream_hidden_task_reward",
+    "fetch_executor_training_may_run_in_parallel_with_the_scientifically_independent_antmaze_large_finetuning_run"
+  ],
+  "oracle_inputs": [],
+  "evaluation_goals_used_for_executor_training_or_screening": false,
+  "hidden_task_reward_used_for_executor_training_or_screening": false
+}

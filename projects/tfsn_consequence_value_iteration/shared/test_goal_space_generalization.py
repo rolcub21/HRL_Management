@@ -20,6 +20,9 @@ from .frozen_hub_method import (
     area_weights,
     empirical_reach_covariance,
     latent_hub_coverage,
+    latent_hub_coverage_torch,
+    isotropic_landing_cubature,
+    primitive_step_radius,
     route_similarity,
 )
 from .latent_detection import LatentRadiusPosterior, exact_support_diameter
@@ -114,6 +117,53 @@ class GoalSpaceGeneralizationTest(unittest.TestCase):
         coverage = latent_hub_coverage(posterior, node[representative])
         self.assertEqual(coverage.shape, (4,))
         self.assertTrue(np.isfinite(coverage).all())
+
+    def test_primitive_step_radius_has_no_movement_filter(self):
+        primitive = np.asarray(
+            [[[0.0, 0.0], [0.2, 0.0], [0.6, 0.0]]], np.float64
+        )
+        # Adjacent distances are 0.2 and 0.4, so half their median is 0.15.
+        self.assertAlmostEqual(primitive_step_radius(primitive), 0.15)
+        with self.assertRaisesRegex(ValueError, "not positive"):
+            primitive_step_radius(np.zeros((1, 3, 2), np.float64))
+
+    def test_landing_cubature_and_cpu_gpu_coverage_match(self):
+        support = np.asarray(
+            [[0.0, 0.0], [1.0, 0.0], [0.0, 1.0], [1.0, 1.0]],
+            np.float64,
+        )
+        posterior = LatentRadiusPosterior(support, rho_min=0.05)
+        offsets, weights = isotropic_landing_cubature(2, sigma=0.2)
+        np.testing.assert_allclose(weights.sum(), 1.0)
+        np.testing.assert_allclose(weights @ offsets, np.zeros(2), atol=1e-15)
+        covariance = np.einsum("n,ni,nj->ij", weights, offsets, offsets)
+        np.testing.assert_allclose(covariance, np.eye(2) * 0.2**2)
+        cpu = latent_hub_coverage(
+            posterior,
+            support,
+            landing_offsets=offsets,
+            landing_weights=weights,
+        )
+        torch_value = latent_hub_coverage_torch(
+            posterior,
+            support,
+            "cpu",
+            landing_offsets=offsets,
+            landing_weights=weights,
+        )
+        np.testing.assert_allclose(cpu, torch_value, atol=1e-12)
+
+    def test_historical_exact_point_coverage_is_unchanged(self):
+        support = np.asarray([[0.0, 0.0], [2.0, 0.0]], np.float64)
+        posterior = LatentRadiusPosterior(support, sigma=0.1)
+        historical = latent_hub_coverage(posterior, support)
+        explicit = latent_hub_coverage(
+            posterior,
+            support,
+            landing_offsets=np.zeros((1, 2)),
+            landing_weights=np.ones(1),
+        )
+        np.testing.assert_array_equal(historical, explicit)
 
     def test_three_dimensional_reach_representatives_and_query(self):
         rng = np.random.default_rng(41)

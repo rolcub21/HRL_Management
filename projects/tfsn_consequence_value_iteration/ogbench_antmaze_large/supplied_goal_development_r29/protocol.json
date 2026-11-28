@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_r74_ogbench_antmaze_large_supplied_goal_development_r29",
+  "status": "frozen_before_supplied_goal_development_evaluation",
+  "method_reference": "projects/tfsn_consequence_value_iteration/FROZEN_R74_METHOD_SPECIFICATION.md",
+  "method_reference_sha256": "32e1da229df4b2bf2e3c1c0a85411272766e0c50a0ed282a536212582fb54f69",
+  "method_revision": "tfsn_r74_ogbench_antmaze_large_supplied_goal_development_r29",
+  "base_preparation_revision": "tfsn_frozen_r74_ogbench_antmaze_large_preparation_r23",
+  "claim_level": "fresh_reward_free_support_supplied_goal_development_diagnostic",
+  "declared_deviations": [
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The frozen official CRL executor has 18% inverted ten-command chains versus the predeclared 5% screen; this limitation was frozen before TF-SN preparation."
+    },
+    {
+      "name": "latent_radius_revision_pending",
+      "scope": "hidden_goal_only",
+      "reason": "R23 measured landing sigma above the benchmark detection radius, invalidating the frozen rho_min=sigma assumption. This supplied-goal diagnostic does not instantiate or update the latent-radius posterior."
+    }
+  ],
+  "oracle_inputs": [],
+  "task_inputs": [
+    "supplied_goal_xy"
+  ],
+  "preparation_seed": 0,
+  "executor_checkpoint_sha256": "3c8cdfcae99399d70ff5de0407f5b641b6b7fc8cb4c9d33ce8edb1326de187cd",
+  "panel": {
+    "tasks": 5,
+    "episodes_per_task": 2,
+    "selection_seed": 29290000,
+    "selection_rule": "sample_without_replacement_ten_rows_from_held_out_validation_observations_then_pair_first_five_as_starts_and_last_five_as_goals_with_no_rejection_or_distance_filter",
+    "source": "audited_held_out_validation_achieved_states",
+    "validation_dataset_sha256": "e9a4126825faefb57c34c29f1ee423858dbc4b6f71d9a9846a8b8bdb908b44a1",
+    "native_ogbench_task_rows_loaded": false,
+    "native_ogbench_evaluation_goals_loaded": false
+  },
+  "execution": {
+    "primitive_steps_per_episode": 1000,
+    "fixed_command_duration": 100,
+    "commands_per_episode": 10,
+    "commands_per_episode_derivation": "1000 / 100",
+    "evaluation_seed": 29000000,
+    "success_radius_m_evaluator_only": 0.5,
+    "success_radius_read_by_planner": false,
+    "task_reward_used": false,
+    "environment_reward_consumed": false,
+    "task_gradient_updates": 0
+  },
+  "online_correction": {
+    "link_level": "R74_sigma_generalized_destination_arrival_correction",
+    "hub_route_level": "inactive_because_supplied_goal_evaluation_has_no_acquisition_hub_selection",
+    "return_route_level": "not_part_of_frozen_R74"
+  },
+  "diagnostics": {
+    "straight_line_wall_crossing": "post_hoc_only_and_never_visible_to_planner",
+    "performance_threshold": null
+  },
+  "native_evaluation_panel_accessed": false,
+  "confirmation_panel_accessed": false
+}

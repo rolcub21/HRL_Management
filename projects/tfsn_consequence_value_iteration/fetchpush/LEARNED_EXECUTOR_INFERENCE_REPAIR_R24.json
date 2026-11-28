@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "protocol_id": "fetchpush_td3_her_inference_loader_repair_r24",
+  "scope": "inference_deserialization_only",
+  "reason": "stable_baselines3_requires_an_environment_when_reconstructing_the_training_HerReplayBuffer_even_though_deterministic_prediction_only_uses_the_actor",
+  "parent_executor_protocol": "projects/tfsn_consequence_value_iteration/fetchpush/LEARNED_EXECUTOR_PROTOCOL.json",
+  "parent_executor_protocol_sha256": "207d2ba3fa65130a24e3ed9d3a32b5e908bf3e27a5028ad6e462ef1a7c4bf991",
+  "executor_record": "projects/tfsn_consequence_value_iteration/results/fetchpush/learned_executor_r22/training/executor.json",
+  "executor_record_sha256": "42437097daa3e837e0a9725cd62db34fc1a17c0969624d82f371e022426673ac",
+  "executor_checkpoint": "projects/tfsn_consequence_value_iteration/results/fetchpush/learned_executor_r22/training/final_model.zip",
+  "executor_checkpoint_sha256": "f7e5bdfaa9ef27453a7b423777331c36c2b29c0f6d90c9ee76418fc036f723c3",
+  "screen_bank": "projects/tfsn_consequence_value_iteration/results/fetchpush/learned_executor_r22/screen_bank/bank.npz",
+  "screen_bank_sha256": "457b0c16cf339ff27ec70eceaeead4548b3e22d3f4130abc070857fb0356ddd1",
+  "implementation": "projects/tfsn_consequence_value_iteration/fetchpush/learned_executor_inference.py",
+  "implementation_sha256": "65546448150d40ec60f395705488915d2a57ddb4bb666da86f892932abdddfae",
+  "repair": {
+    "saved_training_replay_buffer_class": "HerReplayBuffer",
+    "inference_only_replay_buffer_class": "DictReplayBuffer",
+    "inference_only_replay_buffer_size": 1,
+    "inference_only_replay_buffer_kwargs": {},
+    "actor_weights_modified": false,
+    "training_record_modified": false,
+    "checkpoint_modified": false,
+    "screen_bank_modified": false,
+    "screen_thresholds_modified": false
+  },
+  "equivalence_audit": {
+    "reference_loader": "TD3_load_with_real_FetchPush_environment_and_original_HerReplayBuffer",
+    "candidate_loader": "TD3_load_with_inference_only_DictReplayBuffer",
+    "reference_and_candidate_buffer_size": 1,
+    "require_exact_policy_state_dict": true,
+    "deterministic_action_reset_seed_start": 20023001,
+    "deterministic_action_reset_seed_count": 16,
+    "maximum_allowed_action_absolute_difference": 0.0,
+    "environment_steps": 0,
+    "evaluation_goal_bank_accessed": false,
+    "hidden_task_reward_used": false
+  },
+  "declared_deviations": [
+    "post_training_inference_loader_repair_required_after_the_original_screen_command_exposed_an_SB3_HER_deserialization_precondition"
+  ]
+}

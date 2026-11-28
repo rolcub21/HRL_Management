@@ -1,0 +1,85 @@
+{
+  "calibration_protocol": "/home/ai_diagnosis/HRL_Management/projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/outcome_executor_r24/SIGMA_CALIBRATION_PROTOCOL.json",
+  "calibration_protocol_sha256": "2c17d390ff18edce331fa5057decbaf6664105a45bd2d4aee81a2b4364457670",
+  "estimator": "direct_held_out_mixture_weighted_within_mode_endpoint_residual_radial_scale",
+  "held_out_bank": "/home/ai_diagnosis/HRL_Management/projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/executor/seed0/adaptive_reach_audit_r21/bank.npz",
+  "held_out_bank_sha256": "de6a043f037f8da8399859e20c7f33993e49c55362c960f6123b6fa38bcd147b",
+  "landing_sigma_m": 4.289968641915075,
+  "method_revision": "outcome_aligned_executor_r24_direct_reference_sigma_v2",
+  "mixture": {
+    "component_diagonal_variance_m2": [
+      [
+        130.49229603964707,
+        0.3045601177107206
+      ],
+      [
+        0.3854506002808331,
+        0.2914750710029931
+      ],
+      [
+        2.2180251032459335,
+        6.078125463977952
+      ],
+      [
+        89.06284845751146,
+        56.103414395401295
+      ],
+      [
+        212.31155598157076,
+        0.8203526607641684
+      ]
+    ],
+    "component_mean_residual_xy_m": [
+      [
+        -4.968521453572394,
+        0.028160823409154708
+      ],
+      [
+        -0.0056499464934089425,
+        0.12899316704363448
+      ],
+      [
+        0.13799618643380177,
+        0.583313745354415
+      ],
+      [
+        1.7075974412911603,
+        -0.431464491398106
+      ],
+      [
+        5.933303879887568,
+        -6.7792551655782916
+      ]
+    ],
+    "component_radial_scale_m": [
+      8.086929459237226,
+      0.5817755887298066,
+      2.0366824209021748,
+      8.519573429841213,
+      10.323078722995746
+    ],
+    "component_weight": [
+      0.10531205889652843,
+      0.3496180855426974,
+      0.2334890278805868,
+      0.2534498956820556,
+      0.05813093199813167
+    ],
+    "converged": true,
+    "iterations": 88,
+    "landing_sigma_m": 4.289968641915075,
+    "lower_bound": -5.134052861589131
+  },
+  "native_evaluation_panel_accessed": false,
+  "passed": true,
+  "protocol": "/home/ai_diagnosis/HRL_Management/projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/outcome_executor_r24/protocol.json",
+  "protocol_id": "tfsn_ogbench_antmaze_large_outcome_aligned_executor_r24_v2",
+  "protocol_sha256": "40b6e475a4cf4ad07fcf0543cd67dc171cce73a4f419a01820d1c962079d7ae0",
+  "residual_rows": 1000,
+  "schema_version": 1,
+  "source": "/home/ai_diagnosis/HRL_Management/projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/outcome_executor_r24/artifacts/reference_executor_endpoint_residuals.npz",
+  "source_executor": "official_OGBench_CRL_1M_seed0",
+  "source_executor_checkpoint_sha256": "3c8cdfcae99399d70ff5de0407f5b641b6b7fc8cb4c9d33ce8edb1326de187cd",
+  "source_sha256": "c6b7f7530a374259533a96dee98c436779c6852fbc488fe308e303fed0ff3193",
+  "task_reward_used": false
+}

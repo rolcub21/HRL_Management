@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_official_crl_tau50_audit_r26_v1",
+  "status": "frozen_before_counterfactual_audit_execution",
+  "parent_development_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/DEVELOPMENT_PROTOCOL.json",
+  "parent_development_protocol_sha256": "67b7b63f4fa75c7aa7469ef4ed7d776409a31b60192c6c809e58c7437a2f3919",
+  "claim_level": "executor_only_counterfactual_command_duration_audit_no_tfsn_method_or_native_task_verdict",
+  "source_executor": {
+    "algorithm": "official_OGBench_CRL",
+    "checkpoint_sha256": "3c8cdfcae99399d70ff5de0407f5b641b6b7fc8cb4c9d33ce8edb1326de187cd",
+    "offline_training_steps": 1000000,
+    "training_seed": 0
+  },
+  "audit_contract": {
+    "command_duration_primitive_steps": 50,
+    "physical_episode_primitive_steps": 1000,
+    "commands_per_chain": 20,
+    "control_timestep_seconds": 0.1,
+    "command_duration_seconds": 5.0,
+    "fresh_reset_chains": "all_complete_held_out_validation_trajectories",
+    "candidate_commands": "every_exact_50_step_source_endpoint_transition_in_the_complete_held_out_validation_dataset",
+    "selection_at_each_handoff": "nearest_candidate_source_to_the_actual_current_native_observation",
+    "source_metric": "euclidean_after_per_coordinate_standardization_by_the_complete_candidate_source_bank_with_constant_coordinates_removed",
+    "executor_goal": "copy_actual_command_start_native_observation_and_replace_only_xy_with_the_selected_recorded_endpoint_xy",
+    "distance_cutoffs_m": [],
+    "fixed_metric_distance_band": null,
+    "reset_after_command_failure": false,
+    "reset_after_command_success": false,
+    "policy_temperature": 0.0,
+    "task_reward_used": false,
+    "native_task_rows_accessed": false,
+    "native_task_goals_accessed": false
+  },
+  "counterfactual_contract_comparison": {
+    "status": "audit_only_not_a_method_revision",
+    "parent_tau100_audit_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_ADAPTIVE_REACH_AUDIT_PROTOCOL.json",
+    "parent_tau100_audit_protocol_sha256": "a0c4bb6da28db7ec88edc2c69e7b16ea70cf2a04350ece6e7cf340e8bc62831d",
+    "parent_tau100_audit_report": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/executor/seed0/adaptive_reach_audit_r21/audit.json",
+    "parent_tau100_audit_report_sha256": "acf3ae1f6703303e01bf2b0148148a42815b67438a981a5c6d2d12632c6fedf1",
+    "changed_quantity": "command_duration_partition_only",
+    "unchanged_total_physical_episode_primitive_steps": 1000,
+    "primary_comparison_metrics": [
+      "chain_inversion_rate",
+      "chain_contact_rate",
+      "command_contact_rate"
+    ],
+    "secondary_comparison_metrics": [
+      "mean_displacement_m",
+      "positive_progress_rate",
+      "endpoint_error_m"
+    ],
+    "automatic_adoption_verdict_reason": "the_method_has_no_predeclared_numeric_tradeoff_between_chain_inversion_and_contact;_report_both_without_inventing_one"
+  },
+  "physical_time_provenance": {
+    "mujoco_physics_timestep_seconds": 0.02,
+    "frame_skip": 5,
+    "derived_control_timestep_seconds": 0.1,
+    "ogbench_ant_source": "/home/ai_diagnosis/SG/sn/third_party/ogbench-e344-v1.2.1/ogbench/locomaze/ant.py",
+    "ogbench_ant_source_sha256": "ebe45ff724ecf5e35e643e339cd7c1d6315e49f8f0f8f96d516fd1130fd1e363",
+    "ogbench_ant_xml": "/home/ai_diagnosis/SG/sn/third_party/ogbench-e344-v1.2.1/ogbench/locomaze/assets/ant.xml",
+    "ogbench_ant_xml_sha256": "daea13ccff56dd5daf906acfad7d78682e58a870555d17c92912a2e4527d14f3",
+    "runtime_check_required": true
+  },
+  "decision": {
+    "maximum_chain_inversion_rate": 0.05,
+    "threshold_role": "existing_executor_gate_reported_for_context_not_an_automatic_tau50_adoption_rule",
+    "pass": "report_tau50_metrics_beside_tau100_then_decide_whether_a_cross_domain_physical_time_method_revision_is_warranted",
+    "fail": "retain_tau100_and_do_not_rebuild_preparation_for_tau50",
+    "command_quality_metrics": [
+      "contact_rate_at_evaluator_radius",
+      "chain_contact_rate",
+      "positive_progress_rate",
+      "endpoint_error",
+      "displacement",
+      "source_match_standardized_distance"
+    ]
+  },
+  "declared_deviations": [
+    "command_duration_changes_from_100_to_50_primitive_steps_for_this_executor_only_counterfactual",
+    "commands_per_chain_changes_from_10_to_20_so_total_physical_steps_remain_exactly_1000",
+    "candidate_endpoints_are_rederived_as_exact_50_step_held_out_transitions",
+    "this_does_not_change_the_frozen_TF_SN_method_or_authorize_tau50_preparation"
+  ],
+  "oracle_inputs": [],
+  "native_evaluation_panel_accessed": false,
+  "task_reward_used": false
+}

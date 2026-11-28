@@ -21,6 +21,7 @@ R21_ROOT="$ROOT/projects/tfsn_consequence_value_iteration/results/ogbench_antmaz
 R21_BANK="$R21_ROOT/bank.npz"
 R21_BANK_META="$R21_ROOT/bank.json"
 OUTPUT="$ROOT/projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r22_e549_executor/seed42"
+FAILURE_DIAGNOSIS="$OUTPUT/failure_diagnosis.json"
 CHECKPOINTS="$OUTPUT/checkpoints"
 CHECKPOINT_NAME="GoalOGBenchAntMazeLargeChained_model"
 E549_ROOT="$ROOT/projects/antmaze_executor_recovery/experiments/549_antmaze_chained_sac_executor"
@@ -45,7 +46,8 @@ compile() {
   "$STATIC_PYTHON" -m json.tool "$PROTOCOL" >/dev/null
   "$STATIC_PYTHON" -m py_compile \
     "$HERE/prepare_bank.py" "$HERE/environment.py" "$HERE/train.py" \
-    "$HERE/verify.py" "$HERE/audit.py" "$HERE/test_r22.py"
+    "$HERE/verify.py" "$HERE/audit.py" "$HERE/diagnose_failure.py" \
+    "$HERE/test_r22.py"
   bash -n "$HERE/run.sh"
   PYTHONPATH="$VENDOR:$ROOT${PYTHONPATH:+:$PYTHONPATH}" \
     "$STATIC_PYTHON" -m unittest \
@@ -123,6 +125,18 @@ audit_target() {
     --device "$DEVICE"
 }
 
+diagnose_failure() {
+  for steps in 1000000 2000000 5000000; do
+    [[ -f "$OUTPUT/audit_${steps}_steps.json" ]] || {
+      echo "Audit all frozen R22 checkpoints before diagnosing failure." >&2
+      exit 2
+    }
+  done
+  "$PYTHON_BIN" -m projects.tfsn_consequence_value_iteration.ogbench_antmaze_large.e549_executor_r22.diagnose_failure \
+    --protocol "$PROTOCOL" --official-report "$R21_ROOT/audit.json" \
+    --bank "$R21_BANK" --r22-root "$OUTPUT" --output "$FAILURE_DIAGNOSIS"
+}
+
 case "$MODE" in
   prepare) prepare ;;
   verify) verify ;;
@@ -142,8 +156,9 @@ case "$MODE" in
     train_target 5000000 "$(checkpoint_path 2000000)"
     ;;
   audit-5m) audit_target 5000000 ;;
+  diagnose-failure) diagnose_failure ;;
   *)
-    echo "Usage: $0 {prepare|verify|source-diff|train-1m|audit-1m|resume-2m|audit-2m|resume-5m|audit-5m}" >&2
+    echo "Usage: $0 {prepare|verify|source-diff|train-1m|audit-1m|resume-2m|audit-2m|resume-5m|audit-5m|diagnose-failure}" >&2
     exit 2
     ;;
 esac

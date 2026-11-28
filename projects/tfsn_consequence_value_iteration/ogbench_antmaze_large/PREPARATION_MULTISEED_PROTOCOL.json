@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_frozen_latent_resolution_r30_v1_ogbench_antmaze_large_multiseed_preparation",
+  "status": "frozen_before_preparation_seeds_1_and_2",
+  "inherits": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/PREPARATION_PROTOCOL.json",
+  "inherits_sha256": "2eafe966e1bf22138d829a0fabc17566430abe451069d74453142940f1c7e85a",
+  "method_reference": "projects/tfsn_consequence_value_iteration/FROZEN_R30_LATENT_RESOLUTION_METHOD_SPECIFICATION.md",
+  "method_reference_sha256": "f51c5442d4c5cb808ec380bfcb143b8b025cf6f4d110b68f91964645a4db3d64",
+  "method_revision": "tfsn_frozen_latent_resolution_r30_v1_ogbench_antmaze_large_preparation",
+  "claim_level": "reward_free_ogbench_antmaze_large_independent_multiseed_preparation",
+  "preparation_seeds": [1, 2],
+  "seed_derivation": "every_existing_seed0_stream_seed_plus_preparation_seed_preserving_seed0_exactly",
+  "aligned_collection_controller": "unchanged_frozen_R74_controller_declared_by_the_frozen_R30_specification",
+  "native_evaluation_panel_accessed": false,
+  "confirmation_panel_accessed": false,
+  "task_reward_used": false,
+  "environment_reward_consumed": false,
+  "oracle_inputs": []
+}

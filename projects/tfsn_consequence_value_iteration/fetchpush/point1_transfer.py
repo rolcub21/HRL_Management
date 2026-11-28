@@ -83,6 +83,46 @@ METHOD_REFERENCE = HERE / "METHOD_REFERENCE.md"
 RESULT_ROOT = ROOT / "projects/tfsn_consequence_value_iteration/results/fetchpush"
 METHOD_REVISION = "fetchpush_executor_goal_space_transfer_r17"
 TASK = get_task("push")
+RESULT_VARIANT = "point1_transfer_r17"
+EXECUTOR_FACTORY = make_executor
+EXECUTOR_BINDING = None
+
+
+def configure_external_transfer(
+    *, protocol_value, method_reference, method_revision, result_variant,
+    executor_factory, executor_binding,
+):
+    """Bind a separately versioned executor without rewriting the R17 runner.
+
+    The caller must use a new result variant.  This keeps the scripted R17
+    evidence immutable while allowing a gate-passed learned executor to reuse
+    the domain-independent preparation implementation.
+    """
+
+    global PROTOCOL, METHOD_REFERENCE, METHOD_REVISION, RESULT_VARIANT
+    global EXECUTOR_FACTORY, EXECUTOR_BINDING
+    if str(result_variant) == "point1_transfer_r17":
+        raise ValueError("an external executor may not overwrite scripted R17")
+    binding = dict(executor_binding)
+    required = {
+        "executor_type", "executor_checkpoint", "executor_checkpoint_sha256",
+        "executor_training_environment_steps", "executor_training_gradient_updates",
+        "final_checkpoint_training_environment_steps",
+        "screen_environment_steps", "gate", "gate_sha256",
+    }
+    missing = sorted(required.difference(binding))
+    if missing:
+        raise ValueError(f"external executor binding is incomplete: {missing}")
+    PROTOCOL = dict(protocol_value)
+    METHOD_REFERENCE = Path(method_reference).resolve()
+    METHOD_REVISION = str(method_revision)
+    RESULT_VARIANT = str(result_variant)
+    EXECUTOR_FACTORY = executor_factory
+    EXECUTOR_BINDING = binding
+
+
+def executor_instance():
+    return EXECUTOR_FACTORY(TASK)
 
 
 def sha256(path):
@@ -163,7 +203,7 @@ def paths(profile):
     # Keep superseded smoke artifacts intact for auditability.  The v2 smoke
     # has enough distinct pushes to estimate a nondegenerate landing scale.
     profile_directory = "smoke_v2" if profile == "smoke" else profile
-    root = RESULT_ROOT / f"point1_transfer_r17/{profile_directory}"
+    root = RESULT_ROOT / f"{RESULT_VARIANT}/{profile_directory}"
     return {
         "root": root,
         "bootstrap": root / "collection/bootstrap",
@@ -255,7 +295,7 @@ def collect_bootstrap(profile):
     output.mkdir(parents=True, exist_ok=True)
     pool = _bootstrap_reset_coordinates(bootstrap_tasks, commands).tolist()
     env = make_env(TASK, int(PROTOCOL["episode_primitive_steps"]))
-    executor = make_executor(TASK)
+    executor = executor_instance()
     horizon = int(PROTOCOL["derived_command_horizon"])
     started = time.time()
     try:
@@ -308,7 +348,8 @@ def collect_bootstrap(profile):
 
 
 def common_report(profile, phase):
-    deviations = (
+    deviations = list(PROTOCOL.get("declared_deviations", []))
+    deviations.extend(
         [
             "smoke_only_160_command_preparation_instead_of_36000",
             "smoke_only_20_training_epochs_instead_of_200",
@@ -341,6 +382,7 @@ def common_report(profile, phase):
         "environment_reward_consumed": False,
         "task_gradient_updates": 0,
         "confirmation_panel_accessed": False,
+        "executor_binding": copy.deepcopy(EXECUTOR_BINDING),
     }
 
 
@@ -479,6 +521,7 @@ def train_model(profile, phases, output, device, label, density_sigma=None):
         "task_reward_used": False,
         "hidden_goals_used": False,
         "oracle_inputs": [],
+        "executor_binding": copy.deepcopy(EXECUTOR_BINDING),
     }
     atomic_torch(checkpoint, payload)
     model = FactorizedConsequenceEnsemble(checkpoint, device)
@@ -587,6 +630,16 @@ def load_runtime(profile, stage, device):
     runtime = root["draft_runtime"] if stage == "draft" else root["runtime"]
     metrics = json.loads((models / "factorized_consequence_metrics.json").read_text())
     meta = json.loads((runtime / "runtime.json").read_text())
+    if EXECUTOR_BINDING is not None:
+        expected = EXECUTOR_BINDING["executor_checkpoint_sha256"]
+        if metrics.get("executor_binding", {}).get(
+            "executor_checkpoint_sha256"
+        ) != expected:
+            raise RuntimeError("consequence model belongs to another executor")
+        if meta.get("executor_binding", {}).get(
+            "executor_checkpoint_sha256"
+        ) != expected:
+            raise RuntimeError("runtime belongs to another executor")
     graph = RecordedRoadmap.load(meta["graph"])
     with np.load(runtime / "reach_candidates.npz", allow_pickle=False) as stored:
         landmarks = stored["landmark_index"]
@@ -619,7 +672,7 @@ def collect_alignment(profile, device):
     roots = paths(profile)
     planner = load_runtime(profile, "draft", device)
     env = make_env(TASK, int(PROTOCOL["episode_primitive_steps"]))
-    executor = make_executor(TASK)
+    executor = executor_instance()
     horizon = int(PROTOCOL["derived_command_horizon"])
     support = np.unique(planner.graph.nodes[:, :2], axis=0)
     try:
@@ -741,13 +794,118 @@ def freeze_goals(profile, count):
     return value
 
 
+def acquisition_summary(rows, episodes):
+    """Derive cumulative acquisition and end-to-end curves from saved rows."""
+
+    episodes = int(episodes)
+    if episodes < 1:
+        raise ValueError("episodes must be positive")
+    if not rows:
+        raise ValueError("at least one evaluation row is required")
+    acquisition = []
+    end_to_end = []
+    for episode in range(episodes):
+        acquired = sum(
+            row.get("first_contact_episode") is not None
+            and int(row["first_contact_episode"]) <= episode
+            for row in rows
+        )
+        successes = sum(bool(row["successes"][episode]) for row in rows)
+        acquisition.append({
+            "episode": episode + 1,
+            "acquired_goals": int(acquired),
+            "acquisition_rate": float(acquired / len(rows)),
+        })
+        end_to_end.append({
+            "episode": episode + 1,
+            "successful_goals": int(successes),
+            "success_rate": float(successes / len(rows)),
+        })
+    return {
+        "acquisition_by_episode": acquisition,
+        "end_to_end_by_episode": end_to_end,
+        "mean_end_to_end_success": float(np.mean([
+            success
+            for row in rows
+            for success in row["successes"]
+        ])),
+    }
+
+
+def executor_budget_report():
+    """Keep executor training distinct from TF-SN reward-free preparation."""
+
+    if EXECUTOR_BINDING is not None:
+        training = int(EXECUTOR_BINDING["executor_training_environment_steps"])
+        preparation = int(
+            PROTOCOL["preparation_commands_full"]
+            * PROTOCOL["fixed_command_duration"]
+        )
+        return {
+            "executor_type": EXECUTOR_BINDING["executor_type"],
+            "executor_checkpoint": EXECUTOR_BINDING["executor_checkpoint"],
+            "executor_checkpoint_sha256": EXECUTOR_BINDING[
+                "executor_checkpoint_sha256"
+            ],
+            "executor_training_environment_steps": training,
+            "executor_training_environment_steps_symbol": "E",
+            "executor_training_environment_steps_include_all_attempts": True,
+            "final_checkpoint_training_environment_steps": int(
+                EXECUTOR_BINDING["final_checkpoint_training_environment_steps"]
+            ),
+            "executor_gradient_updates": int(
+                EXECUTOR_BINDING["executor_training_gradient_updates"]
+            ),
+            "tfsn_preparation_commands": int(
+                PROTOCOL["preparation_commands_full"]
+            ),
+            "tfsn_preparation_environment_steps": preparation,
+            "tfsn_preparation_reward_free_with_respect_to_hidden_task": True,
+            "task_time_gradient_updates": 0,
+            "total_pre_task_training_and_preparation_environment_steps": (
+                training + preparation
+            ),
+            "mega_matching_primary_environment_steps": training + preparation,
+            "executor_gate": EXECUTOR_BINDING["gate"],
+            "executor_gate_sha256": EXECUTOR_BINDING["gate_sha256"],
+            "executor_screen_environment_steps": int(
+                EXECUTOR_BINDING["screen_environment_steps"]
+            ),
+            "comparison_budget_expression": (
+                "executor training + 3.6M downstream-hidden-task-reward-free "
+                "TF-SN preparation + 0 task-time updates"
+            ),
+            "fetchpush_efficiency_claim_permitted": False,
+            "screening_interaction_reported_separately": True,
+        }
+    return {
+        "executor_type": "fixed_goal_blind_staged_push_controller",
+        "executor_training_environment_steps": 0,
+        "executor_gradient_updates": 0,
+        "executor_learned_parameters": 0,
+        "comparison_table_label": "scripted controller (0 learned steps)",
+        "qualification": (
+            "the executor is hand-designed rather than learned; its manual "
+            "controller prior must not be described as an equally trained policy"
+        ),
+        "tfsn_preparation_commands": int(
+            PROTOCOL["preparation_commands_full"]
+        ),
+        "tfsn_preparation_environment_steps": int(
+            PROTOCOL["preparation_commands_full"]
+            * PROTOCOL["fixed_command_duration"]
+        ),
+        "tfsn_preparation_reward_free": True,
+    }
+
+
 def evaluate(profile, device, smoke=False):
     planner = load_runtime(profile, "final", device)
     count = 1 if smoke else int(PROTOCOL["development_goal_count"])
     episodes = 2 if smoke else int(PROTOCOL["development_episodes_per_goal"])
     bank = freeze_goals(profile, count)
     env = make_env(TASK, int(PROTOCOL["episode_primitive_steps"]))
-    executor = make_executor(TASK)
+    executor = executor_instance()
     rows = []
     try:
         for goal_index, raw_goal in enumerate(bank["goals_xyz"]):
@@ -818,10 +976,130 @@ def evaluate(profile, device, smoke=False):
         "pooled_task_mean_conditional_return": (
             float(np.mean(returns)) if returns else None
         ),
+        **acquisition_summary(rows, episodes),
+        "executor_budget": executor_budget_report(),
         "rows": rows,
         "success_radius_role": "evaluator_only",
     }
     atomic_json(paths(profile)["evaluation"] / "summary.json", report)
+    print(json.dumps(report, indent=2))
+    return report
+
+
+def summarize_existing(profile):
+    """Analyze an existing evaluation without rerunning the environment."""
+
+    source = paths(profile)["evaluation"] / "summary.json"
+    if not source.is_file():
+        raise FileNotFoundError(f"missing FetchPush evaluation: {source}")
+    saved = json.loads(source.read_text())
+    rows = saved["rows"]
+    episodes = int(saved["episodes_per_goal"])
+    report = {
+        **common_report(profile, "existing_development_result_analysis"),
+        "claim_level": "derived_development_result_analysis_only",
+        "source_summary": str(source.resolve()),
+        "source_summary_sha256": sha256(source),
+        **acquisition_summary(rows, episodes),
+        "executor_budget": executor_budget_report(),
+    }
+    output = paths(profile)["evaluation"] / "acquisition_and_budget.json"
+    atomic_json(output, report)
+    print(json.dumps(report, indent=2))
+    return report
+
+
+def evaluate_supplied_goal4(profile, device):
+    """Diagnose the sole hidden-goal miss with its goal supplied to TF-SN."""
+
+    goal_index = 4
+    planner = load_runtime(profile, "final", device)
+    bank = freeze_goals(profile, int(PROTOCOL["development_goal_count"]))
+    goal = np.asarray(bank["goals_xyz"][goal_index], np.float64)
+    episodes = int(PROTOCOL["development_episodes_per_goal"])
+    horizon = int(PROTOCOL["derived_command_horizon"])
+    env = make_env(TASK, int(PROTOCOL["episode_primitive_steps"]))
+    executor = executor_instance()
+    planner.reset_task_memory()
+    fields = SuppliedGoalField(planner.sigma, goal[:2])
+    rows = []
+    try:
+        for episode in range(episodes):
+            observation = _reset(
+                env,
+                int(PROTOCOL["development_reset_seed"])
+                + goal_index * 10_000 + episode,
+            )
+            set_hidden_goal(env, goal)
+            hide_native_target(env)
+            planner.begin_episode()
+            success = False
+            commands = []
+            best_distance = float("inf")
+            for command_index in range(horizon):
+                state, start_xy, _view = state_from_observation(observation)
+                command, diagnostic = planner.choose(
+                    state, command_index, fields
+                )
+                primitive, path_xy, rewards = _execute(
+                    env, executor, command, hidden_goal=goal
+                )
+                observation = env.unwrapped._get_obs()
+                endpoint = primitive[-1]
+                planner.observe_transition(state, command, endpoint)
+                planner.observe_passage(path_xy, rewards)
+                distance = np.linalg.norm(path_xy - goal[None, :2], axis=1)
+                best_distance = min(best_distance, float(distance.min()))
+                success = success or bool(np.any(rewards > 0))
+                commands.append({
+                    "command_index": int(command_index),
+                    "start_xy": start_xy.astype(float).tolist(),
+                    "command_xy": np.asarray(command, float).tolist(),
+                    "endpoint_xy": endpoint[:2].astype(float).tolist(),
+                    "best_goal_distance_m": float(distance.min()),
+                    "contact": bool(np.any(rewards > 0)),
+                    "predicted_value": (
+                        None if diagnostic.get("selected_value") is None
+                        else float(diagnostic["selected_value"])
+                    ),
+                })
+            planner.end_episode(success, endpoint[:2])
+            row = {
+                "episode": episode + 1,
+                "success": bool(success),
+                "best_goal_distance_m": float(best_distance),
+                "commands": commands,
+            }
+            rows.append(row)
+            print(json.dumps(row), flush=True)
+    finally:
+        env.close()
+    report = {
+        **common_report(profile, "supplied_goal4_component_diagnostic"),
+        "claim_level": "supplied_goal_component_diagnostic_only",
+        "declared_deviations": [
+            "development_goal_4_is_supplied_to_the_planner"
+        ],
+        "oracle_inputs": ["development_goal_4_xy"],
+        "hidden_goals_accessed": True,
+        "hidden_goal_visible_to_planner": True,
+        "hidden_goal_visible_to_executor": False,
+        "goal_index": goal_index,
+        "goal_xyz": goal.tolist(),
+        "episodes": episodes,
+        "commands_per_episode": horizon,
+        "successful_episodes": int(sum(row["success"] for row in rows)),
+        "success_rate": float(np.mean([row["success"] for row in rows])),
+        "best_goal_distance_m": float(min(
+            row["best_goal_distance_m"] for row in rows
+        )),
+        "planner_diagnostics": planner.diagnostics(),
+        "executor_budget": executor_budget_report(),
+        "rows": rows,
+        "success_radius_role": "evaluator_only",
+    }
+    output = paths(profile)["evaluation"] / "supplied_goal4.json"
+    atomic_json(output, report)
     print(json.dumps(report, indent=2))
     return report
 
@@ -860,7 +1138,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "command",
-        choices=("audit", "freeze-goals", "prepare", "evaluate", "smoke"),
+        choices=(
+            "audit", "freeze-goals", "prepare", "evaluate", "smoke",
+            "summarize-existing", "evaluate-supplied-goal4",
+        ),
     )
     parser.add_argument("--profile", choices=("smoke", "full"), default="smoke")
     parser.add_argument("--device", default="cpu")
@@ -877,6 +1158,10 @@ def main():
         prepare(args.profile, args.device)
     elif args.command == "evaluate":
         evaluate(args.profile, args.device)
+    elif args.command == "summarize-existing":
+        summarize_existing(args.profile)
+    elif args.command == "evaluate-supplied-goal4":
+        evaluate_supplied_goal4(args.profile, args.device)
     else:
         audit()
         prepare("smoke", args.device)

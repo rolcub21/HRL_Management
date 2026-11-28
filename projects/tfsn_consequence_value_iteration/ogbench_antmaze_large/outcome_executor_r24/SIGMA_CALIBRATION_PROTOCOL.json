@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_r24_direct_reference_sigma_v1",
+  "status": "frozen_before_direct_reference_executor_residual_measurement",
+  "claim_level": "executor_only_reference_scale_calibration_no_TF_SN_or_native_task_verdict",
+  "parent_r24_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/outcome_executor_r24/protocol.json",
+  "parent_r24_protocol_sha256": "40b6e475a4cf4ad07fcf0543cd67dc171cce73a4f419a01820d1c962079d7ae0",
+  "reference_executor": {
+    "name": "official_OGBench_CRL_1M_seed0",
+    "record": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/executor/seed0/executor.json",
+    "record_sha256": "4d7e0cc9ffb929ac5a81d331f9f352d8ef180af59e102b4be2e5020a16b5dfe2",
+    "checkpoint_sha256": "3c8cdfcae99399d70ff5de0407f5b641b6b7fc8cb4c9d33ce8edb1326de187cd",
+    "policy_temperature": 0.0
+  },
+  "calibration_bank": {
+    "selection": "the_preexisting_complete_frozen_R21_adaptive_empirical_reach_bank_and_its_predeclared_nearest_source_reselection_rule",
+    "bank": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/executor/seed0/adaptive_reach_audit_r21/bank.npz",
+    "bank_sha256": "de6a043f037f8da8399859e20c7f33993e49c55362c960f6123b6fa38bcd147b",
+    "bank_metadata": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/executor/seed0/adaptive_reach_audit_r21/bank.json",
+    "bank_metadata_sha256": "05adb001e69e3320b61b12df399958537a42acc777209ef6e372e5d2e771e3ca",
+    "held_out_validation_dataset_sha256": "e9a4126825faefb57c34c29f1ee423858dbc4b6f71d9a9846a8b8bdb908b44a1",
+    "chains": 100,
+    "commands_per_chain": 10,
+    "command_duration_primitive_steps": 100,
+    "reset_after_command_success": false,
+    "reset_after_command_failure": false,
+    "native_task_rows_accessed": false,
+    "native_task_goals_accessed": false,
+    "task_reward_used": false
+  },
+  "residual_measurement": {
+    "residual": "realized_endpoint_XY_minus_issued_command_XY",
+    "pairs": "all_1000_commands_executed_under_the_frozen_adaptive_bank_contract",
+    "exact_repeat_measurement": false,
+    "rationale": "deterministic_exact_repeats_have_zero_spread; distinct_held_out_state_command_pairs_measure_the_reference_executor_landing_scale"
+  },
+  "within_mode_estimator": {
+    "family": "diagonal_Gaussian_mixture_over_2D_endpoint_residuals",
+    "components": 5,
+    "components_source": "shared_frozen_spatial_consequence_mixture_definition",
+    "component_initializations": 16,
+    "initialization_seed": 24000,
+    "maximum_EM_iterations": 1000,
+    "convergence_tolerance": 1e-06,
+    "covariance_regularization_m2": 1e-09,
+    "landing_sigma": "sum_k mixture_weight_k times sqrt(0.5 times (variance_k_x plus variance_k_y))",
+    "setting_category": "global_estimator_and_numerical_settings_not_environment_rules"
+  },
+  "result_use": {
+    "description": "reference_executor_measured_landing_scale_frozen_before_R24_training",
+    "R24_threshold_constant_across_training": true,
+    "selected_R24_executor_sigma_remeasured_by_later_TF_SN_preparation": true
+  },
+  "declared_deviations": [
+    "the_reference_scale_is_measured_from_distinct_held_out_state_command_pairs_because_exact_deterministic_repetitions_have_zero_spread",
+    "the_scale_belongs_to_the_official_CRL_reference_executor_while_R24_SAC_is_trained_from_scratch"
+  ],
+  "oracle_inputs": [],
+  "native_evaluation_panel_accessed": false,
+  "task_reward_used": false
+}

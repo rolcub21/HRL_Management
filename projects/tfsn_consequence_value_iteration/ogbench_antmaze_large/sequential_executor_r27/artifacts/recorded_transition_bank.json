@@ -1,0 +1,16 @@
+{
+  "artifact": "/home/ai_diagnosis/HRL_Management/projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/sequential_executor_r27/artifacts/recorded_transition_bank.npz",
+  "artifact_sha256": "b4438caf3e1250f7934619dfb325bdd536014e2579a8c1a29537e81febd2b94b",
+  "command_duration_primitive_steps": 100,
+  "native_evaluation_panel_accessed": false,
+  "passed": true,
+  "protocol_id": "tfsn_ogbench_antmaze_large_sequential_executor_r27_v2",
+  "protocol_sha256": "69887b1585ea6749af31fe339f91c2a805482c4d13b6cebc8bfe631be972f910",
+  "recorded_transition_rows": 901000,
+  "reset_rows": 1000,
+  "schema_version": 1,
+  "selection_rule": "exact_nearest_source_in_frozen_standardized_native_state_metric_without_cutoff_or_shortlist",
+  "task_reward_used": false,
+  "training_dataset": "/home/ai_diagnosis/SG/sn/datasets/ogbench/antmaze-large-navigate-v0.npz",
+  "training_dataset_sha256": "2dbe946ac107ca5ac524f82f7a72efa951ceab0be915201d6b32e612d823f2e7"
+}

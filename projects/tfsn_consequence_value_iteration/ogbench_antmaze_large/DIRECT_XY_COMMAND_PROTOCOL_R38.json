@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_direct_xy_command_r38",
+  "status": "frozen_after_R37_and_before_R38_execution",
+  "evaluation_revision": "tfsn_ogbench_antmaze_large_direct_xy_command_r38",
+  "claim_level": "post_sealed_consumed_R37_panel_executor_interface_component_diagnostic",
+  "declared_deviations": [
+    {
+      "name": "R37_outcomes_already_observed",
+      "scope": "evidence_status",
+      "reason": "R38 was designed from R37's measured routing gap and is a component diagnosis, not fresh performance evidence."
+    },
+    {
+      "name": "consumed_R37_panel_reused",
+      "scope": "panel_status",
+      "reason": "The exact R37 pairs and reset seeds are intentionally reused to isolate the executor goal interface."
+    }
+  ],
+  "oracle_inputs": [
+    "R37_controller_outcomes_used_only_as_fixed_comparison_rows",
+    "maze_geometry_used_only_for_the_same_posthoc_progress_metric_as_R37"
+  ],
+  "component_question": "is_R37_loss_caused_primarily_by_routing_or_by_the_synthetic_XY_executor_goal_interface",
+  "pinned_inputs": {
+    "R37_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/LONG_ROUTE_PAIRED_PROTOCOL_R37.json",
+      "sha256": "f6d0939f4687710cdcf34d9eefeac5731bcd14d80093d4f6254fa615be958f59"
+    },
+    "R37_panel": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/long_route_paired_r37/panel.json",
+      "sha256": "1a7e0be0874d92f2834bcc4005fa868ae7d6a913b3c222937a22b05e753f8441"
+    },
+    "R37_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/long_route_paired_r37/summary.json",
+      "sha256": "0c471b277680a624f78ab70dd75a245a649ffe48932a1c8e07ed236e242d0631"
+    },
+    "executor_freeze": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json",
+      "sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9"
+    }
+  },
+  "execution": {
+    "tasks": 5,
+    "episodes_per_task": 5,
+    "primitive_steps_per_episode": 1000,
+    "fixed_command_duration": 100,
+    "commands_per_episode": 10,
+    "commands_per_episode_derivation": "1000 / 100",
+    "reset_seeds": "exact_R37_reset_seeds",
+    "success_radius_m_evaluator_only": 0.5,
+    "success_radius_read_by_executor": false,
+    "task_reward_used": false,
+    "environment_reward_consumed": false,
+    "task_gradient_updates": 0
+  },
+  "controller": {
+    "executor": "same_frozen_official_CRL_1M_seed0",
+    "planner_used": false,
+    "command": "final_supplied_goal_XY_repeated_at_every_100_step_boundary",
+    "goal_observation": "current_29D_command_start_state_with_XY_replaced_by_final_goal_XY",
+    "command_interface": "identical_to_TF_SN_OfficialCRLExecutor_begin_command",
+    "full_validation_goal_observation_used": false
+  },
+  "predeclared_reading": {
+    "routing_dominant": "direct_XY_success_is_strictly_closer_to_R37_full_goal_direct_CRL_than_to_R36",
+    "interface_dominant": "direct_XY_success_is_strictly_closer_to_R36_than_to_R37_full_goal_direct_CRL",
+    "inconclusive": "the_two_absolute_success_rate_distances_are_equal"
+  },
+  "native_ogbench_task_rows_loaded": false,
+  "sealed_hidden_goal_panel_loaded": false
+}

@@ -41,6 +41,18 @@ class LatentRadiusPosteriorTest(unittest.TestCase):
         )
         self.assertEqual(value, 5.0)
 
+    def test_radius_floor_can_be_independent_of_landing_sigma(self):
+        posterior = LatentRadiusPosterior(
+            np.asarray([[0, 0], [10, 0]], np.float32), rho_min=0.25
+        )
+        self.assertEqual(posterior.rho_min, 0.25)
+        with self.assertRaisesRegex(ValueError, "different radius floors"):
+            LatentRadiusPosterior(
+                np.asarray([[0, 0], [10, 0]], np.float32),
+                sigma=1.0,
+                rho_min=0.25,
+            )
+
     def test_log_uniform_radius_is_marginalized_analytically(self):
         posterior = LatentRadiusPosterior(
             np.asarray([[0, 0], [10, 0]], np.float32), sigma=1.0

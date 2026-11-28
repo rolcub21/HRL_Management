@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_paired_routing_panel_r41",
+  "status": "frozen_before_R41_panel_draw_and_outcomes",
+  "evaluation_revision": "tfsn_ogbench_antmaze_large_paired_routing_panel_r41",
+  "method_revision_under_test": "tfsn_ogbench_antmaze_large_explicit_unsupported_landing_r40",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "claim_level": "post_sealed_fresh_stratified_paired_routing_development_evidence",
+  "declared_deviations": [
+    {
+      "name": "native_panel_already_accessed",
+      "scope": "evidence_status",
+      "reason": "R41 is post-sealed development evidence and loads neither native task rows nor the sealed hidden-goal panel."
+    },
+    {
+      "name": "geometry_stratified_route_panel",
+      "scope": "panel_representativeness",
+      "reason": "R41 deliberately spans geodesic length and visibility-path turns; it is a routing component comparison, not an estimate of average OGBench task performance."
+    },
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The unchanged official CRL executor has 18 percent inverted ten-command chains versus the predeclared 5 percent screen."
+    }
+  ],
+  "oracle_inputs": [
+    "maze_geometry_used_only_to_freeze_length_and_turn_strata_and_compute_posthoc_progress"
+  ],
+  "component_question": "does_R40_routing_outperform_direct_XY_commands_over_fresh_routes_overall_or_in_the_hardest_geodesic_length_quartile",
+  "pinned_artifacts": {
+    "R40_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_PROTOCOL_R40.json",
+      "sha256": "a14b57490426dd74ec3cb566438ef4f45d637801bbca0db76baaa08bfe554c72"
+    },
+    "R40_transition_adoption": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/stochastic_landing_router_r40/transition_adoption.json",
+      "sha256": "5fed9c9af2aa5c5fa7a938263bd3312f23a5672f495e257364f91218d441c119"
+    },
+    "executor_freeze": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json",
+      "sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9"
+    },
+    "preparation_seed0_final_audit": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r23/audit/final_specification.json",
+      "sha256": "ff1b30ef79d622167ce4f41d66036751069362294cf7de2cda3bdc1c26ccf12c"
+    }
+  },
+  "panel": {
+    "tasks": 40,
+    "episodes_per_task": 4,
+    "selection_seed": 41000000,
+    "candidate_pairs": 10000,
+    "length_rank_groups": 4,
+    "tasks_per_length_group": 10,
+    "turn_strata": [
+      "low_turn",
+      "high_turn"
+    ],
+    "tasks_per_length_turn_cell": 5,
+    "selection_rule": "exclude_rows_consumed_by_R29_R30_and_R37_then_draw_10000_disjoint_start_goal_pairs_without_replacement_rank_all_pairs_by_exact_geometry_only_geodesic_length_split_the_stable_rank_order_into_four_equal_groups_and_within_each_group_keep_the_five_lowest_and_five_highest_visibility_waypoint_turn_counts_with_candidate_index_as_the_tie_break",
+    "turn_definition": "number_of_direction_changes_on_the_scipy_predecessor_path_through_the_exact_wall_corner_visibility_graph_with_collinearity_resolved_only_at_float64_machine_precision_and_zero_for_direct_visibility",
+    "source": "audited_held_out_validation_achieved_states",
+    "validation_dataset_sha256": "e9a4126825faefb57c34c29f1ee423858dbc4b6f71d9a9846a8b8bdb908b44a1",
+    "excluded_panels": [
+      {
+        "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/supplied_goal_development_r29/panel.json",
+        "sha256": "0b3f22280b592ec8476120a2642d74932f8ab52a2db8e7f8824ea85682ea73e7"
+      },
+      {
+        "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hidden_goal_development_r30/panel.json",
+        "sha256": "a31ccf41d2e47be3462801d308849753ad8e8bcde021dd49c3b36a7947ffc301"
+      },
+      {
+        "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/long_route_paired_r37/panel.json",
+        "sha256": "1a7e0be0874d92f2834bcc4005fa868ae7d6a913b3c222937a22b05e753f8441"
+      }
+    ],
+    "native_ogbench_task_rows_loaded": false,
+    "sealed_hidden_goal_panel_loaded": false
+  },
+  "execution": {
+    "primitive_steps_per_episode": 1000,
+    "fixed_command_duration": 100,
+    "commands_per_episode": 10,
+    "commands_per_episode_derivation": "1000 / 100",
+    "evaluation_seed": 41100000,
+    "success_radius_m_evaluator_only": 0.5,
+    "success_radius_read_by_planner": false,
+    "task_reward_used": false,
+    "environment_reward_consumed": false,
+    "task_gradient_updates": 0,
+    "paired_reset_seeds": true,
+    "online_correction_scope": "reset_every_physical_episode"
+  },
+  "controllers": {
+    "R40": "explicit_unsupported_stochastic_first_arrival_router_with_full_landing_distribution",
+    "direct_XY": "same_frozen_official_CRL_checkpoint_commanded_to_the_supplied_XY_goal_for_every_100_step_command",
+    "same_executor": true,
+    "full_validation_goal_observation_used": false
+  },
+  "inference": {
+    "paired_unit": "episode_with_identical_task_and_reset_seed",
+    "test": "exact_two_sided_McNemar_binomial_test_on_discordant_pairs",
+    "zero_discordant_p_value": 1.0,
+    "familywise_alpha": 0.05,
+    "confirmatory_family": [
+      "all_160_paired_episodes",
+      "hardest_geodesic_length_group_q4_40_paired_episodes"
+    ],
+    "multiple_test_correction": "Holm_Bonferroni_over_the_two_confirmatory_tests",
+    "direction_rule": "declare_R40_superior_only_if_the_Holm_rejected_test_has_more_R40_only_than_direct_XY_only_pairs_and_inferior_only_for_the_reverse_otherwise_no_detectable_difference",
+    "other_length_and_turn_strata": "descriptive_only_no_confirmatory_claim",
+    "difficulty_reporting": [
+      "each_geodesic_length_rank_group",
+      "each_length_by_turn_cell"
+    ],
+    "fixed_before_panel_draw": true
+  },
+  "native_evaluation_panel_accessed_before_revision": true,
+  "native_task_rows_loaded_by_r41": false,
+  "sealed_hidden_goal_panel_loaded_by_r41": false
+}

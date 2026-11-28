@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_independent_episode_correction_r35",
+  "claim_level": "post_sealed_paired_corrective_evaluation_with_episode_independent_online_corrections",
+  "declared_deviations": [
+    {
+      "name": "native_panel_already_accessed",
+      "reason": "R35 corrects the evaluation-state scope discovered after R31 and is not prospective sealed evidence."
+    }
+  ],
+  "oracle_inputs": [
+    "native_OGBench_task_rows_already_consumed_by_R31",
+    "R31_supplied_goal_outcomes_already_observed_before_this_corrective_protocol"
+  ],
+  "parent_sealed_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/SEALED_EVALUATION_PROTOCOL_R31.json",
+  "parent_sealed_protocol_sha256": "6db4b749437396f47ff2c05d539ea249040908a36be60b215c3d430612f31670",
+  "parent_adaptive_result": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/sealed_evaluation_r31/supplied/seed0/summary.json",
+  "parent_adaptive_result_sha256": "d3db906144f4f37fafb9f91db8dbbfd4ebd477cc16d5cd27009299114935daa6",
+  "paired_direct_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/DIRECT_CRL_NATIVE_PROTOCOL_R32.json",
+  "paired_direct_protocol_sha256": "0d7d88e95eed57a415b1cb4b6a60c926b6b15338ff61b392c86037fdba5693aa",
+  "paired_direct_result": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/direct_crl_native_r32/summary.json",
+  "paired_direct_result_sha256": "8bd2cf5a16059c29ea2b097e5cff43d671e62004178792923e5b8dda7a6c817b",
+  "executor_freeze": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json",
+  "executor_freeze_sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9",
+  "preparation_seed": 0,
+  "task_ids": [1, 2, 3, 4, 5],
+  "episodes_per_task": 50,
+  "commands_per_episode": 10,
+  "primitive_steps_per_command": 100,
+  "primitive_steps_per_episode": 1000,
+  "success_radius_m_evaluator_only": 0.5,
+  "paired_environment_seed_rule": "31000000 + 100003 * task_index + episode_index",
+  "online_correction_scope": "reset immediately before every physical episode; updates may be used only later in that same episode",
+  "transient_execution_memory_scope": "reset immediately before every physical episode",
+  "only_change_from_R31_supplied_evaluation": "move reset_online_correction_task from the task boundary to the episode boundary",
+  "task_reward_used_by_planner_executor_or_models": false,
+  "task_gradient_updates": 0
+}

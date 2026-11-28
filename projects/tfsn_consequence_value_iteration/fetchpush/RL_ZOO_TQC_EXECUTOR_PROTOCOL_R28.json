@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "protocol_id": "fetchpush_rl_zoo_tqc_her_executor_r28",
+  "status": "frozen_before_executor_training",
+  "method_reference": "projects/tfsn_consequence_value_iteration/fetchpush/RL_ZOO_TQC_EXECUTOR_REFERENCE_R28.md",
+  "method_reference_sha256": "fc99310c06311b458bc28ea5767857e62a754bbc32949526210ef36abb6609a2",
+  "claim_level": "public_recipe_learned_executor_cross_domain_development_only",
+  "environment_contract": {
+    "environment": "FetchPush-v4",
+    "native_max_episode_steps": 50,
+    "gymnasium_robotics_commit": "5fb0abd17eee741a903c52baddda77498c864209",
+    "stable_baselines3_version": "2.7.1",
+    "sb3_contrib_version": "2.7.1",
+    "rl_zoo3_version": "2.7.0",
+    "gymnasium_version": "1.1.1",
+    "torch_version": "2.8.0+cu128"
+  },
+  "public_recipe": {
+    "project": "DLR-RM/rl-baselines3-zoo",
+    "tag": "v2.7.0",
+    "commit": "ab4aadb57c6c42abcf1016318c2bebe35c4c1270",
+    "source_url": "https://github.com/DLR-RM/rl-baselines3-zoo/blob/v2.7.0/hyperparams/tqc.yml",
+    "source_file": "hyperparams/tqc.yml",
+    "source_file_sha256": "e77a67e387c0267a41a9f4537630da6929121f96e40b5aa1fafefdad94909032",
+    "source_environment_key": "FetchPush-v1",
+    "frozen_execution_config": "projects/tfsn_consequence_value_iteration/fetchpush/RL_ZOO_TQC_FETCHPUSH_V4.yml",
+    "frozen_execution_config_sha256": "cd9e577dad5e349d9ecbb5775dd0bbf1101a67fdb1294340a9df4128e2567774",
+    "only_recipe_diff": {
+      "field": "environment_key",
+      "from": "FetchPush-v1",
+      "to": "FetchPush-v4"
+    },
+    "explicit_hyperparameters": {
+      "n_timesteps": 1000000,
+      "policy": "MultiInputPolicy",
+      "buffer_size": 1000000,
+      "batch_size": 2048,
+      "gamma": 0.95,
+      "learning_rate": 0.001,
+      "tau": 0.05,
+      "replay_buffer_class": "HerReplayBuffer",
+      "replay_buffer_kwargs": {
+        "goal_selection_strategy": "future",
+        "n_sampled_goal": 4
+      },
+      "policy_kwargs": {
+        "net_arch": [512, 512, 512],
+        "n_critics": 2
+      }
+    },
+    "normalization_enabled": false,
+    "action_noise_added": false
+  },
+  "pinned_implementation": {
+    "sb3_contrib_project": "Stable-Baselines-Team/stable-baselines3-contrib",
+    "sb3_contrib_tag": "v2.7.1",
+    "sb3_contrib_commit": "55dede10ab76846d4a10fe2f03ad45ee555e9273",
+    "installed_tqc_source_sha256": "4450c32db9a8be939a0b5861542de780bdb661aff2d5e315456654afc790c1cd",
+    "installed_rl_zoo_train_source_sha256": "8082da157a6ae972867abfdd6d4091c794539427e8b0773da9f46d4292415952",
+    "installed_rl_zoo_exp_manager_source_sha256": "8587be9c972b6db1cd946850c23163fe8e3aa1b7e3c1feb0dd5facd14b9f2f21",
+    "tqc_defaults_not_overridden_by_recipe": {
+      "learning_starts": 100,
+      "train_freq": 1,
+      "gradient_steps": 1,
+      "ent_coef": "auto",
+      "target_update_interval": 1,
+      "target_entropy": "auto",
+      "top_quantiles_to_drop_per_net": 2,
+      "use_sde": false,
+      "sde_sample_freq": -1,
+      "use_sde_at_warmup": false,
+      "optimize_memory_usage": false,
+      "n_steps": 1
+    }
+  },
+  "implementation": {
+    "runner": "projects/tfsn_consequence_value_iteration/fetchpush/rl_zoo_tqc_executor_r28.py",
+    "runner_sha256": "9cd708cf27d24a2254f4d8ad7e2026b111117b12bc94c016119be65b343f207d",
+    "shared_runner": "projects/tfsn_consequence_value_iteration/fetchpush/rl_zoo_tqc_executor.py",
+    "shared_runner_sha256": "f67fbd185c3c1aff3b8997ec32a76c49dc8728c29afa74d9fd5bc804fe497d4f",
+    "screen_metric_helper": "projects/tfsn_consequence_value_iteration/fetchpush/learned_executor.py",
+    "screen_metric_helper_sha256": "b6746a798e1b5a0e93347ea5a6ec739d6f90f8ad596a685f86045e940c39365f"
+  },
+  "artifacts": {
+    "root": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_executor_r28",
+    "screen_bank": "screen_bank/bank.npz",
+    "screen_bank_manifest": "screen_bank/manifest.json",
+    "positive_control_screen": "positive_control/screen.json",
+    "positive_control_gate": "positive_control/gate.json",
+    "training_attempt_directory": "training/attempts",
+    "training_lock": "training/train.lock",
+    "executor_checkpoint": "training/final_model.zip",
+    "executor_record": "training/executor.json",
+    "candidate_screen": "candidate/screen.json",
+    "candidate_gate": "candidate/gate.json"
+  },
+  "executor_training": {
+    "environment": "FetchPush-v4",
+    "algorithm": "sb3_contrib_TQC_with_HerReplayBuffer_via_rl_zoo3_train",
+    "training_seed": 20040001,
+    "environment_steps": 1000000,
+    "native_max_episode_steps": 50,
+    "eligible_checkpoint": "final_checkpoint_at_exactly_1000000_training_environment_steps_only",
+    "checkpoint_selection_uses_rl_zoo_evaluation": false,
+    "rl_zoo_cli_controls": {
+      "gym_packages": ["gymnasium_robotics"],
+      "eval_freq": 25000,
+      "eval_episodes": 5,
+      "n_eval_envs": 1,
+      "save_freq": -1,
+      "vec_env": "dummy",
+      "log_interval": -1,
+      "num_threads": -1,
+      "progress": false,
+      "track": false
+    },
+    "planned_diagnostic_evaluation_environment_steps": 10000,
+    "diagnostic_evaluation_steps_reported_separately": true,
+    "generic_goal_source": "unmodified_FetchPush_v4_native_reset_distribution",
+    "hindsight_goal_source": "future_achieved_goals_from_the_same_generic_training_episodes",
+    "generic_goal_achievement_signal_used": true,
+    "hindsight_relabelled_goal_achievement_signal_used": true,
+    "literal_no_reward_signal_claim": false,
+    "reward_free_with_respect_to_downstream_hidden_task": true,
+    "evaluation_goal_bank_accessed": false,
+    "hidden_task_reward_used": false
+  },
+  "chained_screen": {
+    "bank_status": "freeze_and_hash_before_executor_training",
+    "physical_start_source": "independent_unmodified_FetchPush_v4_resets_saved_as_full_simulator_snapshots",
+    "chains": 256,
+    "commands_per_chain": 2,
+    "command_duration_primitive_steps": 100,
+    "environment_steps_per_controller": 51200,
+    "start_seed": 20041001,
+    "goal_seed": 20042001,
+    "goal_source": "independent_unmodified_FetchPush_v4_native_reset_goals",
+    "success_radius_m": 0.05,
+    "candidate_gate": {
+      "minimum_first_command_goal_success_rate": 0.8,
+      "minimum_second_to_first_success_rate_ratio": 1.0,
+      "maximum_catastrophic_chain_rate": 0.05
+    },
+    "positive_control": {
+      "controller": "success_latched_scripted_R17_PushExecutor",
+      "same_bank_as_candidate": true,
+      "must_pass_before_executor_training": true,
+      "success_latch_radius_m": 0.05,
+      "zero_action_after_first_success_for_remainder_of_command": true,
+      "all_100_primitive_steps_executed_and_counted": true,
+      "latch_reset_only_when_next_command_target_is_set": true,
+      "minimum_first_command_goal_success_rate": 0.8,
+      "minimum_second_command_goal_success_rate": 0.8,
+      "maximum_catastrophic_chain_rate": 0.05,
+      "failure_action": "stop_without_executor_training; do_not_redraw_bank_under_R28"
+    },
+    "lost_block_definition": {
+      "measurement": "achieved_goal_z_below_assigned_native_goal_plane",
+      "drop_m": 0.05,
+      "aggregation": "any_primitive_step_in_chain"
+    },
+    "stuck_against_gripper_definition": {
+      "requires_command_failure": true,
+      "terminal_contact_window_steps": 10,
+      "requires_contact_on_every_window_step": true,
+      "block_motion_measurement": "maximum_pairwise_euclidean_block_displacement_within_terminal_window",
+      "maximum_block_motion_over_window_m": 0.01
+    },
+    "reset_after_command_success": false,
+    "reset_after_command_failure": false,
+    "candidate_success_latched": false,
+    "candidate_runs_all_primitive_actions": true,
+    "candidate_actions_deterministic": true,
+    "decision": "pass_final_checkpoint_once_or_stop; any_change_requires_new_protocol_revision"
+  },
+  "tfsn_handoff": {
+    "method_revision": "fetchpush_rl_zoo_tqc_her_executor_transfer_r29",
+    "result_variant": "rl_zoo_tqc_her_transfer_r29",
+    "gate_must_pass_before_preparation": true,
+    "reuse_scripted_r17_artifacts": false,
+    "preparation_commands": 36000,
+    "command_duration_primitive_steps": 100,
+    "preparation_environment_steps": 3600000,
+    "task_time_gradient_updates": 0
+  },
+  "comparison_budget": {
+    "final_used_executor_training_environment_steps_symbol": "E",
+    "final_used_executor_training_environment_steps": 1000000,
+    "superseded_or_interrupted_attempts": "appendix_development_log_not_primary_E",
+    "failed_r22_training_environment_steps_disclosed_separately": 3000000,
+    "failed_r26_raw_positive_control_environment_steps_disclosed_separately": 51200,
+    "r28_latch_diagnostic_on_observed_r26_bank_environment_steps_disclosed_separately": 51200,
+    "tfsn_preparation_environment_steps": 3600000,
+    "total_primary_environment_steps": 4600000,
+    "primary_formula": "E + 3600000 + 0_task_time_updates",
+    "positive_control_environment_steps_reported_separately": 51200,
+    "candidate_screen_environment_steps_reported_separately": 51200,
+    "rl_zoo_diagnostic_evaluation_steps_reported_separately": true,
+    "mega_fetchpush_primary_environment_steps": 4600000,
+    "mega_budget_rule": "same_final_used_executor_E_plus_3600000_primary_environment_steps_as_TF_SN",
+    "fetchpush_efficiency_claim_permitted": false,
+    "fetchpush_claim": "cross_domain_applicability_not_sample_efficiency"
+  },
+  "execution_order": {
+    "fetch_training_may_run_in_parallel_with_antmaze": true,
+    "antmaze_artifacts_are_fetch_inputs": false,
+    "scientific_dependency_on_antmaze": false
+  },
+  "declared_deviations": [
+    "the_public_FetchPush_v1_recipe_environment_key_is_changed_to_FetchPush_v4",
+    "the_executor_uses_generic_goal_achievement_and_HER_signals_but_never_the_downstream_hidden_task_reward",
+    "only_the_final_1000000_training_step_checkpoint_is_eligible_even_though_RL_Zoo_writes_diagnostic_best_model_artifacts",
+    "the_scripted_positive_control_outputs_zero_after_first_entering_each_commands_native_success_radius_while_all_100_steps_still_execute",
+    "R26_failed_before_training_and_R28_uses_new_training_and_screen_seeds"
+  ],
+  "oracle_inputs": [],
+  "evaluation_goals_used_for_executor_training_or_screening": false,
+  "hidden_task_reward_used_for_executor_training_or_screening": false
+}

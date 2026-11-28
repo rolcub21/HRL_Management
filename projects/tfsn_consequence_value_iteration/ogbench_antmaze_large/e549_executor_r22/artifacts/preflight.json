@@ -1,0 +1,45 @@
+{
+  "checks": {
+    "E549_sources_match_frozen_hashes": true,
+    "SAC_configuration_matches_E549": true,
+    "action_interface_matches_E549": true,
+    "command_contract_matches_E549": true,
+    "dense_reward_equation_matches_E549": true,
+    "native_OGBench_29D_observation_is_exact_prefix": true,
+    "native_panel_not_accessed": true,
+    "native_task_rows_not_accessed": true,
+    "protocol_frozen_before_training": true,
+    "relative_goal_is_the_only_observation_suffix": true,
+    "training_bank_is_reward_free": true
+  },
+  "claim_level": "from_scratch_executor_development_only_no_tfsn_or_native_task_verdict",
+  "declared_environment_adapter_changes_from_E549": [
+    "replace_Gymnasium_AntMaze_Medium_Diverse_GR-v4_with_OGBench_1.2.1_AntMaze_Large_geometry_dynamics_and_resets",
+    "replace_R47_Gymnasium_requested_distance_bank_with_complete_reward_free_OGBench_training_100_step_displacement_bank",
+    "replace_E549_27D_proprioception_plus_2D_goal_adapter_with_exact_OGBench_29D_native_observation_plus_the_same_2D_relative_goal",
+    "derive_physical_reset_cells_from_reward_free_OGBench_training_trajectory_starts_so_native_evaluation_task_rows_remain_unopened"
+  ],
+  "interface": {
+    "action_dimension": 8,
+    "control_cost_weight": 0.5,
+    "forward_reward_scale": 10.0,
+    "goal_threshold_m": 0.2,
+    "native_observation_dimension": 29,
+    "physical_episode_horizon": 1000,
+    "policy_observation_dimension": 31,
+    "relative_goal_dimension": 2,
+    "survival_reward": 1.0
+  },
+  "native_evaluation_panel_accessed": false,
+  "passed": true,
+  "protocol_id": "tfsn_ogbench_antmaze_large_e549_style_executor_r22",
+  "protocol_sha256": "a3386129bace919758a44c1dd5213ef9e04698a8afb83d1030e4910ee98fbda7",
+  "sac_config_audit": {
+    "e549_env_id": "GoalReachAntMazeChained-v0",
+    "model_kwargs_identical": true,
+    "only_env_id_differs_at_SAC_config_level": true,
+    "r22_env_id": "OGBenchLargeChainedR22-v0"
+  },
+  "schema_version": 1,
+  "task_reward_used": false
+}

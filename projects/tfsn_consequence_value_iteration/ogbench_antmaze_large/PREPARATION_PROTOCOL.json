@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_r74_ogbench_antmaze_large_preparation_seed0_r23",
+  "status": "frozen_before_reward_free_preparation_collection",
+  "method_reference": "projects/tfsn_consequence_value_iteration/FROZEN_R74_METHOD_SPECIFICATION.md",
+  "method_reference_sha256": "32e1da229df4b2bf2e3c1c0a85411272766e0c50a0ed282a536212582fb54f69",
+  "settings_inventory": "projects/tfsn_consequence_value_iteration/shared/frozen_r74_settings.json",
+  "settings_inventory_sha256": "3e71c4ec479270994bcc47edaac025a8e4aeec9a838eb989c73a9e2a48ea1014",
+  "method_revision": "tfsn_frozen_r74_ogbench_antmaze_large_preparation_r23",
+  "claim_level": "reward_free_ogbench_antmaze_large_seed0_preparation_and_development_only",
+  "declared_deviations": [
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The frozen official CRL executor has 18% inverted ten-command chains versus the predeclared 5% screen, but it dominates every audited replacement. The limitation is retained and reported; no downstream TF-SN result was used to choose it."
+    }
+  ],
+  "oracle_inputs": [],
+  "parent_development_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/DEVELOPMENT_PROTOCOL.json",
+  "parent_development_protocol_sha256": "67b7b63f4fa75c7aa7469ef4ed7d776409a31b60192c6c809e58c7437a2f3919",
+  "executor_freeze": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json",
+  "executor_freeze_sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9",
+  "executor_checkpoint_sha256": "3c8cdfcae99399d70ff5de0407f5b641b6b7fc8cb4c9d33ce8edb1326de187cd",
+  "benchmark": {
+    "package": "OGBench",
+    "version": "1.2.1",
+    "dataset": "antmaze-large-navigate-v0",
+    "observation_dimension": 29,
+    "action_dimension": 8,
+    "primitive_episode_steps": 1000,
+    "command_duration_primitive_steps": 100,
+    "commands_per_physical_episode": 10,
+    "commands_per_physical_episode_derivation": "1000 / 100",
+    "success_radius_role": "evaluator_only_and_unread_by_preparation"
+  },
+  "preparation_seed": 0,
+  "preparation_budget": {
+    "commands": 36000,
+    "bootstrap": {
+      "tasks": 320,
+      "commands_per_task": 75,
+      "commands": 24000,
+      "behavior": "uniform_over_exact_executor_goal_coordinates_observed_so_far"
+    },
+    "aligned_acquisition": {
+      "tasks": 80,
+      "commands_per_task": 75,
+      "commands": 6000,
+      "behavior": "frozen_R74_hub_controller_with_all_negative_task_consequence_stream"
+    },
+    "aligned_return": {
+      "tasks": 80,
+      "commands_per_task": 75,
+      "commands": 6000,
+      "behavior": "frozen_supplied_goal_router_to_uniform_occupied_sigma_cell_support_anchor"
+    }
+  },
+  "new_domain_bootstrap_dependency": {
+    "reason": "OGBench AntMaze Large has no pre-existing conforming R74 runtime to generate aligned collection.",
+    "stage_1": "collect 24000 bootstrap commands and fit a provisional consequence model and provisional R74 runtime using bootstrap data only",
+    "stage_2": "use the provisional runtime only as the frozen controller that generates 6000 acquisition and 6000 return alignment commands",
+    "stage_3": "discard provisional fitted artifacts and refit every final model and planning artifact from all 36000 commands",
+    "provisional_runtime_counts_as_final_evidence": false,
+    "cross_domain_runtime_reuse": false
+  },
+  "reset_and_command_sources": {
+    "reset_xy": "deterministically sampled achieved XY from the audited reward-free OGBench training dataset; simulator posture comes from a fresh environment reset and only XY is placed",
+    "bootstrap_commands": "exact XY coordinates already present in the growing reward-free collection support",
+    "native_task_rows_accessed": false,
+    "native_task_goals_accessed": false,
+    "maze_geometry_used_by_collection_or_planner": false
+  },
+  "derived_artifacts": [
+    "factorized_consequence_ensemble",
+    "landing_sigma",
+    "recorded_transition_graph",
+    "continuous_reach_covariance",
+    "mobility_model",
+    "exact_mixture_integrated_bridges",
+    "empirical_passage_geometry",
+    "occupied_sigma_cell_hub_bank",
+    "latent_rho_bounds"
+  ],
+  "bridge_wall_crossing_audit": {
+    "timing": "after_final_bridges",
+    "role": "diagnostic_only",
+    "geometry_visible_to_planner_or_training": false,
+    "reported_groups": [
+      "straight_line_crosses_wall",
+      "straight_line_does_not_cross_wall"
+    ],
+    "reported_statistics": [
+      "count",
+      "weight_mean",
+      "weight_median",
+      "weight_p90",
+      "fraction_at_least_0p5",
+      "fraction_at_least_0p7",
+      "fraction_at_least_0p9"
+    ],
+    "performance_threshold": null
+  },
+  "development_after_preparation": {
+    "goal_source": "held_out_validation_achieved_states",
+    "native_ogbench_evaluation_goals_excluded_without_loading_them": true,
+    "supplied_goal_first": true,
+    "hidden_goal_second": true,
+    "sealed_panel_accessed": false
+  },
+  "native_evaluation_panel_accessed": false,
+  "task_reward_used": false,
+  "environment_reward_consumed": false,
+  "task_gradient_updates": 0,
+  "confirmation_panel_accessed": false
+}

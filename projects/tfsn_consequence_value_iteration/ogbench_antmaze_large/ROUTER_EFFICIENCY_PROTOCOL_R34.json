@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "protocol_id": "paired_tfsn_direct_crl_geodesic_efficiency_r34",
+  "claim_level": "post_sealed_paired_geometry_only_router_efficiency_diagnosis",
+  "declared_deviations": [
+    {
+      "name": "native_panel_already_accessed",
+      "reason": "This diagnostic explains the frozen seed-0 supplied-goal result and is not prospective sealed evidence."
+    },
+    {
+      "name": "privileged_maze_geometry_for_diagnosis_only",
+      "reason": "True wall-aware path progress is computed after execution from simulator wall boxes; geometry is never passed to TF-SN or direct CRL."
+    },
+    {
+      "name": "seeded_direct_execution_is_not_bit_reproducible",
+      "reason": "After the first R34 attempt stopped at task 1 episode 4, two isolated replays of that row reached 0.4860 m at step 496 and 0.4866 m at step 490 while R32 recorded 0.4966 m at step 496. R34 therefore pins exact task, start-XY and goal-XY rows and reports, rather than requires, per-episode outcome agreement with R32."
+    }
+  ],
+  "oracle_inputs": [
+    "native_OGBench_task_rows_already_consumed_by_the_parent_sealed_evaluation",
+    "native_goal_coordinates_for_post_hoc_distance_scoring",
+    "simulator_wall_boxes_for_post_hoc_point_agent_geodesic_scoring"
+  ],
+  "router_replay_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/ROUTER_DIAGNOSIS_PROTOCOL_R33.json",
+  "router_replay_protocol_sha256": "ab666e8fbe26d238051da18dacc3491c6adf72c2b5d62d4df3f808ef0d530dfe",
+  "direct_replay_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/DIRECT_CRL_NATIVE_PROTOCOL_R32.json",
+  "direct_replay_protocol_sha256": "0d7d88e95eed57a415b1cb4b6a60c926b6b15338ff61b392c86037fdba5693aa",
+  "direct_reference_summary": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/direct_crl_native_r32/summary.json",
+  "direct_reference_summary_sha256": "8bd2cf5a16059c29ea2b097e5cff43d671e62004178792923e5b8dda7a6c817b",
+  "sealed_reference_summary": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/sealed_evaluation_r31/supplied/seed0/summary.json",
+  "sealed_reference_summary_sha256": "d3db906144f4f37fafb9f91db8dbbfd4ebd477cc16d5cd27009299114935daa6",
+  "latent_resolution_audit": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r23/audit/frozen_r30_latent_resolution.json",
+  "latent_resolution_audit_sha256": "9f248cff30f95ba725c8e8382c6a2e8a0173ab51f8fbbe10e805e040c3b4c092",
+  "task_ids": [1, 2, 3, 4, 5],
+  "episodes_per_task": 50,
+  "primitive_steps_per_episode": 1000,
+  "primitive_steps_per_command_equivalent": 100,
+  "paired_environment_seed_rule": "31000000 + 100003 * task_index + episode_index",
+  "distance_metric": "exact_point_agent_visibility_graph_around_axis_aligned_simulator_wall_boxes_with_vertices_shifted_one_floating_point_ULP_into_free_space",
+  "distance_metric_excludes": [
+    "ant_body_radius",
+    "inertia",
+    "posture",
+    "control_difficulty"
+  ],
+  "headline_metric": "aggregate_signed_geodesic_metres_gained_per_100_primitive_steps",
+  "breakdown": [
+    "selected_command_distance_distribution",
+    "endpoint_displacement_distribution",
+    "arrived_versus_missed_recorded_link_progress",
+    "negative_geodesic_progress_fraction",
+    "endpoint_revisit_fraction_at_data_derived_landing_sigma"
+  ],
+  "required_checks": [
+    "R33_replay_matches_every_frozen_TF_SN_success",
+    "R34_direct_replay_uses_the_exact_R31_native_task_start_XY_and_goal_XY_rows",
+    "R34_reports_every_direct_outcome_disagreement_with_R32",
+    "geometry_is_used_only_after_actions_are_selected_and_executed"
+  ],
+  "method_or_artifact_updates": false,
+  "task_reward_used": false,
+  "task_gradient_updates": 0
+}

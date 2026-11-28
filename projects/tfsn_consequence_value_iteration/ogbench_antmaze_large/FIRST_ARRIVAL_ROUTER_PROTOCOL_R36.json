@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_first_arrival_router_r36",
+  "status": "frozen_before_R36_consumed_development_regression",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/FIRST_ARRIVAL_ROUTER_REFERENCE_R36.md",
+  "method_reference_sha256": "4aa1c081a95c0632090c468c2b5f582742e7afc87f3c6d0a2d64f8531c761a40",
+  "method_revision": "tfsn_ogbench_antmaze_large_first_arrival_router_r36",
+  "base_preparation_revision": "tfsn_frozen_r74_ogbench_antmaze_large_preparation_r23",
+  "claim_level": "post_sealed_consumed_development_router_component_revision",
+  "declared_deviations": [
+    {
+      "name": "native_panel_already_accessed",
+      "scope": "evidence_status",
+      "reason": "R36 was designed after the R31 native supplied-goal result and cannot restore a prospective sealed claim. R36 itself does not load native task rows."
+    },
+    {
+      "name": "consumed_R29_panel_reused",
+      "scope": "development_gate",
+      "reason": "The exact consumed R29 panel is intentionally reused to isolate the Bellman change and test preservation, not to provide fresh performance evidence."
+    },
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The unchanged official CRL executor has 18% inverted ten-command chains versus the predeclared 5% screen."
+    }
+  ],
+  "oracle_inputs": [
+    "consumed_R29_development_summary_used_only_as_a_predeclared_regression_reference"
+  ],
+  "changed_component": "routing_Bellman_backup_only",
+  "changed_semantics": {
+    "old": "additive_F_plus_V_unbounded_occupancy_score",
+    "new": "bounded_first_arrival_probability_F_plus_one_minus_F_times_V",
+    "connection_failure": "continue_from_source_node_previous_layer",
+    "action_reduction": "exact_maximum_over_unchanged_candidates"
+  },
+  "unchanged_components": {
+    "executor": "official_OGBench_CRL_1M_seed0",
+    "preparation": "R23_seed0_final_reward_free_runtime",
+    "candidate_commands": "R29_exact_recorded_and_model_bridge_candidates",
+    "consequence_model": "R23_factorized_consequence_ensemble",
+    "ensemble_reduction": "pessimistic_minimum",
+    "online_link_correction": "R71_sigma_generalized_destination_arrival",
+    "link_reliability": "recorded_and_model_weights_from_R23",
+    "maze_geometry_planner_role": "none",
+    "task_reward_planner_role": "none"
+  },
+  "development_panel": {
+    "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/supplied_goal_development_r29/panel.json",
+    "sha256": "0b3f22280b592ec8476120a2642d74932f8ab52a2db8e7f8824ea85682ea73e7",
+    "tasks": 5,
+    "status": "already_consumed_R29_development_panel",
+    "native_ogbench_task_rows_loaded": false
+  },
+  "parent_development_result": {
+    "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/supplied_goal_development_r29/summary.json",
+    "sha256": "b60aae7c5f69102dd471b2e92f783814ac2744f0e869f5de15cd74cbf6ea5b31",
+    "success_by_episode_1": 1.0,
+    "success_by_episode_2": 1.0
+  },
+  "panel": {
+    "tasks": 5,
+    "episodes_per_task": 2
+  },
+  "execution": {
+    "primitive_steps_per_episode": 1000,
+    "fixed_command_duration": 100,
+    "commands_per_episode": 10,
+    "commands_per_episode_derivation": "1000 / 100",
+    "evaluation_seed": 29000000,
+    "success_radius_m_evaluator_only": 0.5,
+    "success_radius_read_by_planner": false,
+    "task_reward_used": false,
+    "environment_reward_consumed": false,
+    "task_gradient_updates": 0
+  },
+  "online_correction": {
+    "link_level": "R71_sigma_generalized_destination_arrival_correction",
+    "hub_route_level": "inactive_because_supplied_goal_evaluation_has_no_acquisition_hub_selection",
+    "return_route_level": "not_in_scope_of_supplied_goal_regression"
+  },
+  "regression_gate": {
+    "all_five_tasks_successful_by_episode_1": true,
+    "selected_score_maximum": 1.0,
+    "value_table_maximum": 1.0,
+    "threshold_selection": "declared_before_R36_evaluation_from_probability_axioms_and_R29_preservation"
+  },
+  "native_evaluation_panel_accessed_before_revision": true,
+  "native_task_rows_loaded_by_r36": false,
+  "confirmation_panel_accessed_by_r36": false
+}

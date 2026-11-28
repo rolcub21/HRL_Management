@@ -26,6 +26,15 @@ frozen_r74_port_audit() {
     projects.tfsn_consequence_value_iteration.pointmaze.test_frozen_r74_port
 }
 
+latent_resolution_r30_audit() {
+  frozen_r74_port_audit
+  "$PYTHON_BIN" -m \
+    projects.tfsn_consequence_value_iteration.shared.audit_latent_resolution_r30
+  "$PYTHON_BIN" -m unittest \
+    projects.tfsn_consequence_value_iteration.shared.test_r12_latent_passage \
+    projects.tfsn_consequence_value_iteration.shared.test_goal_space_generalization
+}
+
 run_aligned_rebuild() {
   local preparation_seed="$1"
   local profile="$2"
@@ -578,6 +587,35 @@ case "$MODE" in
       --original9 "$RESULTS/frozen_r74_port_r15/original9/summary.json" \
       --disjoint15 "$RESULTS/frozen_r74_port_r15/disjoint15/summary.json" \
       --output "$RESULTS/frozen_r74_port_r15/gate.json"
+    ;;
+  audit-latent-resolution-r30)
+    latent_resolution_r30_audit
+    ;;
+  evaluate-latent-resolution-r30-original9)
+    latent_resolution_r30_audit
+    "$PYTHON_BIN" -m projects.tfsn_consequence_value_iteration.pointmaze.evaluate_development \
+      --device "$DEVICE" --latent-resolution-r30 \
+      --models "$RESULTS/situation_density_aligned_factorized_r6" \
+      --roadmap "$RESULTS/continuous_reference_roadmap_r11" \
+      --planner "$RESULTS/continuous_reference_planner_r11" \
+      --output "$RESULTS/latent_resolution_r30/original9"
+    ;;
+  evaluate-latent-resolution-r30-disjoint15)
+    latent_resolution_r30_audit
+    "$PYTHON_BIN" -m projects.tfsn_consequence_value_iteration.pointmaze.evaluate_development \
+      --device "$DEVICE" --latent-resolution-r30 \
+      --panel-protocol "$ROOT/projects/tfsn_consequence_value_iteration/pointmaze/hidden_goal_protocol_panel15.json" \
+      --models "$RESULTS/situation_density_aligned_factorized_r6" \
+      --roadmap "$RESULTS/continuous_reference_roadmap_r11" \
+      --planner "$RESULTS/continuous_reference_planner_r11" \
+      --output "$RESULTS/latent_resolution_r30/disjoint15"
+    ;;
+  gate-latent-resolution-r30)
+    latent_resolution_r30_audit
+    "$PYTHON_BIN" -m projects.tfsn_consequence_value_iteration.pointmaze.gate_latent_resolution_r30 \
+      --original9 "$RESULTS/latent_resolution_r30/original9/summary.json" \
+      --disjoint15 "$RESULTS/latent_resolution_r30/disjoint15/summary.json" \
+      --output "$RESULTS/latent_resolution_r30/regression.json"
     ;;
   evaluate-supplied-smoke)
     reference_audit

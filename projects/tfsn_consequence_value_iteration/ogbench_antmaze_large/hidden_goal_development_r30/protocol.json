@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_r30_ogbench_antmaze_large_hidden_goal_development",
+  "status": "frozen_before_hidden_goal_behavioral_execution",
+  "method_reference": "projects/tfsn_consequence_value_iteration/R30_LATENT_RESOLUTION_METHOD_SPECIFICATION.md",
+  "method_reference_sha256": "bf089d0400d87640f07acd5a3f367108e066e72c7f827458934eae6b25ae87e0",
+  "method_revision": "tfsn_r30_ogbench_antmaze_large_hidden_goal_development",
+  "base_preparation_revision": "tfsn_frozen_r74_ogbench_antmaze_large_preparation_r23",
+  "claim_level": "fresh_reward_free_support_hidden_goal_development_only",
+  "declared_deviations": [
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The frozen official CRL executor has 18% inverted ten-command chains versus its predeclared 5% screen; this limitation was frozen before TF-SN preparation."
+    }
+  ],
+  "oracle_inputs": [],
+  "preparation_seed": 0,
+  "executor_checkpoint_sha256": "3c8cdfcae99399d70ff5de0407f5b641b6b7fc8cb4c9d33ce8edb1326de187cd",
+  "panel": {
+    "tasks": 5,
+    "episodes_per_task": 20,
+    "selection_seed": 30000000,
+    "selection_candidates": 10000,
+    "selection_rule": "draw_10000_start_goal_pairs_without_replacement_from_held_out_validation_achieved_states_then_select_the_pair_nearest_each_of_five_evenly_spaced_empirical_distance_quantiles",
+    "source": "audited_held_out_validation_achieved_states",
+    "validation_dataset_sha256": "e9a4126825faefb57c34c29f1ee423858dbc4b6f71d9a9846a8b8bdb908b44a1",
+    "native_ogbench_task_rows_loaded": false,
+    "native_ogbench_evaluation_goals_loaded": false
+  },
+  "execution": {
+    "primitive_steps_per_episode": 1000,
+    "fixed_command_duration": 100,
+    "commands_per_episode": 10,
+    "commands_per_episode_derivation": "1000 / 100",
+    "evaluation_seed": 30010000,
+    "success_radius_m_evaluator_only": 0.5,
+    "success_radius_read_by_planner": false,
+    "task_reward_used": false,
+    "environment_reward_consumed": false,
+    "task_gradient_updates": 0
+  },
+  "reporting": {
+    "acquisition": "first_contact_episode_and_cumulative_acquisition_for_every_episode_1_through_20",
+    "coverage": "new_1m_cells_and_zero_new_cell_fraction_for_each_episode",
+    "posterior_health": "feasible_candidate_count_and_marginal_evidence_after_every_negative_update_with_no_fallback_if_exhausted",
+    "miss_diagnostic": "minimum_evaluator_only_distance_to_hidden_goal_for_each_episode",
+    "return": "pooled_success_after_first_contact_and_mean_end_to_end_success"
+  },
+  "performance_gate": null,
+  "performance_gate_reason": "first_hidden_goal_development_run_reports_behavior_without_a_post_hoc_numeric_threshold",
+  "native_evaluation_panel_accessed": false,
+  "confirmation_panel_accessed": false
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_long_route_paired_r37",
+  "status": "frozen_before_R37_panel_draw_and_outcomes",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/FIRST_ARRIVAL_ROUTER_REFERENCE_R36.md",
+  "method_reference_sha256": "4aa1c081a95c0632090c468c2b5f582742e7afc87f3c6d0a2d64f8531c761a40",
+  "method_revision_under_test": "tfsn_ogbench_antmaze_large_first_arrival_router_r36",
+  "evaluation_revision": "tfsn_ogbench_antmaze_large_long_route_paired_r37",
+  "base_preparation_revision": "tfsn_frozen_r74_ogbench_antmaze_large_preparation_r23",
+  "claim_level": "post_sealed_fresh_long_route_router_component_stress_test",
+  "declared_deviations": [
+    {
+      "name": "native_panel_already_accessed",
+      "scope": "evidence_status",
+      "reason": "R37 is post-sealed development evidence. It does not load native OGBench task rows or the sealed hidden-goal panel."
+    },
+    {
+      "name": "long_route_stress_selection",
+      "scope": "panel_representativeness",
+      "reason": "The panel deliberately selects the longest geometry-only routes from a fixed held-out candidate draw. It is a router stress test, not an estimate of average OGBench performance."
+    },
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The unchanged official CRL executor has 18% inverted ten-command chains versus the predeclared 5% screen."
+    }
+  ],
+  "oracle_inputs": [
+    "maze_geometry_used_only_to_freeze_long_route_stress_pairs_and_compute_posthoc_geodesic_progress"
+  ],
+  "component_question": "does_R36_first_arrival_routing_match_or_exceed_direct_CRL_on_fresh_long_held_out_routes",
+  "pinned_artifacts": {
+    "R36_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/FIRST_ARRIVAL_ROUTER_PROTOCOL_R36.json",
+      "sha256": "0fae4dc35a972e100cfa47170311ded9c226e288d1213736f8ea8b6e401c3ce5"
+    },
+    "executor_freeze": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json",
+      "sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9"
+    },
+    "preparation_seed0_final_audit": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r23/audit/final_specification.json",
+      "sha256": "ff1b30ef79d622167ce4f41d66036751069362294cf7de2cda3bdc1c26ccf12c"
+    }
+  },
+  "unchanged_components": {
+    "executor": "official_OGBench_CRL_1M_seed0",
+    "preparation": "R23_seed0_final_reward_free_runtime",
+    "router": "R36_bounded_first_arrival_with_R71_link_correction",
+    "candidate_commands": "R29_exact_recorded_and_model_bridge_candidates",
+    "consequence_model": "R23_factorized_consequence_ensemble",
+    "ensemble_reduction": "pessimistic_minimum",
+    "maze_geometry_planner_role": "none",
+    "task_reward_planner_role": "none"
+  },
+  "panel": {
+    "tasks": 5,
+    "episodes_per_task": 5,
+    "selection_seed": 37000000,
+    "candidate_pairs": 10000,
+    "euclidean_shortlist": 128,
+    "selection_rule": "exclude_rows_consumed_by_R29_and_R30_then_draw_10000_disjoint_start_goal_pairs_without_replacement_rank_the_128_largest_euclidean_pairs_by_exact_geometry_only_maze_geodesic_and_keep_the_five_longest",
+    "source": "audited_held_out_validation_achieved_states",
+    "validation_dataset_sha256": "e9a4126825faefb57c34c29f1ee423858dbc4b6f71d9a9846a8b8bdb908b44a1",
+    "excluded_panels": [
+      {
+        "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/supplied_goal_development_r29/panel.json",
+        "sha256": "0b3f22280b592ec8476120a2642d74932f8ab52a2db8e7f8824ea85682ea73e7"
+      },
+      {
+        "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hidden_goal_development_r30/panel.json",
+        "sha256": "a31ccf41d2e47be3462801d308849753ad8e8bcde021dd49c3b36a7947ffc301"
+      }
+    ],
+    "native_ogbench_task_rows_loaded": false,
+    "sealed_hidden_goal_panel_loaded": false
+  },
+  "execution": {
+    "primitive_steps_per_episode": 1000,
+    "fixed_command_duration": 100,
+    "commands_per_episode": 10,
+    "commands_per_episode_derivation": "1000 / 100",
+    "evaluation_seed": 37100000,
+    "success_radius_m_evaluator_only": 0.5,
+    "success_radius_read_by_planner": false,
+    "task_reward_used": false,
+    "environment_reward_consumed": false,
+    "task_gradient_updates": 0,
+    "paired_reset_seeds": true,
+    "online_correction_scope": "reset_every_physical_episode"
+  },
+  "direct_controller": {
+    "policy": "same_frozen_official_CRL_checkpoint",
+    "goal_input": "full_29D_held_out_validation_goal_observation",
+    "goal_fixed_for_entire_episode": true,
+    "planner_used": false,
+    "gradient_updates": 0
+  },
+  "r36_controller": {
+    "task_input": "supplied_goal_XY_only",
+    "executor_command_goal": "synthetic_full_goal_observation_from_each_command_start_with_XY_replaced",
+    "planner": "R36_bounded_first_arrival_router",
+    "gradient_updates": 0
+  },
+  "gate": {
+    "r36_success_rate_not_below_direct_CRL": true,
+    "R36_selected_scores_bounded_by_one": true,
+    "R36_value_tables_bounded_by_one": true,
+    "threshold_selection": "declared_before_panel_draw_and_evaluation"
+  },
+  "native_evaluation_panel_accessed_before_revision": true,
+  "native_task_rows_loaded_by_r37": false,
+  "sealed_hidden_goal_panel_loaded_by_r37": false
+}

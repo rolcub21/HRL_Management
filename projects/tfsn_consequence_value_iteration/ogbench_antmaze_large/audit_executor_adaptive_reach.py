@@ -32,12 +32,32 @@ def load_audit_protocol(path: Path, development_protocol: dict) -> dict:
         raise RuntimeError("adaptive reach audit must freeze the executor hash")
     contract = protocol["audit_contract"]
     frozen = development_protocol["frozen_method_instantiation"]
-    if int(contract["command_duration_primitive_steps"]) != int(
-        frozen["command_duration_primitive_steps"]
-    ):
-        raise RuntimeError("adaptive audit changed the frozen command duration")
-    if int(contract["commands_per_chain"]) != int(frozen["episode_commands"]):
-        raise RuntimeError("adaptive audit changed the frozen command horizon")
+    comparison = protocol.get("counterfactual_contract_comparison")
+    if comparison is None:
+        if int(contract["command_duration_primitive_steps"]) != int(
+            frozen["command_duration_primitive_steps"]
+        ):
+            raise RuntimeError("adaptive audit changed the frozen command duration")
+        if int(contract["commands_per_chain"]) != int(frozen["episode_commands"]):
+            raise RuntimeError("adaptive audit changed the frozen command horizon")
+    else:
+        parent_report = Path(comparison["parent_tau100_audit_report"])
+        if base.sha256(parent_report) != comparison[
+            "parent_tau100_audit_report_sha256"
+        ]:
+            raise RuntimeError("counterfactual audit parent report changed")
+        frozen_steps = int(frozen["command_duration_primitive_steps"]) * int(
+            frozen["episode_commands"]
+        )
+        physical_steps = int(contract["physical_episode_primitive_steps"])
+        if physical_steps != frozen_steps:
+            raise RuntimeError("counterfactual audit changed total physical steps")
+        if int(contract["command_duration_primitive_steps"]) * int(
+            contract["commands_per_chain"]
+        ) != physical_steps:
+            raise RuntimeError("counterfactual audit command partition is incomplete")
+        if comparison["status"] != "audit_only_not_a_method_revision":
+            raise RuntimeError("counterfactual command duration was not quarantined")
     if contract["distance_cutoffs_m"] or contract["fixed_metric_distance_band"] is not None:
         raise RuntimeError("adaptive audit may not use a metric distance band")
     return protocol
@@ -168,6 +188,10 @@ def freeze_bank(args: argparse.Namespace) -> dict:
         "task_reward_used": False,
         "passed": True,
     }
+    if protocol.get("counterfactual_contract_comparison") is not None:
+        report["physical_episode_primitive_steps"] = int(
+            protocol["audit_contract"]["physical_episode_primitive_steps"]
+        )
     base.atomic_json(args.bank_meta, report)
     print(json.dumps(report, indent=2, sort_keys=True))
     return report
@@ -226,6 +250,14 @@ def evaluate(args: argparse.Namespace) -> dict:
     native = env.unwrapped if hasattr(env, "unwrapped") else env
     if bool(native._terminate_at_goal) or native._success_timing != "post":
         raise RuntimeError("adaptive audit environment violates fixed contract")
+    control_timestep_seconds = float(native.dt)
+    declared_timestep = protocol["audit_contract"].get(
+        "control_timestep_seconds"
+    )
+    if declared_timestep is not None and not np.isclose(
+        control_timestep_seconds, float(declared_timestep), rtol=0.0, atol=1e-12
+    ):
+        raise RuntimeError("adaptive audit control timestep differs from its protocol")
 
     with np.load(args.validation, allow_pickle=False) as data:
         validation_observation = np.asarray(data["observations"], dtype=np.float32)
@@ -332,6 +364,14 @@ def evaluate(args: argparse.Namespace) -> dict:
         env.close()
 
     inversion = base.chain_inversion_summary(rows)
+    contacted_chains = {int(row["chain"]) for row in rows if row["contact"]}
+    chain_contact = {
+        "chains": int(len(bank["reset_index"])),
+        "chains_with_contact": int(len(contacted_chains)),
+        "chain_contact_rate": float(
+            len(contacted_chains) / max(len(bank["reset_index"]), 1)
+        ),
+    }
     maximum_inversion = float(protocol["decision"]["maximum_chain_inversion_rate"])
     finite_metrics = all(
         np.isfinite(row[key])
@@ -365,6 +405,15 @@ def evaluate(args: argparse.Namespace) -> dict:
         "task_reward_not_used": True,
         "no_task_gradient_updates": True,
     }
+    if declared_timestep is not None:
+        checks["declared_control_timestep_matches_runtime"] = bool(
+            np.isclose(
+                control_timestep_seconds,
+                float(declared_timestep),
+                rtol=0.0,
+                atol=1e-12,
+            )
+        )
     payload = {
         "schema_version": 1,
         "protocol_id": protocol["protocol_id"],
@@ -433,6 +482,77 @@ def evaluate(args: argparse.Namespace) -> dict:
         "task_gradient_updates": 0,
         "passed": all(checks.values()),
     }
+    comparison = protocol.get("counterfactual_contract_comparison")
+    if comparison is not None:
+        payload["control_timestep_seconds"] = control_timestep_seconds
+        payload["command_duration_seconds"] = (
+            command_steps * control_timestep_seconds
+        )
+        payload["chain_contact"] = chain_contact
+        parent = json.loads(Path(comparison["parent_tau100_audit_report"]).read_text())
+        parent_contacted_chains = {
+            int(row["chain"]) for row in parent["rows"] if row["contact"]
+        }
+        parent_chain_contact_rate = len(parent_contacted_chains) / max(
+            int(parent["chains"]), 1
+        )
+        payload["counterfactual_comparison"] = {
+            "parent_tau100_audit_report": str(
+                Path(comparison["parent_tau100_audit_report"]).resolve()
+            ),
+            "parent_tau100_audit_report_sha256": comparison[
+                "parent_tau100_audit_report_sha256"
+            ],
+            "automatic_adoption_verdict": None,
+            "automatic_adoption_verdict_reason": comparison[
+                "automatic_adoption_verdict_reason"
+            ],
+            "tau100": {
+                "command_duration_primitive_steps": int(
+                    parent["command_duration_primitive_steps"]
+                ),
+                "commands_per_chain": int(parent["commands_per_chain"]),
+                "chain_inversion_rate": float(
+                    parent["chain_inversion"]["chain_inversion_rate"]
+                ),
+                "command_contact_rate": float(
+                    parent["overall"]["contact_rate_at_evaluator_radius"]
+                ),
+                "chain_contact_rate": float(parent_chain_contact_rate),
+                "mean_displacement_m": float(
+                    parent["overall"]["displacement_mean_m"]
+                ),
+            },
+            "tau_counterfactual": {
+                "command_duration_primitive_steps": command_steps,
+                "commands_per_chain": episode_commands,
+                "chain_inversion_rate": float(inversion["chain_inversion_rate"]),
+                "command_contact_rate": float(
+                    payload["overall"]["contact_rate_at_evaluator_radius"]
+                ),
+                "chain_contact_rate": float(chain_contact["chain_contact_rate"]),
+                "mean_displacement_m": float(
+                    payload["overall"]["displacement_mean_m"]
+                ),
+            },
+            "difference_counterfactual_minus_tau100": {
+                "chain_inversion_rate": float(
+                    inversion["chain_inversion_rate"]
+                    - parent["chain_inversion"]["chain_inversion_rate"]
+                ),
+                "command_contact_rate": float(
+                    payload["overall"]["contact_rate_at_evaluator_radius"]
+                    - parent["overall"]["contact_rate_at_evaluator_radius"]
+                ),
+                "chain_contact_rate": float(
+                    chain_contact["chain_contact_rate"] - parent_chain_contact_rate
+                ),
+                "mean_displacement_m": float(
+                    payload["overall"]["displacement_mean_m"]
+                    - parent["overall"]["displacement_mean_m"]
+                ),
+            },
+        }
     base.atomic_json(args.output, payload)
     print(json.dumps(payload, indent=2, sort_keys=True))
     if not payload["passed"]:

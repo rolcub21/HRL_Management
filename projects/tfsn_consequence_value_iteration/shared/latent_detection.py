@@ -65,19 +65,28 @@ class LatentRadiusPosterior:
     """Analytic posterior for a hidden goal and threshold radius.
 
     The prior is uniform over unique recorded states and log-uniform over rho
-    in ``[sigma, exact support diameter]``. Each goal retains an exact feasible
-    interval ``[lower, upper)`` for rho; no radius discretization is used.
+    in ``[rho_min, exact support diameter]``. Historical callers may still pass
+    ``sigma``; new revisions pass an independently measured observation scale.
+    Each goal retains an exact feasible interval ``[lower, upper)`` for rho;
+    no radius discretization is used.
     """
 
-    def __init__(self, recorded_goal_xy: np.ndarray, sigma: float):
-        if not np.isfinite(sigma) or float(sigma) <= 0.0:
-            raise ValueError("landing sigma must be finite and positive")
+    def __init__(
+        self, recorded_goal_xy: np.ndarray, sigma: float | None = None, *,
+        rho_min: float | None = None,
+    ):
+        if rho_min is None:
+            rho_min = sigma
+        elif sigma is not None and float(sigma) != float(rho_min):
+            raise ValueError("sigma and rho_min declare different radius floors")
+        if rho_min is None or not np.isfinite(rho_min) or float(rho_min) <= 0.0:
+            raise ValueError("rho_min must be finite and positive")
         self.goal_xy = _unique_recorded_support(recorded_goal_xy)
         self.goal_dim = int(self.goal_xy.shape[1])
-        self.rho_min = float(sigma)
+        self.rho_min = float(rho_min)
         self.rho_max = exact_support_diameter(self.goal_xy)
         if not self.rho_max > self.rho_min:
-            raise ValueError("reachable-support diameter must exceed landing sigma")
+            raise ValueError("reachable-support diameter must exceed rho_min")
         self._prior_per_goal = 1.0 / float(len(self.goal_xy))
         self._prior_log_width = float(np.log(self.rho_max / self.rho_min))
         self.lower = np.full(len(self.goal_xy), self.rho_min, np.float64)

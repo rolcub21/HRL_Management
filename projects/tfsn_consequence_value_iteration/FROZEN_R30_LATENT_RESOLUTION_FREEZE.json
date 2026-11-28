@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "freeze_id": "tfsn_frozen_latent_resolution_r30_v1",
+  "status": "frozen_before_multiseed_preparation_and_sealed_evaluation",
+  "frozen_on": "2026-11-28",
+  "method_revision": "tfsn_frozen_latent_resolution_r30_v1",
+  "base_method_reference": "projects/tfsn_consequence_value_iteration/FROZEN_R74_METHOD_SPECIFICATION.md",
+  "base_method_reference_sha256": "32e1da229df4b2bf2e3c1c0a85411272766e0c50a0ed282a536212582fb54f69",
+  "development_addendum": "projects/tfsn_consequence_value_iteration/R30_LATENT_RESOLUTION_METHOD_SPECIFICATION.md",
+  "development_addendum_sha256": "bf089d0400d87640f07acd5a3f367108e066e72c7f827458934eae6b25ae87e0",
+  "method_reference": "projects/tfsn_consequence_value_iteration/FROZEN_R30_LATENT_RESOLUTION_METHOD_SPECIFICATION.md",
+  "method_reference_sha256": "f51c5442d4c5cb808ec380bfcb143b8b025cf6f4d110b68f91964645a4db3d64",
+  "claim_level": "frozen_cross_domain_method_settings_with_ogbench_seed0_development_support",
+  "declared_deviations": [
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The frozen official OGBench CRL executor has 18% inverted ten-command chains; it remains selected because every audited replacement was worse."
+    }
+  ],
+  "oracle_inputs": [],
+  "rho_min": {
+    "estimator": "one_half_median_of_all_adjacent_primitive_goal_space_displacements_in_reward_free_preparation",
+    "movement_filter": null,
+    "zero_estimate_policy": "fail_without_fallback"
+  },
+  "hub_coverage": {
+    "landing_distribution": "isotropic_gaussian_centered_at_hub_with_covariance_sigma_squared_identity",
+    "integration": "spherical_radial_cubature",
+    "integration_points": "twice_executor_goal_dimension"
+  },
+  "ogbench_seed0_development_evidence": {
+    "preparation": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r23",
+    "scale_report": "projects/tfsn_consequence_value_iteration/results/latent_resolution_r30/scales.json",
+    "scale_report_sha256": "5d7b4d84ea176b1ee11226caf6fbe43209e3dd64eb74f6f9e1aa044247470959",
+    "hidden_goal_summary": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hidden_goal_development_r30/summary.json",
+    "hidden_goal_summary_sha256": "4d264a249fee979476e0a8b6ae4b341728ff44f1ad3b35e1c1d4beecb4b07eff",
+    "tasks": 5,
+    "acquired_tasks": 5,
+    "acquisition_at_5": 1.0,
+    "posterior_collapse_count": 0,
+    "evidence_status": "consumed_development_not_confirmation"
+  },
+  "prospective_work": {
+    "preparation_seeds": [1, 2],
+    "native_supplied_goal_task_ids": [1, 2, 3, 4, 5],
+    "fresh_hidden_goal_panel": "must_be_frozen_before_outcome_evaluation",
+    "native_panel_accessed_at_freeze": false
+  },
+  "environment_specific_policy_rules": [],
+  "benchmark_success_radius_read_by_planner": false,
+  "task_reward_used_for_planning_or_training": false
+}

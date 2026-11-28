@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_stochastic_landing_router_r39",
+  "status": "frozen_before_R39_transition_artifact_or_gate_outcomes",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R39.md",
+  "method_reference_sha256": "cb0ca45023fc295951c7dda520e5b735d7aadef7b6c73841d390611df1a14dfc",
+  "method_revision": "tfsn_ogbench_antmaze_large_stochastic_landing_router_r39",
+  "base_method_revision": "tfsn_ogbench_antmaze_large_first_arrival_router_r36",
+  "base_preparation_revision": "tfsn_frozen_r74_ogbench_antmaze_large_preparation_r23",
+  "claim_level": "post_sealed_stochastic_landing_router_component_development",
+  "declared_deviations": [
+    {
+      "name": "native_panel_already_accessed",
+      "scope": "evidence_status",
+      "reason": "R39 is post-sealed development and loads neither native task rows nor the sealed hidden-goal panel."
+    },
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The unchanged official CRL executor has 18 percent inverted ten-command chains versus the predeclared 5 percent screen."
+    },
+    {
+      "name": "component_mean_quadrature",
+      "scope": "consequence_integration",
+      "reason": "R39 preserves the frozen method's exact weighted mixture-component-mean quadrature rather than integrating within-component Gaussian variance."
+    }
+  ],
+  "oracle_inputs": [
+    "maze_geometry_used_only_by_the_frozen_R37_panel_and_posthoc_geodesic_progress_diagnostic"
+  ],
+  "transition_semantics": "pessimistic_ensemble_full_mixture_landing_first_arrival",
+  "inverted_landing_semantics": "absorbing_dead_state_value_zero",
+  "online_correction": "model_distribution_prior_weight_one_plus_similar_realized_endpoint_point_masses",
+  "model_prior_weight": 1.0,
+  "landing_alias_truncation_sigmas": 3.0,
+  "landing_alias_truncation_source": "shared/method_manifest.json:categories.global_computational.situation_density_truncation_sigmas",
+  "landing_alias_rule": "each_spatial_component_mean_to_nearest_roadmap_node_inside_declared_radius",
+  "truncated_mass_policy": "zero_value_not_renormalized_and_reported_separately_from_flip_mass",
+  "truncated_mass_negligibility_rule": "mean_dropped_mass_no_larger_than_float32_machine_epsilon",
+  "same_backup_scope": [
+    "supplied_goal",
+    "return",
+    "hub_reachability"
+  ],
+  "computational": {
+    "artifact_node_shard": 128,
+    "artifact_node_shard_source": "shared/method_manifest.json:categories.global_computational.artifact_node_shard",
+    "pair_inference_batch": 4096,
+    "pair_inference_batch_source": "shared/method_manifest.json:categories.global_computational.pair_inference_batch",
+    "spatial_components_per_head": 5,
+    "spatial_components_source": "shared/method_manifest.json:categories.global_computational.mixture_components"
+  },
+  "unchanged_components": {
+    "executor": "official_OGBench_CRL_1M_seed0",
+    "preparation": "R23_seed0_final_reward_free_runtime",
+    "candidate_commands": "R29_exact_recorded_and_model_bridge_candidates",
+    "consequence_model": "R23_factorized_consequence_ensemble",
+    "ensemble_reduction": "pessimistic_minimum",
+    "online_similarity": "R71_continuous_sigma_kernel_over_source_command_and_destination",
+    "maze_geometry_planner_role": "none",
+    "task_reward_planner_role": "none"
+  },
+  "execution": {
+    "primitive_steps_per_episode": 1000,
+    "fixed_command_duration": 100,
+    "commands_per_episode": 10,
+    "commands_per_episode_derivation": "1000 / 100",
+    "evaluation_seed": 37100000,
+    "success_radius_m_evaluator_only": 0.5,
+    "success_radius_read_by_planner": false,
+    "task_reward_used": false,
+    "environment_reward_consumed": false,
+    "task_gradient_updates": 0,
+    "paired_reset_seeds": true,
+    "online_correction_scope": "reset_every_physical_episode"
+  },
+  "gate": {
+    "panel": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/long_route_paired_r37/panel.json",
+    "panel_sha256": "1a7e0be0874d92f2834bcc4005fa868ae7d6a913b3c222937a22b05e753f8441",
+    "tasks": 5,
+    "episodes_per_task": 5,
+    "direct_CRL_success_rate": 0.88,
+    "requirements": [
+      "R39_success_rate_at_least_0p88",
+      "R39_success_rate_not_below_paired_direct_CRL",
+      "R39_geodesic_progress_per_100_steps_not_below_paired_direct_CRL",
+      "all_values_bounded_in_zero_one",
+      "starting_value_calibration_reported",
+      "selected_command_landing_distribution_calibration_reported_after_gate"
+    ]
+  },
+  "native_evaluation_panel_accessed_before_revision": true,
+  "native_task_rows_loaded_by_r39": false,
+  "sealed_hidden_goal_panel_loaded_by_r39": false
+}

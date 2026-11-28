@@ -26,6 +26,13 @@ from .frozen_r74_planner import (
     load_protocol as load_frozen_r74_port_protocol,
     load_frozen_r74_planner,
 )
+from .latent_resolution_r30 import (
+    METHOD_REVISION as LATENT_RESOLUTION_R30_METHOD_REVISION,
+    SCALE_REPORT as LATENT_RESOLUTION_R30_SCALE_REPORT,
+    SHARED_PROTOCOL as LATENT_RESOLUTION_R30_PROTOCOL,
+    contract as load_latent_resolution_r30_contract,
+    load_planner_r30,
+)
 from projects.tfsn_consequence_value_iteration.shared.settings import (
     COMMAND_STEPS,
     CONSUMPTIVE_LOOKAHEAD_BEAM_WIDTH,
@@ -237,12 +244,15 @@ def main():
     parser.add_argument("--consumptive-lookahead", action="store_true")
     parser.add_argument("--panel-protocol", type=Path)
     parser.add_argument("--frozen-r74-port", action="store_true")
+    parser.add_argument("--latent-resolution-r30", action="store_true")
     args = parser.parse_args()
     started = time.time()
 
     if args.reference_method:
         args.advance_weighting = True
         args.consumptive_lookahead = True
+    if args.latent_resolution_r30:
+        args.frozen_r74_port = True
     if args.frozen_r74_port:
         args.reference_method = True
         args.advance_weighting = True
@@ -301,7 +311,15 @@ def main():
         for key, value in artifact_hashes.items():
             if value != expected_artifacts[key]:
                 raise ValueError(f"hidden-goal R11 artifact changed: {key}")
-    if args.frozen_r74_port:
+    if args.latent_resolution_r30:
+        roadmap_planner = load_planner_r30(
+            models=args.models,
+            roadmap=args.roadmap,
+            planner=args.planner,
+            device=args.device,
+            seed=4101,
+        )
+    elif args.frozen_r74_port:
         roadmap_planner = load_frozen_r74_planner(
             models=args.models,
             roadmap=args.roadmap,
@@ -319,7 +337,9 @@ def main():
             advance_weighting=args.advance_weighting,
             consumptive_lookahead=args.consumptive_lookahead,
         )
-    if args.frozen_r74_port:
+    if args.latent_resolution_r30:
+        method_revision = LATENT_RESOLUTION_R30_METHOD_REVISION
+    elif args.frozen_r74_port:
         method_revision = FROZEN_R74_PORT_METHOD_REVISION
     elif panel_contract is not None:
         method_revision = panel_contract["method_revision"]
@@ -388,7 +408,20 @@ def main():
         values = [task["metrics"][name] for task in tasks if task["metrics"][name] is not None]
         summary_metrics[name] = float(np.mean(values)) if values else None
     used_panel_subset = len(names) < full_panel_tasks or len(panel) < full_panel_rows
-    if args.frozen_r74_port:
+    if args.latent_resolution_r30:
+        r30_contract, _r30_scales, _r30_domain = (
+            load_latent_resolution_r30_contract()
+        )
+        claim_level = r30_contract["claim_level"]
+        declared_deviations = list(r30_contract["declared_deviations"])
+        if used_panel_subset:
+            claim_level = f"{claim_level}_subset"
+            declared_deviations.append(
+                "only_a_subset_of_the_declared_development_regression_is_used"
+            )
+        oracle_inputs = list(r30_contract["oracle_inputs"])
+        experiment_id = LATENT_RESOLUTION_R30_METHOD_REVISION
+    elif args.frozen_r74_port:
         port_contract = load_frozen_r74_port_protocol()
         claim_level = port_contract["claim_level"]
         declared_deviations = list(port_contract["declared_deviations"])
@@ -435,12 +468,18 @@ def main():
         "schema_version": 1,
         "experiment_id": experiment_id,
         "method_reference": (
-            load_frozen_r74_port_protocol()["method_reference"]
-            if args.frozen_r74_port else contract["method_reference"]
+            load_latent_resolution_r30_contract()[0]["method_reference"]
+            if args.latent_resolution_r30 else (
+                load_frozen_r74_port_protocol()["method_reference"]
+                if args.frozen_r74_port else contract["method_reference"]
+            )
         ),
         "method_protocol_sha256": (
-            sha256(FROZEN_R74_PORT_PROTOCOL)
-            if args.frozen_r74_port else None
+            sha256(LATENT_RESOLUTION_R30_PROTOCOL)
+            if args.latent_resolution_r30 else (
+                sha256(FROZEN_R74_PORT_PROTOCOL)
+                if args.frozen_r74_port else None
+            )
         ),
         "method_revision": method_revision,
         "claim_level": claim_level,
@@ -465,9 +504,11 @@ def main():
         "success_radius_evaluator_only_m": float(evaluator["success_radius_m_evaluator_only"]),
         "success_radius_read_by_acquisition_planner": False,
         "acquisition_search_posterior": (
-            "area_weighted_latent_radius_exact_posterior"
-            if args.frozen_r74_port
-            else "gaussian_complement_at_landing_precision"
+            "area_weighted_latent_radius_primitive_resolution_landing_integrated"
+            if args.latent_resolution_r30 else (
+                "area_weighted_latent_radius_exact_posterior"
+                if args.frozen_r74_port else "gaussian_complement_at_landing_precision"
+            )
         ),
         "acquisition_detection_radius_m": None,
         "return_field_sigma_m": float(roadmap_planner.sigma),
@@ -476,6 +517,11 @@ def main():
             args.reference_method
         ),
         "frozen_r74_cross_domain_port": bool(args.frozen_r74_port),
+        "latent_resolution_r30": bool(args.latent_resolution_r30),
+        "latent_resolution_scale_report": (
+            str(LATENT_RESOLUTION_R30_SCALE_REPORT.resolve())
+            if args.latent_resolution_r30 else None
+        ),
         "consumptive_lookahead_depth_global": (
             int(CONSUMPTIVE_LOOKAHEAD_DEPTH)
             if args.consumptive_lookahead else None

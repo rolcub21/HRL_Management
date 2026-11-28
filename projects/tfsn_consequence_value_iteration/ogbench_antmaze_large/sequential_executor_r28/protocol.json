@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_sequential_executor_r28_v1",
+  "method_revision": "sequential_boundary_return_exact_hindsight_residual_r28",
+  "status": "frozen_before_training",
+  "claim_level": "executor_development_only_no_tfsn_or_native_task_verdict",
+  "audit_scope": "R28_executor_only_on_frozen_R21_bank_no_TF_SN_or_native_task_verdict",
+  "parent_development_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/DEVELOPMENT_PROTOCOL.json",
+  "parent_development_protocol_sha256": "67b7b63f4fa75c7aa7469ef4ed7d776409a31b60192c6c809e58c7437a2f3919",
+  "parent_audit_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_ADAPTIVE_REACH_AUDIT_PROTOCOL.json",
+  "parent_audit_protocol_sha256": "a0c4bb6da28db7ec88edc2c69e7b16ea70cf2a04350ece6e7cf340e8bc62831d",
+  "failed_parent": {
+    "protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/sequential_executor_r27/protocol.json",
+    "protocol_sha256": "69887b1585ea6749af31fe339f91c2a805482c4d13b6cebc8bfe631be972f910",
+    "stage1_training_summary_sha256": "38fbceb8634dd61cfa9f97a3b5d2c26c3514a3412095dd378684493b309b0d00",
+    "stage1_audit_sha256": "867c99b3a8e59b0a6a5826ea7c1d254be15190490a36eb4da4097008a016d019",
+    "observed_chain_inversion_rate": 0.02,
+    "observed_contact_rate": 0.014,
+    "failure": "hindsight_goal_changed_the_frozen_base_action_but_reused_the_original_residual"
+  },
+  "source_executor": {
+    "name": "official_OGBench_CRL_1M_seed0",
+    "record": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/executor/seed0/executor.json",
+    "record_sha256": "4d7e0cc9ffb929ac5a81d331f9f352d8ef180af59e102b4be2e5020a16b5dfe2",
+    "checkpoint_sha256": "3c8cdfcae99399d70ff5de0407f5b641b6b7fc8cb4c9d33ce8edb1326de187cd",
+    "offline_training_steps": 1000000,
+    "initialization": "frozen_deterministic_CRL_action_plus_zero_residual"
+  },
+  "objective": {
+    "command_duration_primitive_steps": 100,
+    "policy_observation": "native_29D_plus_relative_XY_command_plus_normalized_command_time_remaining",
+    "policy_observation_dimension": 32,
+    "boundary_reward": "indicator(endpoint_XY_error_le_frozen_reference_sigma)",
+    "intermediate_reward": 0.0,
+    "goal_switch": "exactly_at_command_boundary_without_physical_reset",
+    "sequence_terminal": "only_after_the_curriculum_sequence_length",
+    "primitive_discount": 0.998,
+    "task_reward_used": false,
+    "native_task_rows_accessed": false,
+    "native_task_goals_accessed": false
+  },
+  "landing_scale": {
+    "record": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/outcome_executor_r24/SIGMA_FREEZE_V3.json",
+    "record_sha256": "e7944f0a2048ca7874f86c00c6dc8e3a4724d142a7eeca4058ff6bd967c8a18c",
+    "role": "frozen_reference_executor_landing_mode_threshold",
+    "post_training_rule": "TF_SN_preparation_remeasures_the_selected_executor_own_sigma"
+  },
+  "feasible_goal_bank": {
+    "recorded_transition_bank": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/sequential_executor_r27/artifacts/recorded_transition_bank.npz",
+    "recorded_transition_bank_sha256": "b4438caf3e1250f7934619dfb325bdd536014e2579a8c1a29537e81febd2b94b",
+    "derivation": "every_exact_100_step_source_endpoint_pair_in_the_complete_reward_free_OGBench_training_split",
+    "selection": "endpoint_of_the_exact_nearest_recorded_source_in_the_frozen_standardized_native_state_metric;_frozen_row_wins_exact_ties",
+    "online_growth": "each_executed_command_start_and_endpoint_is_added",
+    "hindsight": "one_replay_copy_of_each_current_command_with_its_goal_replaced_by_its_actual_endpoint",
+    "hindsight_action": "executed_action_minus_frozen_CRL_base_action_for_the_relabeled_goal",
+    "hindsight_action_reconstruction": "asserted_exact_for_every_replay_transition",
+    "distance_cutoff": null,
+    "candidate_cap": null,
+    "maze_geometry_used": false
+  },
+  "learner": {
+    "algorithm": "Stable_Baselines3_SAC_exact_residual_over_frozen_official_CRL_actor",
+    "training_seed": 42,
+    "parallel_environments": 16,
+    "action_dimension": 8,
+    "residual_action_range": [-2.0, 2.0],
+    "residual_range_derivation": "difference_of_any_two_actions_in_the_executor_action_range_minus1_to_plus1",
+    "executed_action": "clip(frozen_CRL_deterministic_action_plus_SAC_residual,-1,1)",
+    "residual_initialization": "zero_mean_head;_zero_residual_during_learning_starts",
+    "batch_size": 256,
+    "buffer_size": 1000000,
+    "ent_coef": "auto_0.1",
+    "learning_rate": 0.0003,
+    "learning_starts_environment_steps": 10000,
+    "network": "4x256_ReLU",
+    "target_tau": 0.03,
+    "use_sde": false
+  },
+  "curriculum": {
+    "stage_environment_steps": 500000,
+    "sequence_lengths_commands": [2, 4, 8, 10, 20],
+    "cumulative_checkpoint_steps": [500000, 1000000, 1500000, 2000000, 2500000],
+    "resume_rule": "each_stage_starts_from_the_immediately_preceding_R28_checkpoint_and_replay",
+    "audit_after_every_stage": true
+  },
+  "gate": {
+    "bank": "frozen_R21_adaptive_empirical_reach_bank",
+    "maximum_chain_inversion_rate": 0.05,
+    "minimum_contact_rate_at_evaluator_radius": 0.381,
+    "gate_role": "development_measure_after_each_curriculum_stage;_a_final_executor_requires_the_last_stage_to_pass",
+    "R21_bank_sha256": "de6a043f037f8da8399859e20c7f33993e49c55362c960f6123b6fa38bcd147b"
+  },
+  "declared_deviations": [
+    "the_official_CRL_actor_is_frozen_as_the_base_policy_but_the_sequence_return_is_optimized_by_a_new_SAC_residual",
+    "the_residual_range_is_minus2_to_plus2_so_hindsight_actions_are_exactly_representable",
+    "the_executor_training_steps_are_additional_to_the_official_CRL_one_million_step_budget",
+    "the_reference_sigma_is_borrowed_from_the_frozen_official_CRL_landing_mode_and_is_remeasured_for_TF_SN_after_selection"
+  ],
+  "oracle_inputs": [],
+  "native_evaluation_panel_accessed": false,
+  "task_reward_used": false
+}

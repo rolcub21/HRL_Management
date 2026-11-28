@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "protocol_id": "official_crl_seed0_paired_native_ogbench_antmaze_large_r32",
+  "claim_level": "post_sealed_paired_direct_executor_diagnostic",
+  "declared_deviations": [
+    {
+      "name": "protocol_written_after_tfsn_seed0_sealed_outcome",
+      "reason": "This run diagnoses whether the frozen TF-SN routing layer or its shared frozen CRL executor caused the already-recorded 26.8 percent supplied-goal result; it is not a second sealed method evaluation."
+    }
+  ],
+  "oracle_inputs": [
+    "native_OGBench_goal_observation_provided_to_the_direct_goal_conditioned_executor_as_required_by_the_official_supplied_goal_protocol"
+  ],
+  "parent_sealed_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/SEALED_EVALUATION_PROTOCOL_R31.json",
+  "parent_sealed_protocol_sha256": "6db4b749437396f47ff2c05d539ea249040908a36be60b215c3d430612f31670",
+  "executor_freeze": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json",
+  "executor_freeze_sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9",
+  "executor_checkpoint_sha256": "3c8cdfcae99399d70ff5de0407f5b641b6b7fc8cb4c9d33ce8edb1326de187cd",
+  "environment": "antmaze-large-navigate-v0",
+  "task_ids": [1, 2, 3, 4, 5],
+  "episodes_per_task": 50,
+  "primitive_steps_per_episode": 1000,
+  "success_radius_m_evaluator_only": 0.5,
+  "success_event": "first_post_step_native_success_with_agent_xy_at_most_0p5_m_from_native_goal",
+  "paired_environment_seed_rule": "31000000 + 100003 * task_index + episode_index",
+  "goal_conditioning": "full_native_goal_observation_from_OGBench_reset_info_identical_to_official_CRL_evaluation",
+  "temperature": 0.0,
+  "task_reward_used_by_executor_or_training": false,
+  "native_task_rows_already_accessed_by_parent_sealed_run": true,
+  "tfsn_planner_used": false,
+  "task_gradient_updates": 0
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_frozen_latent_resolution_r30_v1_ogbench_antmaze_large_sealed_r31",
+  "status": "frozen_before_native_or_hidden_panel_outcome_evaluation",
+  "method_reference": "projects/tfsn_consequence_value_iteration/FROZEN_R30_LATENT_RESOLUTION_METHOD_SPECIFICATION.md",
+  "method_reference_sha256": "f51c5442d4c5cb808ec380bfcb143b8b025cf6f4d110b68f91964645a4db3d64",
+  "method_freeze": "projects/tfsn_consequence_value_iteration/FROZEN_R30_LATENT_RESOLUTION_FREEZE.json",
+  "method_freeze_sha256": "a090f534df74fd444c887b18043c78e738e0766f909094ea5c5ea91f53a66e19",
+  "method_revision": "tfsn_frozen_latent_resolution_r30_v1",
+  "claim_level": "prospective_single_preparation_seed_ogbench_antmaze_large_sealed_evaluation",
+  "declared_deviations": [
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The frozen official OGBench CRL executor has 18% inverted ten-command chains; this limitation was frozen before preparation and evaluation."
+    }
+  ],
+  "oracle_inputs": [],
+  "environment": {
+    "id": "antmaze-large-navigate-v0",
+    "package": "OGBench",
+    "version": "1.2.1",
+    "primitive_steps_per_episode": 1000,
+    "command_duration_primitive_steps": 100,
+    "commands_per_episode": 10,
+    "success_radius_m_evaluator_only": 0.5,
+    "success_radius_read_by_planner": false,
+    "official_success_event": "post_step_euclidean_agent_xy_distance_to_native_goal_at_most_0p5_m",
+    "official_episode_termination": "first_success_or_1000_primitive_steps",
+    "official_goal_noise_preserved_on_every_reset": true
+  },
+  "official_ogbench_protocol_sources": [
+    {
+      "path": "/home/ai_diagnosis/SG/sn/third_party/ogbench-e344-v1.2.1/impls/utils/evaluation.py",
+      "sha256": "4d9a2732bc9ef89ce99fbc0f07a76d3f4d035783af3a658251709140ff9de3d5",
+      "role": "evaluation_runs_each_task_for_the_declared_number_of_episodes_and_reports_terminal_info_success"
+    },
+    {
+      "path": "/home/ai_diagnosis/SG/sn/third_party/ogbench-e344-v1.2.1/impls/hyperparameters.sh",
+      "sha256": "633f6e1f5311e42d0bfd6524cda7255120a0835678dcaa1227cfbf3f5cb1d9df",
+      "role": "antmaze_large_reference_commands_set_eval_episodes_to_50"
+    },
+    {
+      "path": "/home/ai_diagnosis/SG/sn/third_party/ogbench-e344-v1.2.1/ogbench/locomaze/__init__.py",
+      "sha256": "f17bf3484a5d552cfbce72b9f3c9aff481bb51b180b809681057f39200c07b60",
+      "role": "antmaze_large_episode_limit_is_1000_primitive_steps"
+    },
+    {
+      "path": "/home/ai_diagnosis/SG/sn/third_party/ogbench-e344-v1.2.1/ogbench/locomaze/maze.py",
+      "sha256": "2dc9c19fd6d0e0e2d27eae97430eaa0e816c6bc2221463bbde051ee9dc328714",
+      "role": "ant_success_is_post_step_distance_at_most_0p5_m_and_terminates_the_episode"
+    }
+  ],
+  "preparation_seeds": [0],
+  "preparations": {
+    "0": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r23"
+  },
+  "paired_environment_seed_rule": "31000000 + 100003 * task_index + episode_index",
+  "supplied_goal_panel": {
+    "source": "native_OGBench_AntMaze_Large_task_rows",
+    "task_ids": [1, 2, 3, 4, 5],
+    "episodes_per_task": 50,
+    "primitive_steps_per_episode": 1000,
+    "success_scoring": "reached_native_goal_at_any_post_step_state; episode_stops_at_first_success",
+    "task_aggregation": "arithmetic_mean_of_the_five_per_task_success_rates",
+    "goal_visible_to_planner": true,
+    "goal_visible_to_executor": false,
+    "task_rows_accessed_at_freeze": false,
+    "task_rows_accessed_only_during_evaluation": true,
+    "estimands": [
+      "success_rate",
+      "minimum_goal_distance",
+      "online_destination_arrival_rate"
+    ]
+  },
+  "hidden_goal_panel": {
+    "tasks": 5,
+    "episodes_per_task": 20,
+    "source": "audited_held_out_validation_achieved_states",
+    "selection_seed": 31000001,
+    "selection_candidates": 4096,
+    "selection_rule": "five_empirical_distance_quantiles_from_fresh_source_goal_pairs_excluding_every_consumed_R30_development_source_and_goal_row",
+    "validation_dataset_sha256": "e9a4126825faefb57c34c29f1ee423858dbc4b6f71d9a9846a8b8bdb908b44a1",
+    "panel_artifact": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/panels/hidden_goal_sealed_r31.json",
+    "outcomes_accessed_at_freeze": false,
+    "estimands": [
+      "acquisition_at_1",
+      "acquisition_at_5",
+      "acquisition_at_10",
+      "acquisition_at_20",
+      "pooled_conditional_return",
+      "mean_end_to_end_success",
+      "posterior_collapse_count",
+      "coverage_by_episode"
+    ]
+  },
+  "comparison_constraints": {
+    "same_task_rows_for_TF_SN_MEGA_SGM_and_direct_executor": true,
+    "same_environment_reset_seeds_for_every_preparation_and_baseline": true,
+    "HIQL_is_reported_not_rerun": true,
+    "hidden_and_supplied_results_reported_separately": true,
+    "tfsn_preparation_seeds": 1,
+    "reported_ogbench_baseline_training_seeds": 8,
+    "seed_count_difference_reported_explicitly": true
+  },
+  "protocol_amendment_before_panel_access": {
+    "date": "2026-11-28",
+    "reason": "replace_the_noncomparable_20_episode_supplied_goal_assumption_with_the_official_50_episode_OGBench_AntMaze_Large_protocol_and_freeze_exact_success_semantics",
+    "method_changed": false,
+    "preparation_changed": false,
+    "hidden_goal_coordinates_changed": false,
+    "native_task_rows_accessed": false,
+    "outcomes_accessed": false
+  },
+  "seed_count_amendment_before_panel_access": {
+    "date": "2026-11-28",
+    "reason": "user_elected_to_run_the_sealed_evaluation_with_completed_preparation_seed_0_only_instead_of_waiting_for_preparation_seeds_1_and_2",
+    "claim_level_changed_from": "prospective_multiseed_ogbench_antmaze_large_sealed_evaluation",
+    "claim_level_changed_to": "prospective_single_preparation_seed_ogbench_antmaze_large_sealed_evaluation",
+    "method_changed": false,
+    "preparation_seed_0_changed": false,
+    "hidden_goal_coordinates_changed": false,
+    "native_task_rows_accessed": false,
+    "outcomes_accessed": false,
+    "future_seed_1_and_2_results_role": "follow_up_replications_not_part_of_the_original_sealed_run"
+  },
+  "native_evaluation_panel_accessed_at_freeze": false,
+  "confirmation_outcomes_accessed_at_freeze": false,
+  "task_gradient_updates": 0
+}

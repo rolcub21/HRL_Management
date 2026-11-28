@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "freeze_id": "tfsn_ogbench_antmaze_large_official_crl_1m_executor_freeze_v1",
+  "status": "frozen_before_tfsn_preparation",
+  "selected_executor": "official_OGBench_CRL_1M_seed0",
+  "selection_reason": "The official checkpoint is the strongest audited executor. The literal E549 transfer did not pass the predeclared inversion gate and was worse than official CRL at every audited checkpoint.",
+  "development_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/DEVELOPMENT_PROTOCOL.json",
+  "development_protocol_sha256": "67b7b63f4fa75c7aa7469ef4ed7d776409a31b60192c6c809e58c7437a2f3919",
+  "executor_record": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/executor/seed0/executor.json",
+  "executor_record_sha256": "4d7e0cc9ffb929ac5a81d331f9f352d8ef180af59e102b4be2e5020a16b5dfe2",
+  "checkpoint": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/executor/seed0/reference_runs/TF_SN_R74_OGBench_AntMazeLarge_CRL_seed0/sd000_20261127_145608/params_1000000.pkl",
+  "checkpoint_sha256": "3c8cdfcae99399d70ff5de0407f5b641b6b7fc8cb4c9d33ce8edb1326de187cd",
+  "executor_contract": {
+    "algorithm": "official_OGBench_CRL",
+    "environment": "antmaze-large-navigate-v0",
+    "training_steps": 1000000,
+    "training_seed": 0,
+    "alpha": 0.1,
+    "discount": 0.99,
+    "checkpoint_initialization": "from_scratch"
+  },
+  "official_executor_audit": {
+    "protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_ADAPTIVE_REACH_AUDIT_PROTOCOL.json",
+    "protocol_sha256": "a0c4bb6da28db7ec88edc2c69e7b16ea70cf2a04350ece6e7cf340e8bc62831d",
+    "report": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/executor/seed0/adaptive_reach_audit_r21/audit.json",
+    "report_sha256": "acf3ae1f6703303e01bf2b0148148a42815b67438a981a5c6d2d12632c6fedf1",
+    "commands": 1000,
+    "chains": 100,
+    "commands_per_chain": 10,
+    "contact_rate_at_evaluator_radius": 0.381,
+    "chain_inversion_rate": 0.18,
+    "inverted_chains_recovered_by_chain_end": 0,
+    "native_evaluation_panel_accessed": false,
+    "task_reward_used": false
+  },
+  "rejected_literal_e549_transfer": {
+    "protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/e549_executor_r22/protocol.json",
+    "protocol_sha256": "a3386129bace919758a44c1dd5213ef9e04698a8afb83d1030e4910ee98fbda7",
+    "audit_1m": {
+      "report": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r22_e549_executor/seed42/audit_1000000_steps.json",
+      "report_sha256": "dc793ad9b329fd1db08b13a62e0e588284bd63b30b5a8495a256d0c2f5a6d342",
+      "contact_rate_at_evaluator_radius": 0.145,
+      "chain_inversion_rate": 0.45
+    },
+    "audit_2m": {
+      "report": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r22_e549_executor/seed42/audit_2000000_steps.json",
+      "report_sha256": "40385669ad63d39ad8fd87b67eb51df4f7dcfc66bfb44210e4c4a850f2822cea",
+      "contact_rate_at_evaluator_radius": 0.275,
+      "chain_inversion_rate": 0.25
+    },
+    "audit_5m": {
+      "report": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r22_e549_executor/seed42/audit_5000000_steps.json",
+      "report_sha256": "f8521583b3b342b0bf5d0b8642f2cddc9ba3a10d7fe7c08a92dfc3ae14e02976",
+      "contact_rate_at_evaluator_radius": 0.34,
+      "chain_inversion_rate": 0.29
+    },
+    "diagnosis": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r22_e549_executor/seed42/failure_diagnosis.json",
+    "diagnosis_sha256": "db8cf82e598812915840b2baa004152458ef15791c899378fb422ec257883946",
+    "diagnosis_verdict": "R22_failed_because_literal_E549_transfer_is_not_dynamically_or_geometrically_equivalent_in_OGBench_large_not_because_5m_was_insufficient_training"
+  },
+  "predeclared_executor_gate": {
+    "maximum_chain_inversion_rate": 0.05,
+    "selected_executor_passes": false,
+    "disposition": "declared_deviation_for_development_and_evaluation; freeze the strongest audited executor and report its measured limitation rather than tuning another executor on downstream TF-SN outcomes"
+  },
+  "native_evaluation_panel_accessed": false,
+  "native_task_rows_accessed": false,
+  "task_reward_used": false,
+  "task_gradient_updates": 0
+}

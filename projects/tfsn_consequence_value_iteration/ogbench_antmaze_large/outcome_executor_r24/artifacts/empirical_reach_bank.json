@@ -1,0 +1,20 @@
+{
+  "artifact": "/home/ai_diagnosis/HRL_Management/projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/outcome_executor_r24/artifacts/empirical_reach_bank.npz",
+  "artifact_sha256": "6e37c369b1144c66dc82e5f4dd5035f1a9ea8fed9c20afbd6e970682c01899b6",
+  "command_duration_primitive_steps": 100,
+  "native_evaluation_panel_accessed": false,
+  "native_task_rows_accessed": false,
+  "passed": true,
+  "protocol_id": "tfsn_ogbench_antmaze_large_outcome_aligned_executor_r24_v3",
+  "protocol_sha256": "9900676081c901862bf0aefa843cc4e4c04f61680fa9d5b43a7ff07e45ea7331",
+  "reset_rows": 1000,
+  "schema_version": 1,
+  "sigma_freeze": "/home/ai_diagnosis/HRL_Management/projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/outcome_executor_r24/SIGMA_FREEZE_V3.json",
+  "sigma_freeze_sha256": "e7944f0a2048ca7874f86c00c6dc8e3a4724d142a7eeca4058ff6bd967c8a18c",
+  "source_target_pair_initialization": "a_worker_with_no_positive_mass_self_reach_target_uses_random_actions; its achieved endpoint becomes a valid target for its exact source; this command has one hindsight replay copy and all steps count; initialization ends independently for each worker as soon as its bank has positive mass",
+  "source_target_pairs": 0,
+  "state_support_rows_used_only_for_metric_normalization": 1001000,
+  "task_reward_used": false,
+  "training_dataset": "/home/ai_diagnosis/SG/sn/datasets/ogbench/antmaze-large-navigate-v0.npz",
+  "training_dataset_sha256": "2dbe946ac107ca5ac524f82f7a72efa951ceab0be915201d6b32e612d823f2e7"
+}

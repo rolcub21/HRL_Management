@@ -1,0 +1,35 @@
+{
+  "actual_cumulative_environment_steps": [
+    502400,
+    1008000,
+    1520000,
+    2032000,
+    2544000
+  ],
+  "base_actor": "/home/ai_diagnosis/HRL_Management/projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/sequential_executor_r27/artifacts/frozen_crl_actor.npz",
+  "base_actor_max_abs_reference_error": 1.1101365089416504e-06,
+  "base_actor_sha256": "253fc07dc9c915eb775ad7e819fe08cbb6a6d52651684033d901eee83c9f13a7",
+  "checks": {
+    "R21_bank_hash_matches": true,
+    "R21_protocol_hash_matches": true,
+    "Torch_base_matches_JAX_reference": true,
+    "base_policy_is_frozen": true,
+    "development_protocol_hash_matches": true,
+    "maze_geometry_absent": true,
+    "native_panel_unopened": true,
+    "no_candidate_cap": true,
+    "no_goal_distance_cutoff": true,
+    "no_oracle_inputs": true,
+    "primitive_discount_is_frozen": true,
+    "sequence_lengths_match_declaration": true,
+    "sigma_hash_matches": true,
+    "source_checkpoint_hash_matches": true,
+    "source_record_hash_matches": true,
+    "task_reward_absent": true,
+    "training_bank_hash_matches": true
+  },
+  "passed": true,
+  "protocol": "/home/ai_diagnosis/HRL_Management/projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/sequential_executor_r27/protocol.json",
+  "protocol_sha256": "69887b1585ea6749af31fe339f91c2a805482c4d13b6cebc8bfe631be972f910",
+  "schema_version": 1
+}

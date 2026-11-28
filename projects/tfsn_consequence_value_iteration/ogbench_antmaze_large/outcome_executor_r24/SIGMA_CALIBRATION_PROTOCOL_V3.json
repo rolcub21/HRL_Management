@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_r24_landing_mode_reference_sigma_v3",
+  "status": "frozen_before_fresh_reference_executor_residual_execution",
+  "claim_level": "executor_only_reference_scale_calibration_no_TF_SN_or_native_task_verdict",
+  "parent_r24_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/outcome_executor_r24/protocol.json",
+  "parent_r24_protocol_sha256": "9900676081c901862bf0aefa843cc4e4c04f61680fa9d5b43a7ff07e45ea7331",
+  "reference_executor": {
+    "name": "official_OGBench_CRL_1M_seed0",
+    "record": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/executor/seed0/executor.json",
+    "record_sha256": "4d7e0cc9ffb929ac5a81d331f9f352d8ef180af59e102b4be2e5020a16b5dfe2",
+    "checkpoint_sha256": "3c8cdfcae99399d70ff5de0407f5b641b6b7fc8cb4c9d33ce8edb1326de187cd",
+    "policy_temperature": 0.0
+  },
+  "calibration_bank": {
+    "selection": "the_preexisting_complete_frozen_R21_adaptive_empirical_reach_support_and_its_predeclared_nearest_source_reselection_rule_executed_again_with_new_predeclared_simulator_seeds",
+    "freshness": "no_v2_endpoint_residual_or_simulator_execution_is_reused",
+    "bank": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/executor/seed0/adaptive_reach_audit_r21/bank.npz",
+    "bank_sha256": "de6a043f037f8da8399859e20c7f33993e49c55362c960f6123b6fa38bcd147b",
+    "bank_metadata": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/executor/seed0/adaptive_reach_audit_r21/bank.json",
+    "bank_metadata_sha256": "05adb001e69e3320b61b12df399958537a42acc777209ef6e372e5d2e771e3ca",
+    "held_out_validation_dataset_sha256": "e9a4126825faefb57c34c29f1ee423858dbc4b6f71d9a9846a8b8bdb908b44a1",
+    "chains": 100,
+    "commands_per_chain": 10,
+    "command_duration_primitive_steps": 100,
+    "simulator_reset_seed_base": 24300000,
+    "policy_action_key_seed": 24300001,
+    "reset_after_command_success": false,
+    "reset_after_command_failure": false,
+    "native_task_rows_accessed": false,
+    "native_task_goals_accessed": false,
+    "task_reward_used": false
+  },
+  "residual_measurement": {
+    "residual": "realized_endpoint_XY_minus_issued_command_XY",
+    "pairs": "all_1000_commands_from_the_fresh_v3_execution_under_the_frozen_adaptive_support_contract",
+    "exact_repeat_measurement": false,
+    "v2_residual_artifact_reused": false,
+    "rationale": "distinct_held_out_state_command_pairs_measure_landing_precision_while_the_new_simulator_seed_schedule_keeps_v3_execution_unseen_when_the_rule_is_frozen"
+  },
+  "within_mode_estimator": {
+    "family": "frozen_TF_SN_diagonal_Gaussian_mixture_density_ensemble_over_2D_endpoint_residuals_with_constant_context",
+    "frozen_settings": "projects/tfsn_consequence_value_iteration/shared/frozen_r74_settings.json",
+    "frozen_settings_sha256": "3e71c4ec479270994bcc47edaac025a8e4aeec9a838eb989c73a9e2a48ea1014",
+    "ensemble_members": 3,
+    "components": 5,
+    "hidden_dimension": 256,
+    "hidden_layers": 3,
+    "batch_size": 256,
+    "epochs": 200,
+    "learning_rate": 0.0003,
+    "validation_fraction": 0.1,
+    "standard_deviation_floor": 0.0001,
+    "split_bootstrap_and_initialization_seed": 24300002,
+    "landing_component": "component_with_minimum_squared_Euclidean_norm_of_its_mean_residual_selected_independently_for_each_ensemble_member",
+    "no_clear_component_rule": "always_select_the_nearest_component_without_any_minimum_weight_or_separation_requirement",
+    "exact_tie_rule": "lexicographic_minimum_of_squared_mean_norm_then_mean_x_then_mean_y_then_original_component_index",
+    "landing_sigma": "arithmetic_mean_across_ensemble_members_of_sqrt_0p5_times_selected_component_variance_x_plus_variance_y",
+    "setting_category": "frozen_global_TF_SN_estimator_settings_plus_predeclared_reproducibility_seeds"
+  },
+  "result_use": {
+    "description": "reference_executor_landing_mode_scale_frozen_before_R24_training",
+    "R24_threshold_constant_across_training": true,
+    "selected_R24_executor_sigma_remeasured_by_later_TF_SN_preparation": true,
+    "v2_unconditional_sigma_used": false
+  },
+  "declared_deviations": [
+    "the_reference_scale_is_measured_from_distinct_held_out_state_command_pairs_because_exact_deterministic_repetitions_have_zero_spread",
+    "the_scale_belongs_to_the_official_CRL_reference_executor_while_R24_SAC_is_trained_from_scratch",
+    "the_v3_execution_reuses_only_the_frozen_R21_candidate_support_and_not_v2_endpoint_outcomes"
+  ],
+  "oracle_inputs": [],
+  "native_evaluation_panel_accessed": false,
+  "task_reward_used": false
+}

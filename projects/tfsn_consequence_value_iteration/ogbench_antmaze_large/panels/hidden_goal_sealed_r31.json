@@ -1,0 +1,104 @@
+{
+  "claim_level": "prospective_single_preparation_seed_ogbench_antmaze_large_sealed_evaluation",
+  "excluded_consumed_development_rows": [
+    13251,
+    24114,
+    24452,
+    53827,
+    63204,
+    68515,
+    72813,
+    82757,
+    86037,
+    97978
+  ],
+  "method_revision": "tfsn_frozen_latent_resolution_r30_v1",
+  "native_ogbench_evaluation_goals_loaded": false,
+  "native_ogbench_task_rows_loaded": false,
+  "outcomes_accessed": false,
+  "protocol": "/home/ai_diagnosis/HRL_Management/projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/SEALED_EVALUATION_PROTOCOL_R31.json",
+  "protocol_sha256": "6db4b749437396f47ff2c05d539ea249040908a36be60b215c3d430612f31670",
+  "protocol_amendment_after_selection": "the_native_supplied_goal_evaluation_was_corrected_from_20_to_50_episodes_with_exact_OGBench_success_semantics_and_the_evaluation_was_later_limited_to_completed_preparation_seed_0_at_the_users_direction; these_hidden_rows_and_coordinates_are_unchanged_and_no_outcomes_were_accessed_before_either_amendment",
+  "schema_version": 1,
+  "selection_rule": "five_empirical_distance_quantiles_from_fresh_source_goal_pairs_excluding_every_consumed_R30_development_source_and_goal_row",
+  "selection_seed": 31000001,
+  "tasks": [
+    {
+      "distance_quantile_target": 0.1,
+      "euclidean_distance_m": 6.405123233795166,
+      "goal_validation_index": 66587,
+      "goal_xy": [
+        22.383005142211914,
+        16.933374404907227
+      ],
+      "start_validation_index": 65428,
+      "start_xy": [
+        19.48562240600586,
+        11.221038818359375
+      ],
+      "task_index": 0
+    },
+    {
+      "distance_quantile_target": 0.3,
+      "euclidean_distance_m": 11.342884063720703,
+      "goal_validation_index": 11011,
+      "goal_xy": [
+        16.403438568115234,
+        24.787199020385742
+      ],
+      "start_validation_index": 62523,
+      "start_xy": [
+        27.512928009033203,
+        22.498035430908203
+      ],
+      "task_index": 1
+    },
+    {
+      "distance_quantile_target": 0.5,
+      "euclidean_distance_m": 16.245981216430664,
+      "goal_validation_index": 55596,
+      "goal_xy": [
+        4.144625663757324,
+        18.8503360748291
+      ],
+      "start_validation_index": 3455,
+      "start_xy": [
+        20.388660430908203,
+        19.101919174194336
+      ],
+      "task_index": 2
+    },
+    {
+      "distance_quantile_target": 0.7,
+      "euclidean_distance_m": 20.761831283569336,
+      "goal_validation_index": 24002,
+      "goal_xy": [
+        20.228300094604492,
+        2.8190505504608154
+      ],
+      "start_validation_index": 77321,
+      "start_xy": [
+        19.067541122436523,
+        23.54840850830078
+      ],
+      "task_index": 3
+    },
+    {
+      "distance_quantile_target": 0.9,
+      "euclidean_distance_m": 28.38797950744629,
+      "goal_validation_index": 46989,
+      "goal_xy": [
+        0.9229517579078674,
+        15.687458992004395
+      ],
+      "start_validation_index": 43566,
+      "start_xy": [
+        24.554813385009766,
+        -0.041894130408763885
+      ],
+      "task_index": 4
+    }
+  ],
+  "validation_dataset": "/home/ai_diagnosis/SG/sn/datasets/ogbench/antmaze-large-navigate-v0-val.npz",
+  "validation_dataset_sha256": "e9a4126825faefb57c34c29f1ee423858dbc4b6f71d9a9846a8b8bdb908b44a1"
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_router_start_value_replay_r33",
+  "claim_level": "post_sealed_deterministic_router_diagnosis_only",
+  "declared_deviations": [
+    {
+      "name": "native_panel_already_accessed",
+      "reason": "The diagnostic is conditioned on the frozen seed-0 supplied-goal result and cannot be reported as prospective sealed evidence."
+    },
+    {
+      "name": "internal_value_is_not_a_probability",
+      "reason": "The deployed supplied-goal Bellman recursion adds Gaussian goal-field values and is not bounded to [0,1]; the audit reports raw start scores and does not label them reach probabilities."
+    }
+  ],
+  "oracle_inputs": [
+    "native_OGBench_task_rows_already_consumed_by_the_parent_sealed_evaluation",
+    "native_success_outcomes_already_recorded_by_the_parent_sealed_evaluation"
+  ],
+  "parent_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/SEALED_EVALUATION_PROTOCOL_R31.json",
+  "parent_protocol_sha256": "6db4b749437396f47ff2c05d539ea249040908a36be60b215c3d430612f31670",
+  "sealed_seed0_summary": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/sealed_evaluation_r31/supplied/seed0/summary.json",
+  "sealed_seed0_summary_sha256": "d3db906144f4f37fafb9f91db8dbbfd4ebd477cc16d5cd27009299114935daa6",
+  "preparation_seed": 0,
+  "task_ids": [1, 2, 3, 4, 5],
+  "episodes_per_task": 50,
+  "commands_per_episode": 10,
+  "primitive_steps_per_command": 100,
+  "paired_environment_seed_rule": "31000000 + 100003 * task_index + episode_index",
+  "online_correction_scope": "destination-arrival observations persist across all 50 episodes within a native task and reset before the next task",
+  "transient_execution_memory_scope": "online trajectory states and consumptive command memory reset at every physical episode",
+  "audit_scope": "replay_exact_frozen_TF_SN_seed0_execution_and_record_internal_start_score_before_the_first_command",
+  "required_replay_check": "every_task_episode_success_boolean_must_equal_the_parent_sealed_record",
+  "method_or_artifact_updates": false,
+  "task_gradient_updates": 0
+}

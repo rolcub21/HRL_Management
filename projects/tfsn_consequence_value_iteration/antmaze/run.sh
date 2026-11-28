@@ -389,6 +389,15 @@ run_r75_r74_twenty_episode() {
     --root "$RUNTIME_ROOT" --device "$DEVICE" "$@"
 }
 
+run_r78_latent_resolution_regression() {
+  cd "$MANAGEMENT_ROOT"
+  MPLCONFIGDIR="${MPLCONFIGDIR:-/tmp/matplotlib-r30-latent}" \
+  PYTHONPATH="${PYTHONPATH:-}:$SN_ROOT:$MANAGEMENT_ROOT" \
+    "$PYTHON_BIN" \
+    projects/tfsn_consequence_value_iteration/antmaze/r78_latent_resolution_regression.py \
+    --root "$RUNTIME_ROOT" --device "$DEVICE" "$@"
+}
+
 run_r76_return_route_correction() {
   cd "$MANAGEMENT_ROOT"
   MPLCONFIGDIR="${MPLCONFIGDIR:-/tmp/matplotlib-r76}" \
@@ -1439,6 +1448,18 @@ case "$MODE" in
     ;;
   hidden-r75-e549-5m-r74-original9-twenty-episodes)
     run_r75_r74_twenty_episode \
+      --preparation "$R52_E549_OUTPUT" evaluate
+    ;;
+  audit-latent-resolution-r30-original9)
+    "$PYTHON_BIN" -m \
+      projects.tfsn_consequence_value_iteration.shared.audit_latent_resolution_r30
+    run_r78_latent_resolution_regression \
+      --preparation "$R52_E549_OUTPUT" audit
+    ;;
+  hidden-latent-resolution-r30-original9)
+    "$PYTHON_BIN" -m \
+      projects.tfsn_consequence_value_iteration.shared.audit_latent_resolution_r30
+    run_r78_latent_resolution_regression \
       --preparation "$R52_E549_OUTPUT" evaluate
     ;;
   audit-r76-e549-5m-task6-return-route)

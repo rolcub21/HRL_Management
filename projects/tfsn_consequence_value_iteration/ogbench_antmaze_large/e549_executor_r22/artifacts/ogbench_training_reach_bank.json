@@ -1,0 +1,25 @@
+{
+  "artifact": "/home/ai_diagnosis/HRL_Management/projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/e549_executor_r22/artifacts/ogbench_training_reach_bank.npz",
+  "artifact_sha256": "f010708036e41f7bfd7cd9351dd9ccd409c1c30d23ed7296710a7ba77452ba62",
+  "command_duration_primitive_steps": 100,
+  "distance_cutoffs_m": [],
+  "distance_rows": 901000,
+  "native_evaluation_panel_accessed": false,
+  "native_task_rows_accessed": false,
+  "passed": true,
+  "protocol_id": "tfsn_ogbench_antmaze_large_e549_style_executor_r22",
+  "protocol_sha256": "a3386129bace919758a44c1dd5213ef9e04698a8afb83d1030e4910ee98fbda7",
+  "requested_distance_m": {
+    "maximum": 19.53068733215332,
+    "mean": 7.76810884475708,
+    "median": 8.767114639282227,
+    "minimum": 4.76837158203125e-07,
+    "p90": 13.762374877929688,
+    "rms": 9.233647346496582
+  },
+  "reset_rows": 1000,
+  "schema_version": 1,
+  "task_reward_used": false,
+  "training_dataset": "/home/ai_diagnosis/SG/sn/datasets/ogbench/antmaze-large-navigate-v0.npz",
+  "training_dataset_sha256": "2dbe946ac107ca5ac524f82f7a72efa951ceab0be915201d6b32e612d823f2e7"
+}
