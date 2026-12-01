@@ -1,0 +1,65 @@
+{
+  "confirmation_panel": true,
+  "development_exact_coordinate_overlap": 0,
+  "development_panel_sha256": "e1a73583f24a53e0fe5bbe567f3f576bf0743a38fe205ac5ce18c68e715de46f",
+  "episodes_per_goal": 8,
+  "generation_rule": "desired_goal_from_FetchPush_v4_reset_seed_17027001_plus_goal_index",
+  "goal_seed": 17027001,
+  "goal_seed_range_inclusive": [
+    17027001,
+    17027009
+  ],
+  "goals_xyz": [
+    [
+      1.4364858270506469,
+      0.712437318106133,
+      0.4246997490299934
+    ],
+    [
+      1.4448748170010108,
+      0.836163537739971,
+      0.4246997490299934
+    ],
+    [
+      1.418720684692555,
+      0.7132875370439407,
+      0.4246997490299934
+    ],
+    [
+      1.4703002875422002,
+      0.736782673655669,
+      0.4246997490299934
+    ],
+    [
+      1.3402347165159059,
+      0.6047035827297482,
+      0.4246997490299934
+    ],
+    [
+      1.2808282274612683,
+      0.6186618971765865,
+      0.4246997490299934
+    ],
+    [
+      1.3714241461062833,
+      0.7923543921194859,
+      0.4246997490299934
+    ],
+    [
+      1.2074164375520542,
+      0.881117579974378,
+      0.4246997490299934
+    ],
+    [
+      1.440250817027182,
+      0.7728181415032184,
+      0.4246997490299934
+    ]
+  ],
+  "outcomes_accessed_for_selection": false,
+  "protocol_id": "fetchpush_R33_learned_executor_fresh_confirmation_r34",
+  "reset_seed": 17028001,
+  "same_panel_for_TF_SN_MEGA_SGM_and_direct_executor": true,
+  "schema_version": 1,
+  "status": "frozen_before_confirmation_outcome_evaluation"
+}

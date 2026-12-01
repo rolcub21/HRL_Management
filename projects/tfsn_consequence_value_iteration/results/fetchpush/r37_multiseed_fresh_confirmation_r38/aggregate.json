@@ -1,0 +1,390 @@
+{
+  "R34_and_R36_excluded_from_aggregate": true,
+  "all_prespecified_seeds_included": true,
+  "claim_level": "prospective_fresh_paired_three_preparation_seed_confirmation_after_prior_single_seed_evidence",
+  "conditional_return_defined_seed_count": 3,
+  "conditional_return_total_seed_count": 3,
+  "confidence_intervals_or_hypothesis_tests": false,
+  "evaluation_environment_steps_total": 43200,
+  "headline": {
+    "maximum": 0.8888888888888888,
+    "mean": 0.7777777777777777,
+    "minimum": 0.6666666666666666,
+    "preparation_seed_count": 3,
+    "sample_standard_deviation": 0.1111111111111111,
+    "seed_values": [
+      0.6666666666666666,
+      0.7777777777777778,
+      0.8888888888888888
+    ]
+  },
+  "headline_estimand": "equal_seed_mean_final_acquisition_rate",
+  "individual_seed_results": [
+    {
+      "estimands": {
+        "acquisition_at_1": 0.4444444444444444,
+        "acquisition_at_5": 0.4444444444444444,
+        "acquisition_at_8": 0.6666666666666666,
+        "acquisition_by_episode": [
+          {
+            "acquired_goals": 4,
+            "acquisition_rate": 0.4444444444444444,
+            "episode": 1
+          },
+          {
+            "acquired_goals": 4,
+            "acquisition_rate": 0.4444444444444444,
+            "episode": 2
+          },
+          {
+            "acquired_goals": 4,
+            "acquisition_rate": 0.4444444444444444,
+            "episode": 3
+          },
+          {
+            "acquired_goals": 4,
+            "acquisition_rate": 0.4444444444444444,
+            "episode": 4
+          },
+          {
+            "acquired_goals": 4,
+            "acquisition_rate": 0.4444444444444444,
+            "episode": 5
+          },
+          {
+            "acquired_goals": 4,
+            "acquisition_rate": 0.4444444444444444,
+            "episode": 6
+          },
+          {
+            "acquired_goals": 4,
+            "acquisition_rate": 0.4444444444444444,
+            "episode": 7
+          },
+          {
+            "acquired_goals": 6,
+            "acquisition_rate": 0.6666666666666666,
+            "episode": 8
+          }
+        ],
+        "conditional_return_contributing_goals": 4,
+        "conditional_return_total_goals": 9,
+        "end_to_end_by_episode": [
+          {
+            "episode": 1,
+            "success_rate": 0.4444444444444444,
+            "successful_goals": 4
+          },
+          {
+            "episode": 2,
+            "success_rate": 0.4444444444444444,
+            "successful_goals": 4
+          },
+          {
+            "episode": 3,
+            "success_rate": 0.4444444444444444,
+            "successful_goals": 4
+          },
+          {
+            "episode": 4,
+            "success_rate": 0.4444444444444444,
+            "successful_goals": 4
+          },
+          {
+            "episode": 5,
+            "success_rate": 0.4444444444444444,
+            "successful_goals": 4
+          },
+          {
+            "episode": 6,
+            "success_rate": 0.4444444444444444,
+            "successful_goals": 4
+          },
+          {
+            "episode": 7,
+            "success_rate": 0.4444444444444444,
+            "successful_goals": 4
+          },
+          {
+            "episode": 8,
+            "success_rate": 0.6666666666666666,
+            "successful_goals": 6
+          }
+        ],
+        "final_acquired_goals": 6,
+        "final_acquisition_rate": 0.6666666666666666,
+        "mean_end_to_end_success": 0.4722222222222222,
+        "task_mean_conditional_return": 1.0
+      },
+      "preparation_seed": 0,
+      "summary": "/home/ai_diagnosis/HRL_Management/projects/tfsn_consequence_value_iteration/results/fetchpush/r37_multiseed_fresh_confirmation_r38/seed0/summary.json",
+      "summary_sha256": "a83a8f1063dd9baf819b97e20c2ed66091ea177a5b3fead01a34a0b7508ec381"
+    },
+    {
+      "estimands": {
+        "acquisition_at_1": 0.3333333333333333,
+        "acquisition_at_5": 0.7777777777777778,
+        "acquisition_at_8": 0.7777777777777778,
+        "acquisition_by_episode": [
+          {
+            "acquired_goals": 3,
+            "acquisition_rate": 0.3333333333333333,
+            "episode": 1
+          },
+          {
+            "acquired_goals": 4,
+            "acquisition_rate": 0.4444444444444444,
+            "episode": 2
+          },
+          {
+            "acquired_goals": 6,
+            "acquisition_rate": 0.6666666666666666,
+            "episode": 3
+          },
+          {
+            "acquired_goals": 7,
+            "acquisition_rate": 0.7777777777777778,
+            "episode": 4
+          },
+          {
+            "acquired_goals": 7,
+            "acquisition_rate": 0.7777777777777778,
+            "episode": 5
+          },
+          {
+            "acquired_goals": 7,
+            "acquisition_rate": 0.7777777777777778,
+            "episode": 6
+          },
+          {
+            "acquired_goals": 7,
+            "acquisition_rate": 0.7777777777777778,
+            "episode": 7
+          },
+          {
+            "acquired_goals": 7,
+            "acquisition_rate": 0.7777777777777778,
+            "episode": 8
+          }
+        ],
+        "conditional_return_contributing_goals": 7,
+        "conditional_return_total_goals": 9,
+        "end_to_end_by_episode": [
+          {
+            "episode": 1,
+            "success_rate": 0.3333333333333333,
+            "successful_goals": 3
+          },
+          {
+            "episode": 2,
+            "success_rate": 0.4444444444444444,
+            "successful_goals": 4
+          },
+          {
+            "episode": 3,
+            "success_rate": 0.6666666666666666,
+            "successful_goals": 6
+          },
+          {
+            "episode": 4,
+            "success_rate": 0.7777777777777778,
+            "successful_goals": 7
+          },
+          {
+            "episode": 5,
+            "success_rate": 0.7777777777777778,
+            "successful_goals": 7
+          },
+          {
+            "episode": 6,
+            "success_rate": 0.6666666666666666,
+            "successful_goals": 6
+          },
+          {
+            "episode": 7,
+            "success_rate": 0.7777777777777778,
+            "successful_goals": 7
+          },
+          {
+            "episode": 8,
+            "success_rate": 0.7777777777777778,
+            "successful_goals": 7
+          }
+        ],
+        "final_acquired_goals": 7,
+        "final_acquisition_rate": 0.7777777777777778,
+        "mean_end_to_end_success": 0.6527777777777778,
+        "task_mean_conditional_return": 0.9642857142857143
+      },
+      "preparation_seed": 1,
+      "summary": "/home/ai_diagnosis/HRL_Management/projects/tfsn_consequence_value_iteration/results/fetchpush/r37_multiseed_fresh_confirmation_r38/seed1/summary.json",
+      "summary_sha256": "d38dfab74641ca88ca72a51141edf43befcf85751cc39e95101e99cc96328f8e"
+    },
+    {
+      "estimands": {
+        "acquisition_at_1": 0.3333333333333333,
+        "acquisition_at_5": 0.5555555555555556,
+        "acquisition_at_8": 0.8888888888888888,
+        "acquisition_by_episode": [
+          {
+            "acquired_goals": 3,
+            "acquisition_rate": 0.3333333333333333,
+            "episode": 1
+          },
+          {
+            "acquired_goals": 3,
+            "acquisition_rate": 0.3333333333333333,
+            "episode": 2
+          },
+          {
+            "acquired_goals": 3,
+            "acquisition_rate": 0.3333333333333333,
+            "episode": 3
+          },
+          {
+            "acquired_goals": 3,
+            "acquisition_rate": 0.3333333333333333,
+            "episode": 4
+          },
+          {
+            "acquired_goals": 5,
+            "acquisition_rate": 0.5555555555555556,
+            "episode": 5
+          },
+          {
+            "acquired_goals": 6,
+            "acquisition_rate": 0.6666666666666666,
+            "episode": 6
+          },
+          {
+            "acquired_goals": 7,
+            "acquisition_rate": 0.7777777777777778,
+            "episode": 7
+          },
+          {
+            "acquired_goals": 8,
+            "acquisition_rate": 0.8888888888888888,
+            "episode": 8
+          }
+        ],
+        "conditional_return_contributing_goals": 7,
+        "conditional_return_total_goals": 9,
+        "end_to_end_by_episode": [
+          {
+            "episode": 1,
+            "success_rate": 0.3333333333333333,
+            "successful_goals": 3
+          },
+          {
+            "episode": 2,
+            "success_rate": 0.3333333333333333,
+            "successful_goals": 3
+          },
+          {
+            "episode": 3,
+            "success_rate": 0.3333333333333333,
+            "successful_goals": 3
+          },
+          {
+            "episode": 4,
+            "success_rate": 0.3333333333333333,
+            "successful_goals": 3
+          },
+          {
+            "episode": 5,
+            "success_rate": 0.4444444444444444,
+            "successful_goals": 4
+          },
+          {
+            "episode": 6,
+            "success_rate": 0.6666666666666666,
+            "successful_goals": 6
+          },
+          {
+            "episode": 7,
+            "success_rate": 0.7777777777777778,
+            "successful_goals": 7
+          },
+          {
+            "episode": 8,
+            "success_rate": 0.8888888888888888,
+            "successful_goals": 8
+          }
+        ],
+        "final_acquired_goals": 8,
+        "final_acquisition_rate": 0.8888888888888888,
+        "mean_end_to_end_success": 0.5138888888888888,
+        "task_mean_conditional_return": 0.9795918367346939
+      },
+      "preparation_seed": 2,
+      "summary": "/home/ai_diagnosis/HRL_Management/projects/tfsn_consequence_value_iteration/results/fetchpush/r37_multiseed_fresh_confirmation_r38/seed2/summary.json",
+      "summary_sha256": "4566597561019864267578ba89ed048e1156f0c886035129347d2246f1f3fa4e"
+    }
+  ],
+  "panel": "/home/ai_diagnosis/HRL_Management/projects/tfsn_consequence_value_iteration/fetchpush/panels/fresh_multiseed_confirmation_r38.json",
+  "panel_sha256": "bee35674d5f2b3fc22f13ddf89d17c920f6de2ae9edd73dfca70aa35b22fc07e",
+  "preparation_seeds": [
+    0,
+    1,
+    2
+  ],
+  "protocol": "/home/ai_diagnosis/HRL_Management/projects/tfsn_consequence_value_iteration/fetchpush/FETCHPUSH_MULTISEED_CONFIRMATION_PROTOCOL_R38.json",
+  "protocol_id": "fetchpush_R31_checkpoint_paired_three_preparation_seed_confirmation_r38",
+  "protocol_sha256": "d9beada4d5f98ef1a39b8afcc82fcd58b4456d05a8baa896931da6595c6cbeed",
+  "raw_acquired_goal_seed_cells": 21,
+  "raw_cell_fraction_descriptive_only": 0.7777777777777778,
+  "raw_total_goal_seed_cells": 27,
+  "replication_unit": "TF_SN_preparation_seed",
+  "schema_version": 1,
+  "secondary_estimands": {
+    "acquisition_at_1": {
+      "maximum": 0.4444444444444444,
+      "mean": 0.3703703703703703,
+      "minimum": 0.3333333333333333,
+      "preparation_seed_count": 3,
+      "sample_standard_deviation": 0.06415002990995841,
+      "seed_values": [
+        0.4444444444444444,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    "acquisition_at_5": {
+      "maximum": 0.7777777777777778,
+      "mean": 0.5925925925925927,
+      "minimum": 0.4444444444444444,
+      "preparation_seed_count": 3,
+      "sample_standard_deviation": 0.1697250257391052,
+      "seed_values": [
+        0.4444444444444444,
+        0.7777777777777778,
+        0.5555555555555556
+      ]
+    },
+    "mean_end_to_end_success": {
+      "maximum": 0.6527777777777778,
+      "mean": 0.5462962962962963,
+      "minimum": 0.4722222222222222,
+      "preparation_seed_count": 3,
+      "sample_standard_deviation": 0.09453971229936177,
+      "seed_values": [
+        0.4722222222222222,
+        0.6527777777777778,
+        0.5138888888888888
+      ]
+    },
+    "task_mean_conditional_return": {
+      "maximum": 1.0,
+      "mean": 0.9812925170068029,
+      "minimum": 0.9642857142857143,
+      "preparation_seed_count": 3,
+      "sample_standard_deviation": 0.017917778491246147,
+      "seed_values": [
+        1.0,
+        0.9642857142857143,
+        0.9795918367346939
+      ]
+    }
+  },
+  "task_gradient_updates": 0
+}

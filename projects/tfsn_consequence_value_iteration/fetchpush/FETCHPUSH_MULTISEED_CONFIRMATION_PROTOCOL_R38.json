@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "protocol_id": "fetchpush_R31_checkpoint_paired_three_preparation_seed_confirmation_r38",
+  "status": "design_frozen_before_panel_generation_coordinate_hash_frozen_before_outcomes",
+  "freeze_chronology": {
+    "design_and_aggregation_frozen_before_panel_generation": true,
+    "goal_coordinates_generated_after_design_freeze": true,
+    "goal_coordinates_hash_appended_before_evaluation": true,
+    "evaluation_outcomes_accessed_at_coordinate_hash_freeze": false
+  },
+  "method_reference": "projects/tfsn_consequence_value_iteration/fetchpush/RL_ZOO_TQC_MULTISEED_REFERENCE_R37.md",
+  "method_reference_sha256": "48d09fcc98c051236a7167536cc97016b354e71469abfd849c5544a0814c9d44",
+  "confirmation_reference": "projects/tfsn_consequence_value_iteration/fetchpush/FETCHPUSH_MULTISEED_CONFIRMATION_REFERENCE_R38.md",
+  "confirmation_reference_sha256": "b7349dd84bd0fe532f422ed2f5a517ec0ba07fff462c98476a27f2b41c640615",
+  "seed0_protocol": "projects/tfsn_consequence_value_iteration/fetchpush/RL_ZOO_TQC_TRANSFER_PROTOCOL_R33.json",
+  "seed0_protocol_sha256": "26c19719e85a157f9b7f32b418ec7fcdbb75c42fdb5865a9fa81d67075c46500",
+  "multiseed_preparation_protocol": "projects/tfsn_consequence_value_iteration/fetchpush/RL_ZOO_TQC_MULTISEED_PROTOCOL_R37.json",
+  "multiseed_preparation_protocol_sha256": "0c980a7390fbb85ae4fd863d6a427348c1558cf3cda4328907632505e723a767",
+  "implementation": "projects/tfsn_consequence_value_iteration/fetchpush/rl_zoo_tqc_multiseed_confirmation_r38.py",
+  "implementation_sha256": "cdb757c9dbab51730b79bae6279b62eacdfbcebef2db0aed69eb27d3097566b4",
+  "method_revision": "fetchpush_R31_checkpoint_independent_multiseed_transfer_r37",
+  "claim_level": "prospective_fresh_paired_three_preparation_seed_confirmation_after_prior_single_seed_evidence",
+  "declared_deviations": [
+    "R38_is_frozen_after_R34_and_R36_outcomes_were_known_but_uses_a_new_outcome_blind_panel",
+    "R34_and_R36_are_preserved_and_excluded_from_the_R38_aggregate",
+    "all_three_preparations_share_one_executor_checkpoint_so_this_is_not_executor_seed_replication",
+    "R37_execution_validation_realized_1500_not_800_diagnostic_steps_per_new_seed"
+  ],
+  "oracle_inputs": [],
+  "environment": "FetchPush-v4",
+  "preparation_seeds": [0, 1, 2],
+  "replication_unit": "TF_SN_preparation_seed",
+  "executor_checkpoint_sha256": "80243e11c5de63738469a3a82028bf5de036e16f276ba7c1c48213b2a04c6fd9",
+  "executor_training_seed_replicated": false,
+  "goal_count": 9,
+  "episodes_per_goal": 8,
+  "primitive_steps_per_episode": 200,
+  "commands_per_episode": 2,
+  "command_duration_primitive_steps": 100,
+  "evaluation_environment_steps_per_preparation_seed": 14400,
+  "evaluation_environment_steps_all_preparation_seeds": 43200,
+  "evaluation_inference_device": "cuda",
+  "confirmation_goal_seed": 17037001,
+  "confirmation_reset_seed": 17038001,
+  "confirmation_panel": {
+    "artifact": "projects/tfsn_consequence_value_iteration/fetchpush/panels/fresh_multiseed_confirmation_r38.json",
+    "goal_coordinates_sha256": "d08709e81b0e1dcd71ea578a61d327590989b72f2c06f027f4ad9ed46413d380",
+    "generation_rule": "desired_goal_from_FetchPush_v4_reset_seed_17037001_plus_goal_index",
+    "goal_seed_range_inclusive": [17037001, 17037009],
+    "reset_seed_rule": "17038001 + 10000 * goal_index + episode_index",
+    "exact_coordinate_overlap_with_development_permitted": false,
+    "exact_coordinate_overlap_with_R34_permitted": false,
+    "same_goals_and_reset_rows_for_all_preparation_seeds": true,
+    "selection_outcomes_consulted": false
+  },
+  "evaluation_attempts_per_preparation_seed": 1,
+  "all_prespecified_seeds_required": true,
+  "early_stopping_permitted": false,
+  "seed_exclusion_or_replacement_permitted": false,
+  "automatic_rerun_permitted": false,
+  "estimands": {
+    "headline": "equal_seed_mean_final_acquisition_rate",
+    "secondary": [
+      "equal_seed_mean_acquisition_at_1",
+      "equal_seed_mean_acquisition_at_5",
+      "equal_seed_mean_end_to_end_success",
+      "equal_seed_mean_task_mean_conditional_return"
+    ],
+    "seed_level": [
+      "acquisition_at_1",
+      "acquisition_at_5",
+      "acquisition_at_8",
+      "final_acquired_goals_out_of_9",
+      "mean_end_to_end_success_over_72_cells",
+      "task_mean_conditional_return_after_first_acquisition"
+    ],
+    "aggregation": "arithmetic_mean_of_seed_level_estimands_with_equal_weight_per_preparation_seed",
+    "dispersion": "sample_standard_deviation_minimum_maximum_and_all_three_seed_values",
+    "confidence_intervals_or_hypothesis_tests": false,
+    "raw_acquired_goal_seed_cells_out_of_27": "descriptive_only"
+  },
+  "conditional_return_rule": {
+    "goal_level_defined_only_if_episode_remains_after_first_acquisition": true,
+    "seed_level": "mean_over_defined_goal_level_conditional_returns",
+    "cross_seed": "equal_seed_mean_over_defined_seed_level_values",
+    "all_denominators_reported": true
+  },
+  "previous_evidence_known_at_freeze": {
+    "R34_panel": "projects/tfsn_consequence_value_iteration/fetchpush/panels/fresh_confirmation_r34.json",
+    "R34_panel_sha256": "deb7d94213abe961536fca0e28d962876c07672e7a15aae06850c5566eab8579",
+    "R34_result": "projects/tfsn_consequence_value_iteration/results/fetchpush/r33_learned_executor_confirmation_r34/confirmation/summary.json",
+    "R34_result_sha256": "0f588720f5e32710e51eedea9920fa68d03409b31cf32bad7eddbb678799d109",
+    "R36_result": "projects/tfsn_consequence_value_iteration/results/fetchpush/r34_misses_extended_acquisition_repair_r36/summary.json",
+    "R36_result_sha256": "f339b2fe57b8a668be1abb079d3d6251eb385c63032af9f2bdbddca886ce4688",
+    "excluded_from_R38_aggregate": true
+  },
+  "development_panel": "projects/tfsn_consequence_value_iteration/fetchpush/panels/development_goals.json",
+  "development_panel_sha256": "e1a73583f24a53e0fe5bbe567f3f576bf0743a38fe205ac5ce18c68e715de46f",
+  "preparations": {
+    "0": {
+      "summary": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_R31_checkpoint_transfer_r33/full/preparation_summary.json",
+      "summary_sha256": "9a66c97c974e9cc20dde2854fb7433296a1d21e92bfa252918d508798fbf2603",
+      "root": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_R31_checkpoint_transfer_r33/full",
+      "factorized_consequence_sha256": "ea1c0d09985670b5d902112dd5796c058b9a94fc2fd12c55255e29c3565e1e88",
+      "recorded_graph_sha256": "7e1a60dac597f50f1b65e36777c9f9262c2539a1d2526dfef298bac48e36cef2",
+      "mobility_sha256": "5941005c0f96b640432d7f779a179a5015924443b864a4bc5253d4adbc656aa5",
+      "bridges_sha256": "78c69d5552c3a64edc7c55e585f9d45629c90168dfafb87bdbeab664256b18d5"
+    },
+    "1": {
+      "summary": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_R31_checkpoint_multiseed_r37/seed1/full/preparation_summary.json",
+      "summary_sha256": "4289e6d8619abd4892d516e281a1c48a428319e8ef08c57cdce2665eeba6b811",
+      "root": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_R31_checkpoint_multiseed_r37/seed1/full",
+      "factorized_consequence_sha256": "484fe373c6e6476c84de946fe75e7f605a8cb74966e6444ec07867d7e6b0210c",
+      "recorded_graph_sha256": "ae427c07f6b3a6aabc9a160bb46fe0ef4500442cb75ab7fbf315ba50bde46279",
+      "mobility_sha256": "bcd5182612ebf640b0832492b8e9bf32442872892a2c4019dd05d8533313a19a",
+      "bridges_sha256": "bfb52059628396f180c2be6b96dc9a832727aa9c30f34ed4475e650fe51e0d86"
+    },
+    "2": {
+      "summary": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_R31_checkpoint_multiseed_r37/seed2/full/preparation_summary.json",
+      "summary_sha256": "f881f10f054f6cf2f275d323b1b81ef3e39488800787a38b7fdb9cf7052a44b9",
+      "root": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_R31_checkpoint_multiseed_r37/seed2/full",
+      "factorized_consequence_sha256": "620b2ffab7e37ea2c40ee15ad22b29250bd62bf5d260801be02cf56296a182bf",
+      "recorded_graph_sha256": "8127b0b4d89ca3aaffad9b196b083d9e9c17000e6ccbcbea346f7942a4d9f3d1",
+      "mobility_sha256": "d4090bc74d2f9d042e2f35098355b2566a1e2b9e55f62b6edea047daf224e01d",
+      "bridges_sha256": "faedccad1ee43885fcd80fea0b786d9e8a415073cff9d7370e506f58dbbd120b"
+    }
+  },
+  "R37_execution_validation_accounting_correction": {
+    "correction_type": "derived_step_count_only_no_behavior_or_artifact_change",
+    "predeclared_bootstrap_sample_count": 4,
+    "predeclared_bootstrap_validation_environment_steps": 800,
+    "realized_bootstrap_sample_count": 4,
+    "realized_bootstrap_commands": 7,
+    "realized_bootstrap_validation_environment_steps": 700,
+    "realized_alignment_acquisition_validation_environment_steps": 400,
+    "realized_alignment_return_validation_environment_steps": 400,
+    "realized_total_validation_environment_steps_per_new_seed": 1500,
+    "realized_total_validation_environment_steps_both_new_seeds": 3000,
+    "additional_validation_authorized": false,
+    "primary_preparation_environment_steps_per_seed_unchanged": 3600000,
+    "artifacts": {
+      "seed1_bootstrap": {"path": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_R31_checkpoint_multiseed_r37/seed1/full/parallel_execution_r37/bootstrap_exact_replay_preflight.json", "sha256": "a30920aab429354db7776db6383c8d91b6eec2bf28fde7c74c3d30946648b3c3"},
+      "seed1_acquisition": {"path": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_R31_checkpoint_multiseed_r37/seed1/full/parallel_execution_r37/alignment_acquisition_exact_replay_preflight.json", "sha256": "85fdf6241a2dda8190c0350481b1b6a5a128fc8b766fc9a89ab9c81be46d96e1"},
+      "seed1_return": {"path": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_R31_checkpoint_multiseed_r37/seed1/full/parallel_execution_r37/alignment_return_exact_replay_preflight.json", "sha256": "fcfe20c9c3d9214407089aee5970f4b7ca0adb4087ac497e5d0d35cd1f3794ae"},
+      "seed2_bootstrap": {"path": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_R31_checkpoint_multiseed_r37/seed2/full/parallel_execution_r37/bootstrap_exact_replay_preflight.json", "sha256": "424fccb9d3803c3d86a2787564471fb09a66ed44f484c2fdc664459ba3bd89ae"},
+      "seed2_acquisition": {"path": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_R31_checkpoint_multiseed_r37/seed2/full/parallel_execution_r37/alignment_acquisition_exact_replay_preflight.json", "sha256": "85fdf6241a2dda8190c0350481b1b6a5a128fc8b766fc9a89ab9c81be46d96e1"},
+      "seed2_return": {"path": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_R31_checkpoint_multiseed_r37/seed2/full/parallel_execution_r37/alignment_return_exact_replay_preflight.json", "sha256": "fcfe20c9c3d9214407089aee5970f4b7ca0adb4087ac497e5d0d35cd1f3794ae"}
+    }
+  },
+  "hidden_goal_visible_to_planner_executor_or_models": false,
+  "task_gradient_updates": 0,
+  "primary_environment_step_budget_per_preparation_seed": 4600000,
+  "primary_budget_expression_per_preparation_seed": "1000000_shared_executor_training + 3600000_TF_SN_preparation + 0_task_time_updates",
+  "physical_experiment_shared_executor_training_steps": 1000000,
+  "physical_experiment_total_preparation_steps": 10800000,
+  "evaluation_steps_reported_separately": true,
+  "fetchpush_efficiency_claim_permitted": false,
+  "result_root": "projects/tfsn_consequence_value_iteration/results/fetchpush/r37_multiseed_fresh_confirmation_r38"
+}

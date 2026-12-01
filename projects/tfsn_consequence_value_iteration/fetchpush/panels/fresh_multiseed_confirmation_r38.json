@@ -1,0 +1,74 @@
+{
+  "R34_exact_coordinate_overlap": 0,
+  "R34_panel_sha256": "deb7d94213abe961536fca0e28d962876c07672e7a15aae06850c5566eab8579",
+  "confirmation_panel": true,
+  "development_exact_coordinate_overlap": 0,
+  "development_panel_sha256": "e1a73583f24a53e0fe5bbe567f3f576bf0743a38fe205ac5ce18c68e715de46f",
+  "episodes_per_goal": 8,
+  "generation_rule": "desired_goal_from_FetchPush_v4_reset_seed_17037001_plus_goal_index",
+  "goal_seed": 17037001,
+  "goal_seed_range_inclusive": [
+    17037001,
+    17037009
+  ],
+  "goals_xyz": [
+    [
+      1.4454679604135245,
+      0.7109335490988135,
+      0.4246997490299934
+    ],
+    [
+      1.2872702390739248,
+      0.7798726574842896,
+      0.4246997490299934
+    ],
+    [
+      1.4526638563790215,
+      0.8193665959261329,
+      0.4246997490299934
+    ],
+    [
+      1.3446181998811297,
+      0.7755629574638169,
+      0.4246997490299934
+    ],
+    [
+      1.30389376390156,
+      0.7232959619986291,
+      0.4246997490299934
+    ],
+    [
+      1.2412275549411385,
+      0.7576647151311424,
+      0.4246997490299934
+    ],
+    [
+      1.3271796613380995,
+      0.6739368287295824,
+      0.4246997490299934
+    ],
+    [
+      1.4571734429005243,
+      0.7883715529177383,
+      0.4246997490299934
+    ],
+    [
+      1.2628968760655135,
+      0.8371775720360021,
+      0.4246997490299934
+    ]
+  ],
+  "outcomes_accessed_for_selection": false,
+  "preparation_seeds": [
+    0,
+    1,
+    2
+  ],
+  "protocol_id": "fetchpush_R31_checkpoint_paired_three_preparation_seed_confirmation_r38",
+  "protocol_sha256": "d9beada4d5f98ef1a39b8afcc82fcd58b4456d05a8baa896931da6595c6cbeed",
+  "reset_seed": 17038001,
+  "reset_seed_rule": "17038001 + 10000 * goal_index + episode_index",
+  "same_goals_and_reset_rows_for_all_preparation_seeds": true,
+  "schema_version": 1,
+  "status": "frozen_before_R38_multiseed_outcome_evaluation"
+}

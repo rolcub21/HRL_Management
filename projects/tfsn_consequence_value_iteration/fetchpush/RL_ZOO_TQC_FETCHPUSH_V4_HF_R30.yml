@@ -1,0 +1,22 @@
+FetchPush-v4:
+  env_wrapper: sb3_contrib.common.wrappers.TimeFeatureWrapper
+  n_timesteps: 1000000
+  policy: MultiInputPolicy
+  buffer_size: 1000000
+  batch_size: 512
+  gamma: 0.98
+  learning_rate: 0.001
+  tau: 0.005
+  learning_starts: 100
+  train_freq: 1
+  gradient_steps: 1
+  ent_coef: auto
+  target_update_interval: 1
+  target_entropy: auto
+  top_quantiles_to_drop_per_net: 2
+  use_sde: false
+  n_steps: 1
+  normalize: false
+  replay_buffer_class: HerReplayBuffer
+  replay_buffer_kwargs: "dict(goal_selection_strategy='future', n_sampled_goal=4)"
+  policy_kwargs: "dict(net_arch=[512, 512, 512], n_critics=2, n_quantiles=25, share_features_extractor=True)"

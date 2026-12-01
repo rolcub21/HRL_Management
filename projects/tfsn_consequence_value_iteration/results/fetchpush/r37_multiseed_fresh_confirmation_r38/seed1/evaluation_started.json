@@ -1,0 +1,11 @@
+{
+  "episodes_per_goal": 8,
+  "goals": 9,
+  "panel_sha256": "bee35674d5f2b3fc22f13ddf89d17c920f6de2ae9edd73dfca70aa35b22fc07e",
+  "preparation_seed": 1,
+  "protocol_id": "fetchpush_R31_checkpoint_paired_three_preparation_seed_confirmation_r38",
+  "protocol_sha256": "d9beada4d5f98ef1a39b8afcc82fcd58b4456d05a8baa896931da6595c6cbeed",
+  "schema_version": 1,
+  "started_at_utc": "2026-12-01T00:48:29.195675+00:00",
+  "status": "single_R38_evaluation_attempt_started"
+}

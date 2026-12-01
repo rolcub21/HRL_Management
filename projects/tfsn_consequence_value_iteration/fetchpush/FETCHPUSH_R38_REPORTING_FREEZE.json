@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "freeze_id": "fetchpush_R38_post_result_reporting_interpretation_v1",
+  "status": "post_result_semantic_clarification_frozen_without_changing_R38_estimands",
+  "freeze_date": "2026-12-01",
+  "chronology": {
+    "R38_protocol_and_aggregation_were_frozen_before_R38_outcomes": true,
+    "this_reporting_interpretation_was_frozen_after_R38_outcomes": true,
+    "R38_protocol_result_or_aggregate_changed": false,
+    "new_confirmatory_estimand_created": false
+  },
+  "frozen_inputs": {
+    "protocol": "projects/tfsn_consequence_value_iteration/fetchpush/FETCHPUSH_MULTISEED_CONFIRMATION_PROTOCOL_R38.json",
+    "protocol_sha256": "d9beada4d5f98ef1a39b8afcc82fcd58b4456d05a8baa896931da6595c6cbeed",
+    "panel": "projects/tfsn_consequence_value_iteration/fetchpush/panels/fresh_multiseed_confirmation_r38.json",
+    "panel_sha256": "bee35674d5f2b3fc22f13ddf89d17c920f6de2ae9edd73dfca70aa35b22fc07e",
+    "aggregate": "projects/tfsn_consequence_value_iteration/results/fetchpush/r37_multiseed_fresh_confirmation_r38/aggregate.json",
+    "aggregate_sha256": "7efb19bed37fe223418be0e81dbc1e0dcb5100bbf6d2459969383cdebfb561c1",
+    "seed_summaries": [
+      {
+        "preparation_seed": 0,
+        "path": "projects/tfsn_consequence_value_iteration/results/fetchpush/r37_multiseed_fresh_confirmation_r38/seed0/summary.json",
+        "sha256": "a83a8f1063dd9baf819b97e20c2ed66091ea177a5b3fead01a34a0b7508ec381"
+      },
+      {
+        "preparation_seed": 1,
+        "path": "projects/tfsn_consequence_value_iteration/results/fetchpush/r37_multiseed_fresh_confirmation_r38/seed1/summary.json",
+        "sha256": "d38dfab74641ca88ca72a51141edf43befcf85751cc39e95101e99cc96328f8e"
+      },
+      {
+        "preparation_seed": 2,
+        "path": "projects/tfsn_consequence_value_iteration/results/fetchpush/r37_multiseed_fresh_confirmation_r38/seed2/summary.json",
+        "sha256": "4566597561019864267578ba89ed048e1156f0c886035129347d2246f1f3fa4e"
+      }
+    ]
+  },
+  "confirmatory_reporting": {
+    "headline": {
+      "label": "final acquisition coverage",
+      "definition": "equal_preparation_seed_mean_fraction_of_goals_acquired_by_episode_8",
+      "seed_values": [0.6666666666666666, 0.7777777777777778, 0.8888888888888888],
+      "mean": 0.7777777777777777,
+      "sample_standard_deviation": 0.1111111111111111
+    },
+    "conditional_return": {
+      "label": "return reliability after acquisition",
+      "definition": "equal_preparation_seed_mean_of_seed_level_task_mean_post_acquisition_return",
+      "seed_values": [1.0, 0.9642857142857143, 0.9795918367346939],
+      "mean": 0.9812925170068029,
+      "sample_standard_deviation": 0.017917778491246147,
+      "eligible_goal_seed_cells_by_seed": [4, 7, 7],
+      "eligible_goal_seed_cells_total": 18,
+      "acquired_goal_seed_cells_total": 21,
+      "excluded_final_episode_acquisitions_without_later_return_trial": 3,
+      "post_acquisition_episode_trials_by_seed_descriptive": [28, 41, 30],
+      "post_acquisition_successes_by_seed_descriptive": [28, 40, 29],
+      "not_overall_method_capacity": true
+    },
+    "acquisition_window_success": {
+      "stored_metric_name": "mean_end_to_end_success",
+      "paper_label": "mean per-episode success during acquisition",
+      "definition": "mean_success_over_all_72_goal_episode_cells_per_seed_then_equal_seed_mean",
+      "seed_values": [0.4722222222222222, 0.6527777777777778, 0.5138888888888888],
+      "mean": 0.5462962962962963,
+      "sample_standard_deviation": 0.09453971229936177,
+      "interpretation": "anytime_performance_and_acquisition_latency_over_the_full_eight_episode_window",
+      "permitted_capacity_label": false
+    },
+    "terminal_episode_success_descriptive": {
+      "status": "descriptive_view_from_the_prespecified_saved_episode_curves_not_a_new_confirmatory_headline",
+      "seed_values": [0.6666666666666666, 0.7777777777777778, 0.8888888888888888],
+      "mean": 0.7777777777777777,
+      "sample_standard_deviation": 0.1111111111111111
+    }
+  },
+  "allowed_summary": "Across three TF-SN preparation seeds, final acquisition coverage was 77.8% (sample SD 11.1 percentage points). Return reliability after acquisition was 98.1% (sample SD 1.8 points) over seed-level task means, with 18 of 21 acquired goal-seed cells eligible for a later return trial. Mean per-episode success during the full acquisition window was 54.6% (sample SD 9.5 points) and is an anytime acquisition statistic, not a capacity measure.",
+  "prohibited_claims": [
+    "describe_54.6_percent_as_TF_SN_method_capacity",
+    "describe_98.1_percent_as_unconditional_end_to_end_capacity",
+    "hide_the_three_final_episode_acquisitions_without_a_later_return_trial",
+    "replace_the_frozen_R38_headline_with_a_post_result_metric",
+    "pool_goal_episode_cells_as_if_they_were_independent_preparation_seeds"
+  ],
+  "statistical_scope": {
+    "replication_unit": "TF_SN_preparation_seed",
+    "preparation_seed_count": 3,
+    "confidence_interval_or_hypothesis_test_permitted": false,
+    "executor_training_seed_replicated": false
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "protocol_id": "fetchpush_rl_zoo_tqc_her_hf_executor_r30",
+  "status": "frozen_before_executor_training",
+  "method_reference": "projects/tfsn_consequence_value_iteration/fetchpush/RL_ZOO_TQC_EXECUTOR_REFERENCE_R30.md",
+  "method_reference_sha256": "361165f43d0edd9872670611b80421cd4c1162dfef5645807267d8621cb141b7",
+  "claim_level": "published_recipe_modern_compatibility_reexecution_candidate",
+  "environment_contract": {
+    "environment": "FetchPush-v4",
+    "native_max_episode_steps": 50,
+    "gymnasium_robotics_commit": "5fb0abd17eee741a903c52baddda77498c864209",
+    "stable_baselines3_version": "2.7.1",
+    "sb3_contrib_version": "2.7.1",
+    "rl_zoo3_version": "2.7.0",
+    "gymnasium_version": "1.1.1",
+    "mujoco_version": "3.1.6",
+    "torch_version": "2.8.0+cu128"
+  },
+  "published_recipe": {
+    "model_repository": "sb3/tqc-FetchPush-v1",
+    "model_repository_url": "https://huggingface.co/sb3/tqc-FetchPush-v1",
+    "model_commit": "64d8aad399c4e5760b5b7f04893c9410810d6a37",
+    "model_revision_url": "https://huggingface.co/sb3/tqc-FetchPush-v1/tree/64d8aad399c4e5760b5b7f04893c9410810d6a37",
+    "rl_zoo_commit": "66e473b1e6e5d5a66a0f7b37d5a5afaf3ac9223f",
+    "rl_zoo_revision_url": "https://github.com/DLR-RM/rl-baselines3-zoo/tree/66e473b1e6e5d5a66a0f7b37d5a5afaf3ac9223f",
+    "trained_agent_snapshot_commit": "5c827bfb6fa8260279f86cf04de4db48acc53929",
+    "published_saved_config_sha256": "71897f6079b1173733cbaf528c88f7aac9057f27afc1fe585da3680ca52c5571",
+    "published_args_sha256": "6084dbca9fc36e9567369817d5847d188ac59395530f2b760c88d4affb2e6934",
+    "historical_training_seed": 54473545,
+    "historical_source_stack": {
+      "gym_version": "0.18.0",
+      "mujoco_version": "1.50.1.0",
+      "training_checkpoint_stable_baselines3_version": "1.1.0a11",
+      "hosted_repackage_stable_baselines3_version": "1.5.1a8",
+      "sb3_contrib_version": "1.1.0a11_inferred_from_source_snapshot"
+    },
+    "literal_historical_cli_controls": {
+      "eval_freq": 50000,
+      "eval_episodes": 20,
+      "n_eval_envs": 5,
+      "save_freq": -1,
+      "vec_env": "dummy",
+      "log_interval": -1,
+      "num_threads": 2,
+      "verbose": 1
+    },
+    "source_environment_key": "FetchPush-v1",
+    "literal_effective_fields": {
+      "n_timesteps": 1000000,
+      "algorithm": "tqc",
+      "policy": "MultiInputPolicy",
+      "buffer_size": 1000000,
+      "batch_size": 512,
+      "gamma": 0.98,
+      "learning_rate": 0.001,
+      "tau": 0.005,
+      "env_wrapper": "sb3_contrib.common.wrappers.TimeFeatureWrapper",
+      "goal_selection_strategy": "future",
+      "n_sampled_goal": 4,
+      "policy_kwargs": {
+        "net_arch": [512, 512, 512],
+        "n_critics": 2
+      },
+      "normalization_enabled": false,
+      "action_noise_added": false
+    },
+    "legacy_source_only_fields": {
+      "online_sampling": true,
+      "max_episode_length": 100
+    }
+  },
+  "modern_execution": {
+    "frozen_execution_config": "projects/tfsn_consequence_value_iteration/fetchpush/RL_ZOO_TQC_FETCHPUSH_V4_HF_R30.yml",
+    "frozen_execution_config_sha256": "6b0ce692b38c289d2c5465573e9e46d074fb49ecf57d6ca2a64d60cf41870e04",
+    "environment_key_translation": {
+      "from": "FetchPush-v1",
+      "to": "FetchPush-v4"
+    },
+    "her_translation": {
+      "replay_buffer_class": "HerReplayBuffer",
+      "replay_buffer_kwargs": {
+        "goal_selection_strategy": "future",
+        "n_sampled_goal": 4
+      },
+      "handle_timeout_termination": true,
+      "handle_timeout_termination_source": "verified_modern_HerReplayBuffer_default_not_forwarded_in_YAML",
+      "her_virtual_transition_ratio": 0.8,
+      "her_virtual_transition_ratio_formula": "n_sampled_goal / (n_sampled_goal + 1)",
+      "online_sampling_translation": "omitted_because_modern_SB3_HER_is_online_only",
+      "max_episode_length_translation": "omitted_because_modern_HER_uses_native_50_step_TimeLimit_episode_boundaries",
+      "goal_selection_serialization_translation": "canonical_modern_literal_future",
+      "historical_run_predates_later_SB3_HER_goal_selection_correction": true,
+      "modern_execution_uses_corrected_goal_selection": true,
+      "bit_equivalent_replay_claim": false
+    },
+    "effective_replay_capacity_translation": {
+      "published_nominal_buffer_size": 1000000,
+      "historical_configured_max_episode_length": 100,
+      "historical_actual_episode_length": 50,
+      "historical_effective_valid_transition_capacity_estimate": 500000,
+      "modern_effective_transition_capacity": 1000000,
+      "capacity_equivalent_claim": false
+    },
+    "explicit_algorithm_defaults": {
+      "learning_starts": 100,
+      "train_freq": 1,
+      "gradient_steps": 1,
+      "ent_coef": "auto",
+      "target_update_interval": 1,
+      "target_entropy": "auto",
+      "top_quantiles_to_drop_per_net": 2,
+      "use_sde": false,
+      "n_steps": 1
+    },
+    "explicit_policy_contract": {
+      "n_quantiles": 25,
+      "share_features_extractor": true
+    },
+    "normalization_enabled": false,
+    "action_noise_added": false
+  },
+  "pinned_implementation": {
+    "installed_tqc_source_sha256": "4450c32db9a8be939a0b5861542de780bdb661aff2d5e315456654afc790c1cd",
+    "installed_tqc_policy_source_sha256": "79f714db1712a238e29afe903a764173bb28f14a2b496c66691a4b639124ff25",
+    "installed_time_feature_source_sha256": "3605672eb6dc2d22f8a623a90454d1f6b681567124234dec39a0ddcac67242c5",
+    "installed_her_replay_buffer_source_sha256": "6bd06c0b68b4d74b3aa22594607b980459996a87e62ad6621ba2581f5fb1d2e6",
+    "installed_rl_zoo_train_source_sha256": "8082da157a6ae972867abfdd6d4091c794539427e8b0773da9f46d4292415952",
+    "installed_rl_zoo_exp_manager_source_sha256": "8587be9c972b6db1cd946850c23163fe8e3aa1b7e3c1feb0dd5facd14b9f2f21"
+  },
+  "implementation": {
+    "runner": "projects/tfsn_consequence_value_iteration/fetchpush/rl_zoo_tqc_executor_r30.py",
+    "runner_sha256": "2983c14e673b9b637314b8a1966ffb336d083053f34cbaa6569253f318dc329a",
+    "shared_runner": "projects/tfsn_consequence_value_iteration/fetchpush/rl_zoo_tqc_executor.py",
+    "shared_runner_sha256": "f67fbd185c3c1aff3b8997ec32a76c49dc8728c29afa74d9fd5bc804fe497d4f",
+    "screen_metric_helper": "projects/tfsn_consequence_value_iteration/fetchpush/learned_executor.py",
+    "screen_metric_helper_sha256": "b6746a798e1b5a0e93347ea5a6ec739d6f90f8ad596a685f86045e940c39365f"
+  },
+  "superseded_r28_evidence": {
+    "budget_treatment": "development_log_not_primary_E",
+    "protocol": "projects/tfsn_consequence_value_iteration/fetchpush/RL_ZOO_TQC_EXECUTOR_PROTOCOL_R28.json",
+    "protocol_sha256": "a44170c97fc6e677ec6cf1f272a4b0e9da30806890dcb6429e675ab700871dcd",
+    "checkpoint": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_executor_r28/training/final_model.zip",
+    "checkpoint_sha256": "b6d6df3562dee0144af604e10529f5212e617e14696d5305e7c83e24ce979534",
+    "candidate_screen": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_executor_r28/candidate/screen.json",
+    "candidate_screen_sha256": "4aa8871f713d2ab8d9f59c475e0511599e0d27e871d7152128e5ffe4a85988f9",
+    "failed_gate": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_executor_r28/candidate/gate.json",
+    "failed_gate_sha256": "3cf34e7b7821008cb8c3ae991fbec7f7f1d6e96380ca6525ebd4fabedfbe38a7"
+  },
+  "artifacts": {
+    "root": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_hf_executor_r30",
+    "screen_bank": "screen_bank/bank.npz",
+    "screen_bank_manifest": "screen_bank/manifest.json",
+    "positive_control_screen": "positive_control/screen.json",
+    "positive_control_gate": "positive_control/gate.json",
+    "training_attempt_directory": "training/attempts",
+    "training_lock": "training/train.lock",
+    "storage_preflight_directory": "training/storage_preflights",
+    "executor_checkpoint": "training/candidate_model.zip",
+    "executor_record": "training/candidate_executor.json",
+    "candidate_screen": "candidate/screen.json",
+    "candidate_gate": "candidate/gate.json"
+  },
+  "executor_training": {
+    "environment": "FetchPush-v4",
+    "algorithm": "sb3_contrib_TQC_with_modern_HerReplayBuffer_via_rl_zoo3_train",
+    "training_seed": 20050001,
+    "environment_steps": 1000000,
+    "native_max_episode_steps": 50,
+    "eligible_checkpoint": "candidate_final_training_checkpoint_at_exactly_1000000_steps;_bind_only_if_fixed_R30_gate_passes",
+    "checkpoint_selection_uses_rl_zoo_evaluation": false,
+    "rl_zoo_cli_controls": {
+      "gym_packages": ["gymnasium_robotics"],
+      "eval_freq": 50000,
+      "eval_episodes": 20,
+      "n_eval_envs": 5,
+      "save_freq": -1,
+      "vec_env": "dummy",
+      "log_interval": -1,
+      "num_threads": 2,
+      "progress": false,
+      "track": false
+    },
+    "planned_diagnostic_evaluation_environment_steps": 20000,
+    "diagnostic_evaluation_steps_reported_separately": true,
+    "generic_goal_source": "unmodified_FetchPush_v4_native_reset_distribution",
+    "hindsight_goal_source": "future_achieved_goals_from_same_generic_training_episodes",
+    "generic_goal_achievement_signal_used": true,
+    "hindsight_relabelled_goal_achievement_signal_used": true,
+    "literal_no_reward_signal_claim": false,
+    "reward_free_with_respect_to_downstream_hidden_task": true,
+    "evaluation_goal_bank_accessed": false,
+    "hidden_task_reward_used": false
+  },
+  "storage_preflight": {
+    "minimum_free_bytes_before_attempt_creation": 5000000000,
+    "measurement": "shutil.disk_usage_on_artifact_parent_filesystem",
+    "failure_action": "write_immutable_preflight_then_stop_before_creating_a_training_attempt"
+  },
+  "inference_audit": {
+    "reset_seed_range_inclusive": [20053001, 20053016],
+    "environment_steps": 0,
+    "requires_exact_policy_state_and_action_equivalence": true
+  },
+  "command_time_feature": {
+    "training_wrapper": "sb3_contrib.common.wrappers.TimeFeatureWrapper",
+    "training_native_horizon": 50,
+    "command_duration_primitive_steps": 100,
+    "formula": "1 - ((primitive_index mod 50) / 50)",
+    "first_half_values_inclusive": [1.0, 0.02],
+    "internal_wrap_primitive_index": 50,
+    "counter_reset_on_set_target": true,
+    "physical_reset_at_internal_wrap": false,
+    "physical_reset_between_commands": false,
+    "feature_appended_to_observation_vector": true
+  },
+  "chained_screen": {
+    "bank_status": "freeze_and_hash_before_executor_training",
+    "physical_start_source": "independent_unmodified_FetchPush_v4_resets_saved_as_full_simulator_snapshots",
+    "chains": 256,
+    "commands_per_chain": 2,
+    "command_duration_primitive_steps": 100,
+    "environment_steps_per_controller": 51200,
+    "start_seed": 20051001,
+    "goal_seed": 20052001,
+    "goal_source": "independent_unmodified_FetchPush_v4_native_reset_goals",
+    "success_radius_m": 0.05,
+    "candidate_gate": {
+      "minimum_first_command_goal_success_rate": 0.8,
+      "minimum_second_to_first_success_rate_ratio": 1.0,
+      "maximum_catastrophic_chain_rate": 0.05
+    },
+    "positive_control": {
+      "controller": "success_latched_scripted_R17_PushExecutor",
+      "same_bank_as_candidate": true,
+      "must_pass_before_executor_training": true,
+      "success_latch_radius_m": 0.05,
+      "zero_action_after_first_success_for_remainder_of_command": true,
+      "all_100_primitive_steps_executed_and_counted": true,
+      "latch_reset_only_when_next_command_target_is_set": true,
+      "minimum_first_command_goal_success_rate": 0.8,
+      "minimum_second_command_goal_success_rate": 0.8,
+      "maximum_catastrophic_chain_rate": 0.05,
+      "failure_action": "stop_without_executor_training;_do_not_redraw_bank_under_R30"
+    },
+    "lost_block_definition": {
+      "measurement": "achieved_goal_z_below_assigned_native_goal_plane",
+      "drop_m": 0.05,
+      "aggregation": "any_primitive_step_in_chain"
+    },
+    "stuck_against_gripper_definition": {
+      "requires_command_failure": true,
+      "terminal_contact_window_steps": 10,
+      "requires_contact_on_every_window_step": true,
+      "block_motion_measurement": "maximum_pairwise_euclidean_block_displacement_within_terminal_window",
+      "maximum_block_motion_over_window_m": 0.01
+    },
+    "reset_after_command_success": false,
+    "reset_after_command_failure": false,
+    "candidate_success_latched": false,
+    "candidate_runs_all_primitive_actions": true,
+    "candidate_actions_deterministic": true,
+    "decision": "screen_candidate_once_then_bind_on_pass_or_stop;_any_change_requires_new_protocol_revision"
+  },
+  "candidate_budget_semantics": {
+    "primary_E_before_candidate_gate": null,
+    "candidate_training_environment_steps": 1000000,
+    "primary_E_if_gate_passes": 1000000,
+    "primary_E_if_gate_fails": null,
+    "failed_candidate_treatment": "appendix_development_log_not_primary_E",
+    "gate_is_binding_event": true
+  },
+  "tfsn_handoff": {
+    "method_revision": "fetchpush_rl_zoo_tqc_her_hf_executor_transfer_r31",
+    "result_variant": "rl_zoo_tqc_her_hf_transfer_r31",
+    "gate_must_pass_before_preparation": true,
+    "reuse_r28_or_scripted_artifacts": false,
+    "preparation_commands": 36000,
+    "command_duration_primitive_steps": 100,
+    "preparation_environment_steps": 3600000,
+    "task_time_gradient_updates": 0
+  },
+  "comparison_budget_if_gate_passes": {
+    "bound_executor_training_environment_steps_E": 1000000,
+    "tfsn_preparation_environment_steps": 3600000,
+    "task_time_gradient_updates": 0,
+    "total_primary_environment_steps": 4600000,
+    "primary_formula": "E + 3600000 + 0_task_time_updates",
+    "positive_control_environment_steps_reported_separately": 51200,
+    "candidate_screen_environment_steps_reported_separately": 51200,
+    "rl_zoo_diagnostic_evaluation_steps_reported_separately": true,
+    "mega_fetchpush_primary_environment_steps": 4600000,
+    "mega_budget_rule": "same_bound_executor_E_plus_3600000_primary_environment_steps_as_TF_SN",
+    "fetchpush_efficiency_claim_permitted": false,
+    "fetchpush_claim": "cross_domain_applicability_not_sample_efficiency"
+  },
+  "declared_deviations": [
+    "FetchPush_v1_environment_key_and_legacy_MuJoCo_stack_are_changed_to_FetchPush_v4_and_the_pinned_modern_stack",
+    "legacy_HER_fields_are_translated_to_modern_HerReplayBuffer_with_online_only_future_goal_relabelling",
+    "modern_HER_uses_the_corrected_goal_selection_behavior_and_is_not_bit_equivalent_to_the_historical_run",
+    "legacy_source_only_max_episode_length_100_is_replaced_by_native_v4_50_step_TimeLimit_episode_boundaries",
+    "the_historical_episode_slot_buffer_had_about_500000_valid_transition_capacity_while_modern_HER_has_1000000",
+    "legacy_goal_strategy_serialization_is_canonicalized_to_future",
+    "modern_algorithm_and_policy_defaults_are_made_explicit_in_the_execution_YAML",
+    "normalize_false_is_added_explicitly_as_a_no_op_for_auditability",
+    "the_native_50_step_time_feature_repeats_modulo_50_inside_each_100_step_command_without_a_physical_reset",
+    "the_executor_uses_generic_goal_achievement_and_HER_signals_but_never_the_downstream_hidden_task_reward",
+    "the_one_million_step_checkpoint_is_a_candidate_and_primary_E_remains_null_until_the_fixed_gate_passes",
+    "the_historical_seed_54473545_and_legacy_Gym_MuJoCo_SB3_stack_change_to_fresh_seed_20050001_and_the_pinned_modern_stack",
+    "R28_is_failed_development_evidence_and_R30_uses_fresh_training_screen_and_inference_seeds"
+  ],
+  "oracle_inputs": [],
+  "evaluation_goals_used_for_executor_training_or_screening": false,
+  "hidden_task_reward_used_for_executor_training_or_screening": false
+}
