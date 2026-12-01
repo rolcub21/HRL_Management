@@ -223,6 +223,48 @@ case "${1:-}" in
   prepare-rl-zoo-r37-seed2)
     exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.rl_zoo_tqc_transfer_multiseed_r37_parallel prepare --preparation-seed 2 --bootstrap-workers "${BOOTSTRAP_WORKERS:-16}" --alignment-workers "${ALIGNMENT_WORKERS:-4}" --device "${DEVICE:-cuda}"
     ;;
+  audit-mega-r39)
+    exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.mega_fetchpush_r39 audit
+    ;;
+  freeze-mega-r39-panel)
+    exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.mega_fetchpush_r39 freeze-panel
+    ;;
+  smoke-mega-r39)
+    exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.mega_fetchpush_r39 smoke
+    ;;
+  mega-r39-status)
+    exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.mega_fetchpush_r39 status
+    ;;
+  train-mega-r39-seed111)
+    exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.mega_fetchpush_r39 train --training-seed 111 --device "${DEVICE:-cuda}"
+    ;;
+  train-mega-r39-seed222)
+    exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.mega_fetchpush_r39 train --training-seed 222 --device "${DEVICE:-cuda}"
+    ;;
+  train-mega-r39-seed333)
+    exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.mega_fetchpush_r39 train --training-seed 333 --device "${DEVICE:-cuda}"
+    ;;
+  evaluate-mega-r39-seed111)
+    exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.mega_fetchpush_r39 evaluate-mega --training-seed 111 --device "${DEVICE:-cuda}"
+    ;;
+  evaluate-mega-r39-seed222)
+    exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.mega_fetchpush_r39 evaluate-mega --training-seed 222 --device "${DEVICE:-cuda}"
+    ;;
+  evaluate-mega-r39-seed333)
+    exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.mega_fetchpush_r39 evaluate-mega --training-seed 333 --device "${DEVICE:-cuda}"
+    ;;
+  evaluate-tfsn-r39-seed0)
+    exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.mega_fetchpush_r39 evaluate-tfsn --preparation-seed 0 --device "${DEVICE:-cuda}"
+    ;;
+  evaluate-tfsn-r39-seed1)
+    exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.mega_fetchpush_r39 evaluate-tfsn --preparation-seed 1 --device "${DEVICE:-cuda}"
+    ;;
+  evaluate-tfsn-r39-seed2)
+    exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.mega_fetchpush_r39 evaluate-tfsn --preparation-seed 2 --device "${DEVICE:-cuda}"
+    ;;
+  summarize-mega-r39)
+    exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.mega_fetchpush_r39 aggregate
+    ;;
   audit-rl-zoo-r38-confirmation)
     exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.rl_zoo_tqc_multiseed_confirmation_r38 audit --device cpu
     ;;
@@ -290,7 +332,7 @@ case "${1:-}" in
     exec "${PYTHON}" -m projects.tfsn_consequence_value_iteration.fetchpush.point1_transfer audit
     ;;
   *)
-    echo "usage: $0 {audit|smoke|freeze-development-goals|prepare-full|evaluate-development|summarize-development|evaluate-supplied-goal4|audit-learned-executor|freeze-learned-screen-bank|learned-executor-status|train-learned-executor|screen-learned-executor|gate-learned-executor|audit-rl-zoo-executor|prepare-rl-zoo-executor|freeze-rl-zoo-screen-bank|screen-rl-zoo-positive-control|gate-rl-zoo-positive-control|rl-zoo-executor-status|train-rl-zoo-executor|screen-rl-zoo-executor|gate-rl-zoo-executor|smoke-rl-zoo-transfer|prepare-rl-zoo-full|evaluate-rl-zoo-development|audit-rl-zoo-r28-executor|prepare-rl-zoo-r28-executor|freeze-rl-zoo-r28-screen-bank|screen-rl-zoo-r28-positive-control|gate-rl-zoo-r28-positive-control|rl-zoo-r28-executor-status|train-rl-zoo-r28-executor|screen-rl-zoo-r28-executor|gate-rl-zoo-r28-executor|audit-rl-zoo-r30-executor|prepare-rl-zoo-r30-executor|freeze-rl-zoo-r30-screen-bank|screen-rl-zoo-r30-positive-control|gate-rl-zoo-r30-positive-control|rl-zoo-r30-executor-status|train-rl-zoo-r30-executor|screen-rl-zoo-r30-executor|gate-rl-zoo-r30-executor|audit-rl-zoo-r31-executor|adopt-rl-zoo-r31-reference|prepare-rl-zoo-r31-executor|rl-zoo-r31-executor-status|train-rl-zoo-r31-executor|screen-rl-zoo-r31-executor|gate-rl-zoo-r31-executor|audit-rl-zoo-r32-rescreen|prepare-rl-zoo-r32-rescreen|freeze-rl-zoo-r32-screen-bank|rl-zoo-r32-rescreen-status|screen-rl-zoo-r32-executor|gate-rl-zoo-r32-executor|audit-rl-zoo-r33-transfer|rl-zoo-r33-transfer-status|prepare-rl-zoo-r33-full|audit-rl-zoo-r33-parallel|preflight-rl-zoo-r33-parallel|prepare-rl-zoo-r33-parallel|evaluate-rl-zoo-r33-development|audit-rl-zoo-r37-seed1|audit-rl-zoo-r37-seed2|rl-zoo-r37-seed1-status|rl-zoo-r37-seed2-status|prepare-rl-zoo-r37-seed1|prepare-rl-zoo-r37-seed2|audit-rl-zoo-r38-confirmation|freeze-rl-zoo-r38-panel|evaluate-rl-zoo-r38-seed0|evaluate-rl-zoo-r38-seed1|evaluate-rl-zoo-r38-seed2|summarize-rl-zoo-r38-confirmation|audit-rl-zoo-r38-reporting-freeze|audit-rl-zoo-r34-confirmation|evaluate-rl-zoo-r34-supplied-goal3|evaluate-rl-zoo-r34-confirmation|audit-rl-zoo-r35-miss-extension|evaluate-rl-zoo-r35-miss-extension|audit-rl-zoo-r36-miss-extension|evaluate-rl-zoo-r36-miss-extension|smoke-rl-zoo-r29-transfer|prepare-rl-zoo-r29-full|evaluate-rl-zoo-r29-development|smoke-learned|prepare-learned-full|evaluate-learned-development}" >&2
+    echo "usage: $0 {audit|smoke|freeze-development-goals|prepare-full|evaluate-development|summarize-development|evaluate-supplied-goal4|audit-learned-executor|freeze-learned-screen-bank|learned-executor-status|train-learned-executor|screen-learned-executor|gate-learned-executor|audit-rl-zoo-executor|prepare-rl-zoo-executor|freeze-rl-zoo-screen-bank|screen-rl-zoo-positive-control|gate-rl-zoo-positive-control|rl-zoo-executor-status|train-rl-zoo-executor|screen-rl-zoo-executor|gate-rl-zoo-executor|smoke-rl-zoo-transfer|prepare-rl-zoo-full|evaluate-rl-zoo-development|audit-rl-zoo-r28-executor|prepare-rl-zoo-r28-executor|freeze-rl-zoo-r28-screen-bank|screen-rl-zoo-r28-positive-control|gate-rl-zoo-r28-positive-control|rl-zoo-r28-executor-status|train-rl-zoo-r28-executor|screen-rl-zoo-r28-executor|gate-rl-zoo-r28-executor|audit-rl-zoo-r30-executor|prepare-rl-zoo-r30-executor|freeze-rl-zoo-r30-screen-bank|screen-rl-zoo-r30-positive-control|gate-rl-zoo-r30-positive-control|rl-zoo-r30-executor-status|train-rl-zoo-r30-executor|screen-rl-zoo-r30-executor|gate-rl-zoo-r30-executor|audit-rl-zoo-r31-executor|adopt-rl-zoo-r31-reference|prepare-rl-zoo-r31-executor|rl-zoo-r31-executor-status|train-rl-zoo-r31-executor|screen-rl-zoo-r31-executor|gate-rl-zoo-r31-executor|audit-rl-zoo-r32-rescreen|prepare-rl-zoo-r32-rescreen|freeze-rl-zoo-r32-screen-bank|rl-zoo-r32-rescreen-status|screen-rl-zoo-r32-executor|gate-rl-zoo-r32-executor|audit-rl-zoo-r33-transfer|rl-zoo-r33-transfer-status|prepare-rl-zoo-r33-full|audit-rl-zoo-r33-parallel|preflight-rl-zoo-r33-parallel|prepare-rl-zoo-r33-parallel|evaluate-rl-zoo-r33-development|audit-rl-zoo-r37-seed1|audit-rl-zoo-r37-seed2|rl-zoo-r37-seed1-status|rl-zoo-r37-seed2-status|prepare-rl-zoo-r37-seed1|prepare-rl-zoo-r37-seed2|audit-mega-r39|freeze-mega-r39-panel|smoke-mega-r39|mega-r39-status|train-mega-r39-seed111|train-mega-r39-seed222|train-mega-r39-seed333|evaluate-mega-r39-seed111|evaluate-mega-r39-seed222|evaluate-mega-r39-seed333|evaluate-tfsn-r39-seed0|evaluate-tfsn-r39-seed1|evaluate-tfsn-r39-seed2|summarize-mega-r39|audit-rl-zoo-r38-confirmation|freeze-rl-zoo-r38-panel|evaluate-rl-zoo-r38-seed0|evaluate-rl-zoo-r38-seed1|evaluate-rl-zoo-r38-seed2|summarize-rl-zoo-r38-confirmation|audit-rl-zoo-r38-reporting-freeze|audit-rl-zoo-r34-confirmation|evaluate-rl-zoo-r34-supplied-goal3|evaluate-rl-zoo-r34-confirmation|audit-rl-zoo-r35-miss-extension|evaluate-rl-zoo-r35-miss-extension|audit-rl-zoo-r36-miss-extension|evaluate-rl-zoo-r36-miss-extension|smoke-rl-zoo-r29-transfer|prepare-rl-zoo-r29-full|evaluate-rl-zoo-r29-development|smoke-learned|prepare-learned-full|evaluate-learned-development}" >&2
     exit 2
     ;;
 esac

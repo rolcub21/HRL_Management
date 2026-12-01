@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "protocol_id": "fetchpush_official_MEGA_paired_multiseed_r39",
+  "status": "design_and_aggregation_frozen_before_panel_generation_and_MEGA_outcomes",
+  "claim_level": "prospective_paired_multiseed_baseline_port",
+  "method_reference": "projects/tfsn_consequence_value_iteration/fetchpush/MEGA_FETCHPUSH_REFERENCE_R39.md",
+  "method_reference_sha256": "5ffb8a6657c99ef0a4e1ce191e8d4680d0d1e01b610526d411aed788292d5583",
+  "method_revision": "official_MEGA_FetchPush_v4_hidden_goal_task_memory_r39",
+  "implementation": "projects/tfsn_consequence_value_iteration/fetchpush/mega_fetchpush_r39.py",
+  "implementation_sha256": "56594f30fb6b1f4f5590f189c0387dd51a37c2fefbd0b91ea32d50e782d5df2b",
+  "upstream_repository": "https://github.com/spitis/mrl",
+  "upstream_commit": "97b3b638d338473ee5e2c12ed5b6a58a0ae9e095",
+  "source_pins": {
+    "upstream_train_mega_sha256": "920ce151616606fe54fa7c21b6c42c1cfde72679ccfab4208469cb1284f5b117",
+    "upstream_commands_sha256": "e32e5494d625ecac7e5eae6e0a7a7f3cf17311790a71b6852fc974b6749b9f48",
+    "vendor_SHA256SUMS_sha256": "faf8d4f7b95ab424aaab06efa55fa02727024167c4eca7a45cb81cdd274cb5f2",
+    "existing_pointmaze_agent_adapter_sha256": "785ebbcc60e08298bfc0ca81901c7611c34a25a21f7845a74d5c2548babe6c88"
+  },
+  "environment_id": "FetchPush-v4",
+  "success_radius_m": 0.05,
+  "mega_training_seeds": [111, 222, 333],
+  "tfsn_preparation_seeds": [0, 1, 2],
+  "paired_seed_indices": [
+    {"pair_index": 0, "tfsn_preparation_seed": 0, "mega_training_seed": 111},
+    {"pair_index": 1, "tfsn_preparation_seed": 1, "mega_training_seed": 222},
+    {"pair_index": 2, "tfsn_preparation_seed": 2, "mega_training_seed": 333}
+  ],
+  "mega_training_environment_steps_per_seed": 4600000,
+  "mega_native_episode_steps": 50,
+  "training_recipe": {
+    "algorithm": "DDPG",
+    "layers": [512, 512, 512],
+    "activation": "gelu",
+    "layer_normalization": true,
+    "gamma": 0.98,
+    "actor_learning_rate": 0.001,
+    "critic_learning_rate": 0.001,
+    "batch_size": 2000,
+    "warm_up": 2500,
+    "future_warm_up": 25000,
+    "initial_explore": 5000,
+    "action_l2_regularization": 0.1,
+    "action_noise": 0.1,
+    "epsilon_exploration": 0.1,
+    "go_explore_epsilon_increment": 0.1,
+    "target_network_update_frequency": 40,
+    "target_network_update_fraction": 0.05,
+    "gradient_value_clipping": 5.0,
+    "optimize_every": 4,
+    "her": "rfaab_1_5_2_1_1",
+    "curiosity": "minkde",
+    "num_sampled_achieved_goals": 100,
+    "kde_kernel": "gaussian",
+    "kde_bandwidth": 0.1,
+    "kde_samples": 10000,
+    "dynamic_q_cutoff_during_training": true,
+    "replay_capacity": 4600000,
+    "num_envs": 10,
+    "never_done": true,
+    "first_visit_success": false,
+    "training_device": "cuda",
+    "replay_checkpoint_interval_steps": 460000
+  },
+  "executor_training_signal": "generic_FetchPush_v4_reset_goals_sparse_self_goal_reward_and_HER_only",
+  "reward_free_with_respect_to_downstream_hidden_task": true,
+  "downstream_hidden_goals_available_during_training": false,
+  "downstream_hidden_task_reward_available_during_training": false,
+  "declared_deviations": [
+    "FetchPush-v4_replaces_the_legacy_custom_hard_PickAndPlace_environment",
+    "4.6M_steps_replaces_the_published_5M_to_match_TF_SN_total_primary_interaction",
+    "ten_vector_environments_are_fixed_instead_of_host_CPU_count",
+    "periodic_reward_evaluation_and_embedding_visualization_are_omitted",
+    "Gymnasium_to_legacy_API_adapter_preserves_sparse_reward_and_50_step_horizon",
+    "rotating_replay_inclusive_checkpoints_are_added_for_recovery",
+    "hidden_goal_evaluation_uses_200_step_episodes_composed_of_four_native_50_step_segments"
+  ],
+  "goal_count": 9,
+  "episodes_per_goal": 8,
+  "primitive_steps_per_episode": 200,
+  "evaluation_environment_steps_per_system_seed": 14400,
+  "evaluation_device": "cuda",
+  "evaluation_attempts_per_system_seed": 1,
+  "automatic_outcome_rerun_permitted": false,
+  "early_stopping_permitted": false,
+  "seed_exclusion_or_replacement_permitted": false,
+  "all_six_system_seeds_required": true,
+  "task_gradient_updates": 0,
+  "task_time_memory": {
+    "achieved_goal_archive_updates": true,
+    "archive_update_content": "all_achieved_block_positions_from_each_completed_50_step_segment",
+    "kde_refits": true,
+    "kde_refit_timing": "after_each_50_step_segment_including_return_segments",
+    "kde_refit_rule": "10000_samples_with_replacement_from_current_task_archive_normalized_then_gaussian_bandwidth_0.1",
+    "reset_scope": "reset_to_training_archive_before_each_hidden_goal_then_persist_across_its_8_episodes",
+    "actor_critic_targets_normalizer_optimizers_frozen": true,
+    "q_cutoff_frozen": true,
+    "replay_and_HER_updates": false,
+    "gradient_updates": false,
+    "first_reward_latch": "first_achieved_block_position_inside_hidden_reward_ball_not_evaluator_goal_coordinate"
+  },
+  "panel": {
+    "artifact": "projects/tfsn_consequence_value_iteration/fetchpush/panels/fresh_mega_paired_r39.json",
+    "goal_seed": 17039001,
+    "goal_seed_range_inclusive": [17039001, 17039009],
+    "goal_coordinates_sha256": "aad640fab4f3212a3b8e8a97b0b968fa9e29522643b810c45dcb34dee37ef2de",
+    "generation_rule": "desired_goal_from_FetchPush_v4_reset_seed_17039001_plus_goal_index",
+    "reset_seed": 17040001,
+    "reset_seed_rule": "17040001 + 10000 * goal_index + episode_index",
+    "mega_control_rng_seed_base": 39051001,
+    "mega_control_rng_rule": "39051001 + 100000 * mega_training_seed + goal_index",
+    "mega_kde_rng_seed_base": 39052001,
+    "mega_kde_rng_rule": "39052001 + 100000 * mega_training_seed + goal_index",
+    "same_goals_and_reset_rows_for_all_six_system_seeds": true,
+    "outcomes_accessed_for_selection": false
+  },
+  "previous_panels": [
+    {
+      "path": "projects/tfsn_consequence_value_iteration/fetchpush/panels/development_goals.json",
+      "sha256": "e1a73583f24a53e0fe5bbe567f3f576bf0743a38fe205ac5ce18c68e715de46f"
+    },
+    {
+      "path": "projects/tfsn_consequence_value_iteration/fetchpush/panels/fresh_confirmation_r34.json",
+      "sha256": "deb7d94213abe961536fca0e28d962876c07672e7a15aae06850c5566eab8579"
+    },
+    {
+      "path": "projects/tfsn_consequence_value_iteration/fetchpush/panels/fresh_multiseed_confirmation_r38.json",
+      "sha256": "bee35674d5f2b3fc22f13ddf89d17c920f6de2ae9edd73dfca70aa35b22fc07e"
+    }
+  ],
+  "tfsn_source_protocol": "projects/tfsn_consequence_value_iteration/fetchpush/FETCHPUSH_MULTISEED_CONFIRMATION_PROTOCOL_R38.json",
+  "tfsn_source_protocol_sha256": "d9beada4d5f98ef1a39b8afcc82fcd58b4456d05a8baa896931da6595c6cbeed",
+  "tfsn_preparations": {
+    "0": {
+      "summary": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_R31_checkpoint_transfer_r33/full/preparation_summary.json",
+      "summary_sha256": "9a66c97c974e9cc20dde2854fb7433296a1d21e92bfa252918d508798fbf2603",
+      "primary_preparation_environment_steps": 3600000
+    },
+    "1": {
+      "summary": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_R31_checkpoint_multiseed_r37/seed1/full/preparation_summary.json",
+      "summary_sha256": "4289e6d8619abd4892d516e281a1c48a428319e8ef08c57cdce2665eeba6b811",
+      "primary_preparation_environment_steps": 3600000
+    },
+    "2": {
+      "summary": "projects/tfsn_consequence_value_iteration/results/fetchpush/rl_zoo_tqc_her_R31_checkpoint_multiseed_r37/seed2/full/preparation_summary.json",
+      "summary_sha256": "f881f10f054f6cf2f275d323b1b81ef3e39488800787a38b7fdb9cf7052a44b9",
+      "primary_preparation_environment_steps": 3600000
+    }
+  },
+  "estimands": {
+    "replication_unit": "independent_training_or_preparation_seed",
+    "headline": "equal_seed_mean_final_acquisition_rate",
+    "aggregation": "arithmetic_mean_of_seed_level_estimands_with_equal_weight_per_system_seed",
+    "secondary": [
+      "acquisition_at_1",
+      "acquisition_at_5",
+      "task_mean_conditional_return",
+      "mean_end_to_end_success"
+    ],
+    "paired_descriptive_contrast": "TF_SN_minus_MEGA_by_prespecified_pair_index_then_equal_weight_mean",
+    "confidence_intervals_or_hypothesis_tests": false,
+    "end_to_end_success_is_method_capacity": false
+  },
+  "oracle_inputs": [],
+  "fetchpush_efficiency_claim_permitted": false,
+  "paper_framing": "FetchPush_tests_hidden_goal_search_with_a_competent_executor_not_MEGAs_hard_exploration_strength",
+  "cross_domain_requirement": {
+    "same_hidden_goal_MEGA_task_memory_protocol_required_for_OGBench": true,
+    "OGBench_run_is_part_of_this_protocol": false
+  },
+  "freeze_chronology": {
+    "design_source_and_aggregation_frozen_before_coordinate_generation": true,
+    "coordinates_generated_without_outcome_access": true,
+    "coordinate_hash_appended_before_any_MEGA_training_or_R39_evaluation": true,
+    "R38_TF_SN_outcomes_were_known_at_design_freeze": true,
+    "R39_panel_outcomes_known_at_freeze": false
+  },
+  "result_root": "projects/tfsn_consequence_value_iteration/results/fetchpush/official_mega_paired_r39"
+}

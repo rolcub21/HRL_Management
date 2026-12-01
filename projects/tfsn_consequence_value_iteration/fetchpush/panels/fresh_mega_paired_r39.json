@@ -1,0 +1,76 @@
+{
+  "goal_coordinates_sha256": "aad640fab4f3212a3b8e8a97b0b968fa9e29522643b810c45dcb34dee37ef2de",
+  "goal_seed": 17039001,
+  "goal_seed_range_inclusive": [
+    17039001,
+    17039009
+  ],
+  "goals_xyz": [
+    [
+      1.3260250116606787,
+      0.6263365338983259,
+      0.4246997490299934
+    ],
+    [
+      1.4778882900122972,
+      0.8361344403504797,
+      0.4246997490299934
+    ],
+    [
+      1.2013644579835776,
+      0.68015309412151,
+      0.4246997490299934
+    ],
+    [
+      1.2388121764917923,
+      0.812752452832821,
+      0.4246997490299934
+    ],
+    [
+      1.4683703207942187,
+      0.6209833302289525,
+      0.4246997490299934
+    ],
+    [
+      1.403777032599128,
+      0.8550519783006791,
+      0.4246997490299934
+    ],
+    [
+      1.2976968271386005,
+      0.6908652000126306,
+      0.4246997490299934
+    ],
+    [
+      1.2626406732816717,
+      0.8648595779197839,
+      0.4246997490299934
+    ],
+    [
+      1.41247989600954,
+      0.8969768349945481,
+      0.4246997490299934
+    ]
+  ],
+  "mega_control_rng_rule": "39051001 + 100000 * mega_training_seed + goal_index",
+  "mega_kde_rng_rule": "39052001 + 100000 * mega_training_seed + goal_index",
+  "mega_training_seeds": [
+    111,
+    222,
+    333
+  ],
+  "outcomes_accessed_for_selection": false,
+  "previous_exact_coordinate_overlap": 0,
+  "protocol_id": "fetchpush_official_MEGA_paired_multiseed_r39",
+  "protocol_sha256": "340fbf57dbc2be679967dec0d62ab65ae2d62eeaf5638fe344228f0729d5ebb2",
+  "reset_seed": 17040001,
+  "reset_seed_rule": "17040001 + 10000 * goal_index + episode_index",
+  "same_goals_and_reset_rows_for_all_six_system_seeds": true,
+  "schema_version": 1,
+  "status": "frozen_before_any_R39_MEGA_training_or_paired_panel_outcome",
+  "tfsn_preparation_seeds": [
+    0,
+    1,
+    2
+  ]
+}
