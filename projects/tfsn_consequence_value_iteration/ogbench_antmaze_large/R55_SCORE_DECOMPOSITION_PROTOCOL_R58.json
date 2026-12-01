@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_r55_score_decomposition_r58",
+  "audit_revision": "tfsn_ogbench_antmaze_large_r55_score_decomposition_r58",
+  "status": "frozen_before_targeted_replay",
+  "claim_level": "post_sealed_development_failure_mechanism_diagnostic_only",
+  "diagnostic_question": "At the first command that produces an observed inversion in each frozen R55 planner-specific collapse episode, is the selected waypoint's pessimistic score advantage over the exact target caused by predicted immediate survival or by predicted continuation value?",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_target_candidate_router_r55",
+  "preparation_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "preparation_seed": 0,
+  "selected_episode_keys": [
+    [7, 2],
+    [12, 1],
+    [14, 2],
+    [15, 0],
+    [20, 2],
+    [22, 3],
+    [30, 0],
+    [30, 2],
+    [33, 3]
+  ],
+  "population_role": "the_nine_R55_failures_predeclared_by_the_completed_failure_catalog_as_planner_specific_movement_collapse_episodes_where_direct_CRL_succeeded_on_the_same_reset;this_is_an_outcome_conditioned_mechanism_population_not_a_calibration_or_performance_population",
+  "state_recovery": {
+    "procedure": "reset_each_frozen_R44_self_drawn_task_with_its_saved_R55_reset_seed_and_execute_the_exact_saved_R55_commands_only_to_recover_the_full_29D_command_start_states_and_primitive_trajectories",
+    "planner_role": "R55_candidate_scores_are_recomputed_for_diagnosis_but_cannot_change_the_saved_command_replay",
+    "device": "cuda_matching_the_original_R55_evaluation",
+    "new_rollout_or_performance_estimate": false
+  },
+  "replay_acceptance": {
+    "required_matches": [
+      "noisy_start_xy",
+      "noisy_goal_xy",
+      "each_executed_command_xy",
+      "each_selected_destination_xy",
+      "each_selected_score",
+      "each_endpoint_xy",
+      "each_contact_flag",
+      "each_primitive_step_count",
+      "episode_success"
+    ],
+    "comparison": "exact_float32_or_exact_scalar_equality_with_the_saved_R55_artifact_for_every_available_saved_observable",
+    "mismatch_policy": "abort_the_entire_diagnostic_before_writing_an_interpretive_report_or_decision_artifact;never_keep_a_partial_or_approximately_reproduced_population",
+    "missing_first_flip_policy": "a_bitwise_reproduced_episode_with_no_primitive_state_inversion_is_reported_as_no_observed_flip_and_contributes_no_first_flip_score_attribution;absence_of_a_flip_is_not_relabelled_or_hidden"
+  },
+  "first_flip_producing_command_rule": {
+    "uprightness": "normalized_torso_up_dot_world_up_from_the_29D_state_quaternion",
+    "inverted": "uprightness_is_at_most_zero",
+    "command": "the_unique_command_containing_the_earliest_primitive_state_in_the_episode_whose_uprightness_is_at_most_zero_when_every_physical_state_from_reset_through_the_immediately_preceding_primitive_state_had_positive_uprightness",
+    "decision": "the_R55_candidate_decision_at_the_physical_start_state_of_that_command_before_any_primitive_step_of_the_command_is_executed",
+    "recovery_within_command": "does_not_change_the_rule;the_first_primitive_crossing_identifies_the_command_even_if_a_later_primitive_state_recovers"
+  },
+  "candidate_population_at_each_recovered_decision": {
+    "selected_candidate": "the_exact_R55_selected_candidate_identified_by_float32_command_identity_and_saved_pessimistic_score",
+    "target_candidate": "the_exact_current_target_candidate_added_by_R55",
+    "candidate_count": "all_R55_candidates_scored_at_that_decision_before_selection",
+    "choice_change": false
+  },
+  "decomposition": {
+    "goal_field_symbol": "F_j",
+    "remaining_horizon_value_symbol": "V_r_minus_1_j",
+    "corrected_live_landing_mass_symbol": "p_mj",
+    "member_immediate_first_arrival_term": "I_m=sum_j_p_mj_times_F_j",
+    "member_continuation_term": "C_m=sum_j_p_mj_times_one_minus_F_j_times_V_r_minus_1_j",
+    "member_total": "Q_m=I_m_plus_C_m",
+    "pessimistic_score": "minimum_m_Q_m",
+    "online_evidence": "apply_the_exact_R55_endpoint_posterior_expectation_separately_to_I_m_and_C_m;linearity_must_reproduce_the_saved_corrected_Q_m",
+    "zero_value_masses": [
+      "probabilistic_posture_dead_mass",
+      "explicit_unsupported_landing_mass"
+    ],
+    "reported_by_member_for_selected_and_target": [
+      "immediate_first_arrival_term",
+      "continuation_term",
+      "total_Q",
+      "live_mass",
+      "dead_mass",
+      "unsupported_mass"
+    ],
+    "reported_decision_quantities": [
+      "selected_and_target_limiting_member",
+      "selected_minus_target_pessimistic_score_gap",
+      "candidate_count",
+      "top_two_pessimistic_score_gap",
+      "target_rank",
+      "selected_and_target_ensemble_Q_span"
+    ],
+    "two_feature_gap_attribution": {
+      "function": "f_I_C=minimum_m_of_I_m_plus_C_m",
+      "immediate_shapley": "one_half_times_f_I_selected_C_target_minus_f_I_target_C_target_plus_f_I_selected_C_selected_minus_f_I_target_C_selected",
+      "continuation_shapley": "one_half_times_f_I_target_C_selected_minus_f_I_target_C_target_plus_f_I_selected_C_selected_minus_f_I_selected_C_target",
+      "identity": "immediate_shapley_plus_continuation_shapley_equals_selected_minus_target_pessimistic_score_gap",
+      "reason": "the_symmetric_two_feature_decomposition_remains_additive_when_selected_and_target_have_different_limiting_ensemble_members"
+    }
+  },
+  "predeclared_readings": {
+    "near_tie": "absolute_selected_minus_target_score_gap_is_at_most_the_maximum_of_the_selected_and_target_member_Q_spans",
+    "continuation_dominant_advantage": "continuation_shapley_is_positive_and_its_absolute_value_is_greater_than_the_absolute_immediate_shapley_value",
+    "predicted_safety_advantage": "the_selected_candidate_has_lower_dead_mass_than_the_target_for_the_selected_candidate_limiting_member",
+    "continuation_optimism_pattern": "report_the_count_and_distribution_of_first_flip_decisions_that_are_both_near_ties_and_continuation_dominant_without_converting_that_descriptive_pattern_into_a_gate",
+    "winner_selection_caveat": "the_population_is_conditioned_on_R55_failure_and_first_inversion_so_no_single_episode_or aggregate_count_is_causal_proof_of_a_winners_curse"
+  },
+  "outputs": {
+    "preflight": "preflight.json",
+    "report": "report.json",
+    "decision_artifact": "decision_decomposition.npz",
+    "report_written_only_after_replay_acceptance": true
+  },
+  "pinned_inputs": {
+    "R55_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/TARGET_CANDIDATE_ROUTER_PROTOCOL_R55.json",
+      "sha256": "09dbc87a00e8cc00410f76f99a6db912275e479eea13ae2acb2d16b3b9d7eff3"
+    },
+    "R55_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/target_candidate_router_r55/summary.json",
+      "sha256": "86a5c94289351b2d36f1296e2569cf46721f8eeae32300a11702834813b8489a"
+    },
+    "R44_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/HARD_TOPOLOGICAL_ROUTING_PROTOCOL_R44.json",
+      "sha256": "1b36c516bc2beb237b7bebe7c80fdec197d9ef9c9bd73b35a9311bce340e915d"
+    },
+    "R44_panel": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hard_topological_routing_r44/panel.json",
+      "sha256": "07d94d287914180819cb269c8c250c84ad507c8b8c75052a159b4211f2719351"
+    },
+    "R54_transition_metadata": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/posture_density_r54/metadata.json",
+      "sha256": "512c18689e4b73981584bb317c575203a6333bce92d99b8f6c0a62c2f572ef26"
+    },
+    "R47_final_specification_audit": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/audit/final_specification.json",
+      "sha256": "a987df0dd2f952b8d9aa7b4ef9342fc99814b2c91fcdc2e5998262871b0a707b"
+    },
+    "R47_consequence": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/consequence/consequence.pt",
+      "sha256": "954cf4f3df8056d64d0dda625fe4faf5aefa4d241ae2982f92411ae7daa57f21"
+    },
+    "R47_graph": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/runtime/recorded_transition_graph.npz",
+      "sha256": "124efaeb2938c2755e63836f9f8b9e18fe3cf65d9587eb9aed683a0f9aebed79"
+    },
+    "executor_freeze": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json",
+      "sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9"
+    }
+  },
+  "declared_deviations": [
+    {
+      "name": "posthoc_failure_conditioned_population",
+      "scope": "diagnostic_only",
+      "reason": "The nine episode keys were selected after R55 from the completed failure catalog; R58 can localize a mechanism but cannot estimate population calibration or performance."
+    },
+    {
+      "name": "state_recovery_replay",
+      "scope": "diagnostic_only",
+      "reason": "R55 did not save full 29D command-start states, so exact saved-command replay is required; any observable mismatch aborts attribution."
+    },
+    {
+      "name": "native_panel_already_accessed",
+      "scope": "evidence_status",
+      "reason": "R58 loads only the frozen self-drawn R44 development panel and no native task rows or sealed hidden-goal rows."
+    }
+  ],
+  "oracle_inputs": [
+    "maze_geometry_used_only_by_the_preexisting_frozen_R44_development_panel_and_saved_geodesic_annotations"
+  ],
+  "acceptance_gate": null,
+  "model_parameters_changed": false,
+  "planner_choices_changed": false,
+  "training_performed": false,
+  "native_task_rows_loaded": false,
+  "native_task_coordinates_loaded": false,
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used": false,
+  "environment_reward_consumed": false,
+  "task_gradient_updates": 0
+}

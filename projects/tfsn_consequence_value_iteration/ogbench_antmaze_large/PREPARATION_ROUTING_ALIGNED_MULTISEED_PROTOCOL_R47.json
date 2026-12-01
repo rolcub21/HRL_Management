@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_r40_routing_aligned_multiseed_preparation_r47",
+  "status": "frozen_with_seed0_R47_before_any_R47_collection_or_outcome",
+  "inherits": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/PREPARATION_ROUTING_ALIGNED_PROTOCOL_R47.json",
+  "inherits_sha256": "c2f2479f09733d8d56f4eccd8bc2417ae43a379f88ee85b3583f837f28f43e16",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "claim_level": "post_sealed_reward_free_ogbench_antmaze_large_independent_multiseed_preparation_development_only",
+  "preparation_seeds": [
+    1,
+    2
+  ],
+  "seed_derivation": "every_seed0_R47_stream_seed_plus_preparation_seed_preserving_seed0_exactly",
+  "aligned_collection_controller": "provisional_bootstrap_R40_stochastic_first_arrival_explicit_unsupported_zero",
+  "native_evaluation_panel_accessed": false,
+  "confirmation_panel_accessed": false,
+  "task_reward_used": false,
+  "environment_reward_consumed": false,
+  "oracle_inputs": [
+    "maze_geometry_used_only_in_the_posthoc_R46_mechanism_diagnosis_that_motivated_this_revision"
+  ]
+}

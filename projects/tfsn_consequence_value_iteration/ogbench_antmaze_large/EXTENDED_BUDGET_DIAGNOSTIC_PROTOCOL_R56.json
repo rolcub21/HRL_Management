@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_r55_extended_budget_diagnostic_r56",
+  "evaluation_revision": "tfsn_ogbench_antmaze_large_r55_extended_budget_diagnostic_r56",
+  "status": "frozen_before_extended_budget_rollout",
+  "claim_level": "post_sealed_nonbenchmark_budget_diagnostic",
+  "base_method_revision": "tfsn_ogbench_antmaze_large_target_candidate_router_r55",
+  "single_diagnostic_change": "increase_the_physical_episode_horizon_from_1000_to_2000_primitive_steps",
+  "execution": {
+    "primitive_steps_per_episode": 2000,
+    "canonical_primitive_steps_per_episode": 1000,
+    "fixed_command_duration": 100,
+    "commands_per_episode": 20,
+    "canonical_commands_per_episode": 10,
+    "planner_horizon_commands": 20,
+    "evaluation_seed": 44000000,
+    "success_radius_m_evaluator_only": 0.5,
+    "success_radius_read_by_planner": false,
+    "task_reward_used": false,
+    "environment_reward_consumed": false,
+    "task_gradient_updates": 0,
+    "paired_reset_seeds": true,
+    "online_correction_scope": "reset_every_physical_episode",
+    "canonical_benchmark_budget": false
+  },
+  "panel": {
+    "source": "exact_frozen_R44_40_task_bidirectional_hard_topological_panel",
+    "tasks": 40,
+    "episodes_per_task": 4,
+    "paired_episodes": 160,
+    "native_task_rows_loaded": false,
+    "native_task_coordinates_loaded": false,
+    "sealed_hidden_goal_panel_loaded": false
+  },
+  "unchanged": [
+    "R55_exact_target_candidate",
+    "R54_posture_density_readout",
+    "R54_precomputed_transition_distribution",
+    "consequence_model_parameters",
+    "first_arrival_backup",
+    "explicit_unsupported_zero_value_state",
+    "online_endpoint_correction",
+    "roadmap",
+    "executor",
+    "command_duration",
+    "evaluation_panel",
+    "paired_reset_seeds"
+  ],
+  "diagnostics": {
+    "R55_success_by_command_10": true,
+    "R55_success_by_command_20": true,
+    "direct_CRL_success_by_command_10": true,
+    "direct_CRL_success_by_command_20": true,
+    "original_21_R55_failure_conversion_by_command_20": true,
+    "original_12_R55_direct_only_conversion": true,
+    "original_nine_both_fail_conversion": true,
+    "prior_13_R54_direct_only_group_reported_separately": true,
+    "steps_to_goal": true,
+    "remaining_failures": true
+  },
+  "inference": {
+    "primary_estimand": "fraction_of_the_21_original_R55_failures_that_succeed_with_the_20_command_horizon",
+    "budget_sensitive_definition": "an_episode_failed_under_pinned_R55_H10_and_succeeds_under_R56_H20_on_the_same_reset_seed",
+    "important_limitation": "R56_plans_with_H20_from_the_first_decision_so_conversion_can_reflect_both_extra_commands_and_horizon_aware_earlier_choices",
+    "canonical_result_unchanged": true,
+    "no_acceptance_gate": true,
+    "fixed_before_outcomes": true
+  },
+  "pinned_inputs": {
+    "R55_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/TARGET_CANDIDATE_ROUTER_PROTOCOL_R55.json",
+      "sha256": "09dbc87a00e8cc00410f76f99a6db912275e479eea13ae2acb2d16b3b9d7eff3"
+    },
+    "R55_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/target_candidate_router_r55/summary.json",
+      "sha256": "86a5c94289351b2d36f1296e2569cf46721f8eeae32300a11702834813b8489a"
+    },
+    "R44_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/HARD_TOPOLOGICAL_ROUTING_PROTOCOL_R44.json",
+      "sha256": "1b36c516bc2beb237b7bebe7c80fdec197d9ef9c9bd73b35a9311bce340e915d"
+    },
+    "R44_panel": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hard_topological_routing_r44/panel.json",
+      "sha256": "07d94d287914180819cb269c8c250c84ad507c8b8c75052a159b4211f2719351"
+    },
+    "R54_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/POSTURE_DENSITY_ROUTER_PROTOCOL_R54.json",
+      "sha256": "50a617aa6898923444870ecae6d5244a84e0002598b9d0f0d34ae3029030cdc9"
+    },
+    "R54_transitions": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/posture_density_r54/metadata.json",
+      "sha256": "512c18689e4b73981584bb317c575203a6333bce92d99b8f6c0a62c2f572ef26"
+    },
+    "executor_freeze": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json",
+      "sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9"
+    }
+  },
+  "declared_deviations": [
+    {
+      "name": "nonbenchmark_episode_horizon",
+      "scope": "diagnostic_only",
+      "reason": "The physical and planning horizons are doubled solely to measure budget sensitivity; no R56 result replaces the canonical 1000-step OGBench result."
+    },
+    {
+      "name": "native_panel_already_accessed",
+      "scope": "evidence_status",
+      "reason": "R56 uses only the frozen self-drawn R44 development panel and loads no native or sealed hidden task rows."
+    },
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The unchanged official CRL executor has 18 percent inverted canonical ten-command chains."
+    }
+  ],
+  "oracle_inputs": [
+    "maze_geometry_used_only_by_the_preexisting_frozen_R44_development_panel_and_posthoc_geodesic_diagnostics"
+  ],
+  "model_parameters_changed": false,
+  "training_performed": false,
+  "native_task_rows_loaded": false,
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used": false
+}

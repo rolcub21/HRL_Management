@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_posture_density_router_r54",
+  "method_revision": "tfsn_ogbench_antmaze_large_posture_density_router_r54",
+  "status": "frozen_before_R54_transition_preparation_and_hard_panel_evaluation",
+  "claim_level": "post_sealed_single_component_router_development_gate",
+  "base_planner_revision": "tfsn_ogbench_antmaze_large_explicit_unsupported_landing_r40",
+  "preparation_revision": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "single_method_change": "replace_component_mean_posture_alive_indicator_with_integrated_diagonal_Gaussian_probability_mass_in_the_inverted_quaternion_region",
+  "unchanged": [
+    "consequence_model_parameters",
+    "spatial_component_mean_quadrature",
+    "first_arrival_backup",
+    "explicit_unsupported_zero_value_state",
+    "online_endpoint_correction",
+    "candidate_commands",
+    "roadmap",
+    "executor",
+    "command_horizon",
+    "evaluation_panel"
+  ],
+  "posture_density_integration": {
+    "method": "deterministic_unscrambled_Sobol_standard_normal_quasi_Monte_Carlo",
+    "dimensions": 4,
+    "points": 32,
+    "points_source": "globally_frozen_gaussian_circle_quadrature_points_in_shared_method_manifest",
+    "common_points": "same_points_for_every_component_member_command_and_offline_or_live_readout",
+    "inverted_region": "qx_squared_plus_qy_squared_is_at_least_qw_squared_plus_qz_squared",
+    "R53_reference_points": 4096,
+    "R53_reference_role": "high_accuracy_offline_diagnostic_only"
+  },
+  "panel": {
+    "source": "exact_frozen_R44_40_task_bidirectional_hard_topological_panel",
+    "tasks": 40,
+    "episodes_per_task": 4,
+    "paired_episodes": 160,
+    "native_task_rows_loaded": false,
+    "native_task_coordinates_loaded": false,
+    "sealed_hidden_goal_panel_loaded": false
+  },
+  "execution": {
+    "primitive_steps_per_episode": 1000,
+    "fixed_command_duration": 100,
+    "commands_per_episode": 10,
+    "evaluation_seed": 44000000,
+    "success_radius_m_evaluator_only": 0.5,
+    "success_radius_read_by_planner": false,
+    "task_reward_used": false,
+    "environment_reward_consumed": false,
+    "task_gradient_updates": 0,
+    "paired_reset_seeds": true,
+    "online_correction_scope": "reset_every_physical_episode"
+  },
+  "inference": {
+    "paired_test": "exact_two_sided_McNemar_binomial_test_on_discordant_pairs",
+    "development_gate": "R54_only_paired_successes_at_least_direct_XY_only_paired_successes_over_all_160_episodes",
+    "R47_comparison_is_descriptive": true,
+    "fixed_before_outcomes": true
+  },
+  "pinned_inputs": {
+    "R53_protocol": {"path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/POSTURE_DENSITY_FLIP_READOUT_PROTOCOL_R53.json", "sha256": "cdbef7f1783df6d2a14dc9d71557f6a897cf6a62ce03725646a9efca46ba368c"},
+    "R53_report": {"path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/posture_density_flip_readout_r53/report.json", "sha256": "1c9e96e97fb153e039efbd403ccb8d4c36371ef05c9bf5325a5bf630c167a10a"},
+    "R53_artifact": {"path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/posture_density_flip_readout_r53/readout.npz", "sha256": "ec22af6c26ee34769fe3eda180b598e5f85105d5a06687c2bc57360ffd9c8bfc"},
+    "R47_preparation_protocol": {"path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/PREPARATION_ROUTING_ALIGNED_PROTOCOL_R47.json", "sha256": "c2f2479f09733d8d56f4eccd8bc2417ae43a379f88ee85b3583f837f28f43e16"},
+    "R47_final_specification_audit": {"path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/audit/final_specification.json", "sha256": "a987df0dd2f952b8d9aa7b4ef9342fc99814b2c91fcdc2e5998262871b0a707b"},
+    "R47_consequence": {"path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/consequence/consequence.pt", "sha256": "954cf4f3df8056d64d0dda625fe4faf5aefa4d241ae2982f92411ae7daa57f21"},
+    "R47_graph": {"path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/runtime/recorded_transition_graph.npz", "sha256": "124efaeb2938c2755e63836f9f8b9e18fe3cf65d9587eb9aed683a0f9aebed79"},
+    "R44_protocol": {"path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/HARD_TOPOLOGICAL_ROUTING_PROTOCOL_R44.json", "sha256": "1b36c516bc2beb237b7bebe7c80fdec197d9ef9c9bd73b35a9311bce340e915d"},
+    "R44_panel": {"path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hard_topological_routing_r44/panel.json", "sha256": "07d94d287914180819cb269c8c250c84ad507c8b8c75052a159b4211f2719351"},
+    "R44_summary": {"path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hard_topological_routing_r44/summary.json", "sha256": "e2621cc4a4882871c0ff23a46edee1b47f4faf6a58ffa0bc079a769ac1c4dcbe"},
+    "R48_summary": {"path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/routing_aligned_gate_r48/summary.json", "sha256": "150f93165dccac8a9b6955c065c6c7c722389fc42ef6c51f7a24e68154bec4d5"},
+    "executor_freeze": {"path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json", "sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9"},
+    "shared_method_manifest": {"path": "projects/tfsn_consequence_value_iteration/shared/method_manifest.json", "sha256": "e4a02bc70371d20d4dd42e58f77789ba0bd9a2150a1ad2b92eb91d6c5095fed8"}
+  },
+  "declared_deviations": [
+    {"name": "native_panel_already_accessed", "scope": "evidence_status", "reason": "R54 is post-sealed development and loads no native task rows or hidden sealed goals."},
+    {"name": "executor_inversion_gate_not_met", "scope": "executor_only", "reason": "The unchanged official CRL executor has 18 percent inverted ten-command chains."}
+  ],
+  "oracle_inputs": [
+    "maze_geometry_used_only_by_the_preexisting_frozen_R44_development_panel"
+  ],
+  "model_parameters_changed": false,
+  "training_performed": false,
+  "native_task_rows_loaded": false,
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used": false
+}

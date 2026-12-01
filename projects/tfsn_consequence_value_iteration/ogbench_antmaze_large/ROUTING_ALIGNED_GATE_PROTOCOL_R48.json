@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_r47_hard_routing_gate_r48",
+  "status": "frozen_before_R47_hard_panel_evaluation",
+  "evaluation_revision": "tfsn_ogbench_antmaze_large_r47_hard_routing_gate_r48",
+  "planner_revision": "tfsn_ogbench_antmaze_large_explicit_unsupported_landing_r40",
+  "preparation_revision": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "claim_level": "post_sealed_routing_aligned_preparation_hard_topological_development_gate",
+  "declared_deviations": [
+    {
+      "name": "native_panel_already_accessed",
+      "scope": "evidence_status",
+      "reason": "R48 is post-sealed development evidence and reads neither native task rows nor the sealed hidden-goal panel."
+    },
+    {
+      "name": "routing_aligned_preparation_revision",
+      "scope": "preparation_controller",
+      "reason": "R47 replaced the alignment controller with provisional reward-free R40 routing after R46 diagnosed planner-selected wall crossings."
+    },
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The unchanged official CRL executor has 18 percent inverted ten-command chains versus the predeclared 5 percent screen."
+    }
+  ],
+  "oracle_inputs": [
+    "maze_geometry_used_only_by_the_preexisting_R44_panel_and_posthoc_diagnostics"
+  ],
+  "pinned_inputs": {
+    "R44_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/HARD_TOPOLOGICAL_ROUTING_PROTOCOL_R44.json",
+      "sha256": "1b36c516bc2beb237b7bebe7c80fdec197d9ef9c9bd73b35a9311bce340e915d"
+    },
+    "R44_panel": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hard_topological_routing_r44/panel.json",
+      "sha256": "07d94d287914180819cb269c8c250c84ad507c8b8c75052a159b4211f2719351"
+    },
+    "R44_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hard_topological_routing_r44/summary.json",
+      "sha256": "e2621cc4a4882871c0ff23a46edee1b47f4faf6a58ffa0bc079a769ac1c4dcbe"
+    },
+    "R47_preparation_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/PREPARATION_ROUTING_ALIGNED_PROTOCOL_R47.json",
+      "sha256": "c2f2479f09733d8d56f4eccd8bc2417ae43a379f88ee85b3583f837f28f43e16"
+    },
+    "R47_final_specification_audit": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/audit/final_specification.json",
+      "sha256": "a987df0dd2f952b8d9aa7b4ef9342fc99814b2c91fcdc2e5998262871b0a707b"
+    },
+    "R47_final_stochastic_transitions": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/stochastic_r40_r47/metadata.json",
+      "sha256": "254016d1c519bce9d9df91e5467522dc1b77ff6f593e67896048463d96a828cb"
+    },
+    "R47_wall_crossing_audit": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/audit/bridge_wall_crossing.json",
+      "sha256": "679b6382de534fa12ca789aaa7c24ccaee7e78bd67c19d2189c84e4e1b1881a7"
+    },
+    "executor_freeze": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json",
+      "sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9"
+    }
+  },
+  "panel": {
+    "source": "exact_frozen_R44_40_task_bidirectional_hard_topological_panel",
+    "tasks": 40,
+    "episodes_per_task": 4,
+    "paired_episodes": 160,
+    "native_task_rows_loaded": false,
+    "native_task_coordinates_loaded": false,
+    "sealed_hidden_goal_panel_loaded": false
+  },
+  "execution": {
+    "primitive_steps_per_episode": 1000,
+    "fixed_command_duration": 100,
+    "commands_per_episode": 10,
+    "evaluation_seed": 44000000,
+    "success_radius_m_evaluator_only": 0.5,
+    "success_radius_read_by_planner": false,
+    "task_reward_used": false,
+    "environment_reward_consumed": false,
+    "task_gradient_updates": 0,
+    "paired_reset_seeds": true,
+    "online_correction_scope": "reset_every_physical_episode"
+  },
+  "diagnostic": {
+    "wall_geometry_role": "posthoc_only_not_planner_or_training_input",
+    "extreme_bridge_weight_threshold": 0.9,
+    "threshold_source": "preexisting_R23_and_R47_wall_audit_report_bin",
+    "graph_action_attribution": "exact_greedy_R40_stochastic_first_arrival_action_at_the_projected_current_node_and_remaining_horizon",
+    "live_destination_attribution": "exact_match_of_selected_graph_destination_to_an_R47_bridge_candidate_from_the_projected_current_node"
+  },
+  "inference": {
+    "paired_test": "exact_two_sided_McNemar_binomial_test_on_discordant_pairs",
+    "development_gate": "R47_R40_only_paired_successes_at_least_direct_XY_only_paired_successes_over_all_160_episodes",
+    "direct_replay_must_match_R44": true,
+    "wall_tail_attribution_is_descriptive_not_a_performance_gate": true,
+    "fixed_before_outcomes": true
+  }
+}

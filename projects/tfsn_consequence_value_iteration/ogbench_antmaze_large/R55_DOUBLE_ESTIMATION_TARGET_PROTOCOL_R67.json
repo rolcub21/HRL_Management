@@ -1,0 +1,137 @@
+{
+  "protocol_id": "tfsn_ogbench_antmaze_large_r55_double_estimation_target_r67",
+  "schema_version": 1,
+  "status": "frozen_after_R66_before_any_R67_cross_estimated_root_value_was_computed",
+  "claim_level": "posthoc_failure_conditioned_offline_value_and_matched_direct_trajectory_diagnostic_only",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_target_candidate_router_r55",
+  "parent_diagnostics": [
+    "tfsn_ogbench_antmaze_large_direct_target_model_audit_r57",
+    "tfsn_ogbench_antmaze_large_r55_score_decomposition_r58",
+    "tfsn_ogbench_antmaze_large_r55_continuation_source_r59",
+    "tfsn_ogbench_antmaze_large_r55_bridge_value_decomposition_r65",
+    "tfsn_ogbench_antmaze_large_r55_member_reweighting_r66"
+  ],
+  "diagnostic_questions": {
+    "double_estimation": "Does separating bridge-action selection from evaluation remove enough recursive maximization optimism to reverse the saved selected-waypoint versus exact-target comparisons?",
+    "target_side": "On the same task and reset, is there a spatially close state on the independently executed direct-target trajectory whose remaining direct-target suffix succeeds despite the R59 exact target receiving a low predicted value?"
+  },
+  "population": {
+    "primary": "the_same_eight_R59_continuation_dominant_first_flip_roots",
+    "negative_control": "the_same_R59_task_30_episode_0_non_continuation_dominant_root",
+    "outcome_conditioned": true
+  },
+  "double_estimation": {
+    "ensemble_members": 3,
+    "ordered_selector_evaluator_pairs": "all_six_pairs_with_selector_not_equal_to_evaluator",
+    "recursive_backup": "for_each_ordered_pair_and_each_remaining-command_layer_the_selector_member_selects_an_action_using_the_pair_specific_previous_value_table_and_the_evaluator_member_values_that_same_action_using_the_same_previous_table",
+    "action_set": "all_128_model_bridges_at_every_node_plus_all_recorded_edges_from_that_node",
+    "recorded_edge_semantics": "the_frozen_empirical_reliability_mixture_is_retained_and_only_its_model_branch_uses_the_selected_member",
+    "exact_selector_ties": "take_the_minimum_evaluator_value_over_all_exact_float32_selector_maximizers_without_assigning_a_probability_over_ties",
+    "symmetric_estimator": "arithmetic_mean_of_the_six_ordered-pair_values_the_direct_three-member_generalization_of_symmetric_double_estimation",
+    "conservative_sensitivity": "minimum_over_the_six_ordered-pair_values",
+    "root_rescore": "rescore_the_saved_R59_selected_waypoint_and_exact_target_under_each_ordered-pair_recursive_table_using_only_the_evaluator_member_for_the_current-command_outcome_then_compare_the_symmetric_means",
+    "current_root_action_reoptimization": false,
+    "execution": false
+  },
+  "target_evidence": {
+    "source": "R57_direct-target_commands_from_the_same_frozen_hard-panel_task_episode_and_reset",
+    "match": "within_each_task_episode_choose_the_direct-target_command_start_with_minimum_XY_distance_to_the_R58_root_state",
+    "proximity_unit": "R57_landing_sigma",
+    "eligible": "nearest_direct_start_XY_is_within_one_landing_sigma_of_the_R58_root_XY",
+    "outcome": "whether_the_direct-target_trajectory_contacts_the_goal_at_or_after_the_matched_command_together_with_the_matched-command_progress_endpoint-distance_and_alive_outcome",
+    "limitation": "a_same-reset_nearby_state_is_not_an_exact_counterfactual_from_the_R58_root_and_ineligible_matches_cannot_diagnose_target_value_calibration"
+  },
+  "predeclared_reading": {
+    "double_estimation_sufficient": "the_symmetric_double_estimator_reverses_at_least_7_of_8_primary_saved_pairwise_comparisons",
+    "double_estimation_contributes": "the_symmetric_double_estimator_reduces_the_gap_on_at_least_6_of_8_but_reverses_fewer_than_7",
+    "double_estimation_not_supported": "the_symmetric_double_estimator_reduces_the_gap_on_fewer_than_6_of_8",
+    "target_undervaluation_supported": "at_least_4_primary_roots_have_an_eligible_same-reset_direct_state_and_their_mean_direct-suffix-success-minus-predicted-target-value_is_positive",
+    "target_check_inconclusive": "fewer_than_4_primary_roots_have_an_eligible_same-reset_direct_state"
+  },
+  "acceptance_gate": null,
+  "interpretation_limits": [
+    "The nine roots were selected after observed R55 failures and cannot estimate population performance.",
+    "Double estimation is an offline aggregation counterfactual and does not define a deployed planner until a fresh development gate is declared and passed.",
+    "The root comparison holds the two saved current commands fixed; it diagnoses recursive continuation bias rather than the additional max bias in selecting the current root action from hundreds of candidates.",
+    "R57 follows a direct-target trajectory from the same reset, not the R55 trajectory; only proximity-eligible states are summarized and even those are not exact counterfactuals."
+  ],
+  "declared_deviations": [
+    {
+      "name": "posthoc_failure_conditioned_population",
+      "scope": "diagnostic_only",
+      "reason": "The roots are the same nine first-flip decisions frozen by R59."
+    },
+    {
+      "name": "cross_member_value_counterfactual",
+      "scope": "diagnostic_only",
+      "reason": "R67 changes ensemble aggregation and recursive action evaluation offline without executing the resulting policy."
+    },
+    {
+      "name": "same_reset_nonidentical_state_target_evidence",
+      "scope": "descriptive_target_side_check_only",
+      "reason": "The saved direct trajectory generally does not visit the exact R58 root state, so XY proximity and eligibility are reported explicitly."
+    }
+  ],
+  "pinned_inputs": {
+    "R57_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/DIRECT_TARGET_MODEL_AUDIT_PROTOCOL_R57.json",
+      "sha256": "dda3e025e776cae7d4f22d6086445b3b5bcabdfc04663adb9ef8935579886635"
+    },
+    "R57_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/direct_target_model_audit_r57/report.json",
+      "sha256": "4b2cd9f49c25c31f4b4d8da56455944444aa08b0baae5c99d86015ae947209ba"
+    },
+    "R57_commands": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/direct_target_model_audit_r57/direct_target_commands.npz",
+      "sha256": "499048357a40b89def2319ceee3cb9c82d326c1b1d0568df7bb2a9f944394fce"
+    },
+    "R57_replay": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/direct_target_model_audit_r57/direct_replay.json",
+      "sha256": "8d73c47a5686c22d8f66ab1b3be0b1d48e2402f6e9023e1e921624c29220752c"
+    },
+    "R58_artifact": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_score_decomposition_r58/decision_decomposition.npz",
+      "sha256": "2c23db23faf24eb243ff85a9c4f30fd009d6632dc447da2bc055ac20614ecaa8"
+    },
+    "R59_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/R55_CONTINUATION_SOURCE_PROTOCOL_R59.json",
+      "sha256": "610ca2a97a4b6368bc1444c7d73f764b429ec4ca1183a5987e9c603700102d19"
+    },
+    "R59_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_continuation_source_r59/report.json",
+      "sha256": "7fe021c958459ef03a1d7aa75881964303f8c99621dde83605dfa34d93033489"
+    },
+    "R59_artifact": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_continuation_source_r59/continuation_sources.npz",
+      "sha256": "e8f40f4e62b25a50814f9270570585423c80ff790221086770bf3d91449f1434"
+    },
+    "R65_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_bridge_value_decomposition_r65/report.json",
+      "sha256": "6f578a27d02f62e9380ff3eac38b67af9b581c38360fce0bbed55dfaf5d57078"
+    },
+    "R66_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_member_reweighting_r66/report.json",
+      "sha256": "98c7b8b5727606ff957447debd957162e3b5c9d097f75b2db7d159745c0f6589"
+    }
+  },
+  "outputs": {
+    "root": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_double_estimation_target_r67",
+    "preflight": "preflight.json",
+    "artifact": "double_estimation_target.npz",
+    "report": "report.json"
+  },
+  "model_parameters_changed": false,
+  "planner_choices_changed": false,
+  "training_performed": false,
+  "rollouts_performed": false,
+  "native_task_rows_loaded": false,
+  "native_task_coordinates_loaded": false,
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used": false,
+  "task_gradient_updates": 0,
+  "oracle_inputs": [
+    "maze_geometry_used_only_by_the_preexisting_frozen_R44_development_panel_and_saved_geodesic_annotations"
+  ]
+}

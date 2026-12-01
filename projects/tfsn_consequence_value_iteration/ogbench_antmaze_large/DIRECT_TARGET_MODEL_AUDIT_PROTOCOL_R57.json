@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_direct_target_model_audit_r57",
+  "audit_revision": "tfsn_ogbench_antmaze_large_direct_target_model_audit_r57",
+  "status": "frozen_before_replay",
+  "claim_level": "post_sealed_development_dynamics_diagnostic_only",
+  "question": "Does the frozen consequence model undervalue the exact target commands that direct CRL executes successfully?",
+  "execution": {
+    "primitive_steps_per_episode": 1000,
+    "fixed_command_duration": 100,
+    "commands_per_episode": 10,
+    "evaluation_seed": 44000000,
+    "success_radius_m_evaluator_only": 0.5,
+    "landing_scale_role": "frozen_R47_consequence_landing_sigma",
+    "online_correction_scope": "none_direct_controller_only",
+    "task_reward_used": false,
+    "environment_reward_consumed": false,
+    "task_gradient_updates": 0
+  },
+  "panel": {
+    "source": "exact_frozen_R44_40_task_bidirectional_hard_topological_panel",
+    "tasks": 40,
+    "episodes_per_task": 4,
+    "paired_episode_keys": 160,
+    "native_task_rows_loaded": false,
+    "native_task_coordinates_loaded": false,
+    "sealed_hidden_goal_panel_loaded": false
+  },
+  "command_population": "every_exact_final_target_command_executed_by_direct_CRL_until_first_evaluator_contact",
+  "predictions_fixed_before_replay": [
+    "live_conditional_endpoint_mean_by_ensemble_member",
+    "live_conditional_displacement_and_target_progress_by_ensemble_member",
+    "live_mass_near_the_realized_endpoint",
+    "live_mass_ending_within_landing_sigma_of_the_target",
+    "probabilistic_posture_dead_mass",
+    "unsupported_landing_mass",
+    "between_member_endpoint_spread"
+  ],
+  "observations_fixed_before_replay": [
+    "full_100_step_endpoint",
+    "endpoint_displacement",
+    "endpoint_target_progress",
+    "endpoint_inversion",
+    "endpoint_within_landing_sigma",
+    "any_primitive_step_within_the_evaluator_success_radius"
+  ],
+  "comparisons": {
+    "distance_and_progress_bias": "predicted_minus_observed_on_the_same_direct_target_commands",
+    "landing_calibration": "pessimistic_ensemble_arrival_probability_against_realized_endpoint_arrival_at_landing_sigma",
+    "dead_mass_calibration": "mean_ensemble_dead_mass_against_realized_endpoint_inversion",
+    "endpoint_support": "predicted_live_mass_within_landing_sigma_of_the_realized_endpoint",
+    "ensemble_uncertainty": "root_mean_square_distance_of_member_endpoint_means_from_their_ensemble_mean",
+    "semantic_gap": "actual_any_point_evaluator_contact_compared_separately_with_actual_endpoint_arrival"
+  },
+  "predeclared_reading": {
+    "target_dynamics_underestimated": "predicted displacement or target progress is materially below the realized direct-command value, or live mass near the realized endpoint is low",
+    "target_safety_underestimated": "predicted dead mass is materially above realized inversion on direct target commands",
+    "pessimistic_ensemble_penalty": "the ensemble minimum target-arrival probability is materially below its ensemble mean while endpoint spread is large",
+    "endpoint_semantics_gap": "direct commands frequently contact the evaluator goal during the command but do not end near it after 100 steps",
+    "not_a_target_model_problem": "direct target-command landing, safety, and ensemble predictions are calibrated; investigate continuation values or competing waypoint optimism instead"
+  },
+  "pinned_inputs": {
+    "R55_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/TARGET_CANDIDATE_ROUTER_PROTOCOL_R55.json",
+      "sha256": "09dbc87a00e8cc00410f76f99a6db912275e479eea13ae2acb2d16b3b9d7eff3"
+    },
+    "R55_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/target_candidate_router_r55/summary.json",
+      "sha256": "86a5c94289351b2d36f1296e2569cf46721f8eeae32300a11702834813b8489a"
+    },
+    "R44_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/HARD_TOPOLOGICAL_ROUTING_PROTOCOL_R44.json",
+      "sha256": "1b36c516bc2beb237b7bebe7c80fdec197d9ef9c9bd73b35a9311bce340e915d"
+    },
+    "R44_panel": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hard_topological_routing_r44/panel.json",
+      "sha256": "07d94d287914180819cb269c8c250c84ad507c8b8c75052a159b4211f2719351"
+    },
+    "R54_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/POSTURE_DENSITY_ROUTER_PROTOCOL_R54.json",
+      "sha256": "50a617aa6898923444870ecae6d5244a84e0002598b9d0f0d34ae3029030cdc9"
+    },
+    "R54_transitions": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/posture_density_r54/metadata.json",
+      "sha256": "512c18689e4b73981584bb317c575203a6333bce92d99b8f6c0a62c2f572ef26"
+    },
+    "executor_freeze": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json",
+      "sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9"
+    }
+  },
+  "declared_deviations": [
+    {
+      "name": "native_panel_already_accessed",
+      "scope": "evidence_status",
+      "reason": "R57 loads only the frozen self-drawn R44 development panel and no native or sealed hidden task rows."
+    },
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The unchanged official CRL executor has 18 percent inverted canonical ten-command chains."
+    }
+  ],
+  "oracle_inputs": [
+    "maze_geometry_used_only_by_the_preexisting_frozen_R44_panel_and_posthoc_geodesic_annotation"
+  ],
+  "model_parameters_changed": false,
+  "training_performed": false,
+  "acceptance_gate": null,
+  "native_task_rows_loaded": false,
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used": false
+}

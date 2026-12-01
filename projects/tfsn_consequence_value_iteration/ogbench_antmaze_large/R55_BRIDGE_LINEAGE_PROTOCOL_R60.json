@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_r55_bridge_lineage_r60",
+  "audit_revision": "tfsn_ogbench_antmaze_large_r55_bridge_lineage_r60",
+  "status": "frozen_after_schema_and_seed1_support_mass_inspection_before_endpoint_outcome_calibration",
+  "claim_level": "posthoc_failure_conditioned_cross_preparation_mechanism_diagnostic_only",
+  "diagnostic_question": "Which exact value-carrying maximizing model bridges sustain the R59 selected-waypoint continuation, and do independent seed-1 routing-aligned transitions support and calibrate the seed-0 consequence predictions for those source-command pairs?",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_target_candidate_router_r55",
+  "preparation_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "preparation_seed_under_diagnosis": 0,
+  "external_evidence_preparation_seed": 1,
+  "excluded_preparation_seeds": [
+    {
+      "seed": 2,
+      "reason": "collection_incomplete_at_protocol_freeze"
+    }
+  ],
+  "selected_episode_keys": [
+    [7, 2],
+    [12, 1],
+    [14, 2],
+    [15, 0],
+    [20, 2],
+    [22, 3],
+    [30, 0],
+    [30, 2],
+    [33, 3]
+  ],
+  "primary_continuation_dominant_episode_keys": [
+    [7, 2],
+    [12, 1],
+    [14, 2],
+    [15, 0],
+    [20, 2],
+    [22, 3],
+    [30, 2],
+    [33, 3]
+  ],
+  "negative_control_episode_keys": [[30, 0]],
+  "r59_identity": {
+    "require_same_nine_cases_in_same_order": true,
+    "require_table_names": ["full_graph", "recorded_only", "target_recursive"],
+    "require_bitwise_full_graph_component_values": true,
+    "require_bitwise_contact_field_values": true,
+    "scope": "saved_R59_selected_and_exact_target_component_nodes_at_their_exact_remaining_horizon"
+  },
+  "maximizing_lineage": {
+    "root": "every_selected-candidate_component_with_strictly_positive_live_mass_times_(1-F)_times_V_previous_from_every_exact_limiting-member_tie_of_the_R59_corrected_pessimistic_Q_plus_every_positive-similarity_represented_alive_online_endpoint_with_strictly_positive_(1-F)_times_V_previous_in_that_same_R59_posterior;all-member_component_roots_are_descriptive_only",
+    "recursion": "from_each_reachable_positive-full-value_(remaining,node)_pair_follow_every_exactly_maximizing_bridge-command_equivalence_class_and_every_exactly_maximizing_recorded_edge_then_union_all_positive-probability_alive_successors_from_every_exact_limiting-member_tie_for_that_pessimistic_action_Q",
+    "primary_member_semantics": "only_members_tied_bitwise_at_the_action_minimum_are_value-limiting_and_define_the_primary_successor_lineage",
+    "all_member_successors": "reported_separately_as_descriptive_model-support_context_and_never_called_the_pessimistic_lineage",
+    "zero_value_state": "terminal_because_no_outgoing_action_carries_positive_first-arrival_value",
+    "dead_and_unsupported_mass": "absorbing_zero_and_not_added_to_the_lineage;immediate-contact_and_zero-continuation_branches_also_terminate_because_they_do_not_sustain_future_bridge_value",
+    "bridge_duplicate_equivalence": "same_source_node_and_bitwise_identical_float32_command_xy;transition_tensors_and_Q_must_be_bitwise_identical_before_collapse",
+    "recorded_edge_equivalence": "not_collapsed_with_model_bridges_even_if_commands_match_because_transition_semantics_differ",
+    "ties": "retain_all_non-equivalent_exact_float32_maximizers;do_not_assign_a_probability_over_ties",
+    "canonical_trace": "diagnostic_only_deterministic_lexicographic_representative_bridge_before_recorded_then_command_bytes_then_artifact_index;not_a_deployed_tie_rule",
+    "mass_or_top_k_cutoff": null
+  },
+  "external_evidence": {
+    "role": "primary_independent_cross-preparation_consequence-support_and-calibration_evidence",
+    "rows": "all_6000_seed1_acquisition_plus_all_6000_seed1_return_recorded_commands",
+    "independence": "seed1_rows_are_absent_from_seed0_consequence_training_validation_sigma_graph_recorded_edges_and_bridge_construction",
+    "phases_reported": ["acquisition", "return", "pooled"],
+    "calibration_kernel": "K=exp(-0.5*(||phi(start)-phi(source)||^2/sigma^2+||executed_command-command||^2/sigma^2))",
+    "kernel_role": "a_consequence-model_input_kernel_for_P(endpoint_given_state,command);it_is_not_the_deployed_three-factor_online-link-correction_kernel_because_seed1_shards_do_not_record_the_pending_intended_destination",
+    "sigma": "the_exact_frozen_seed0_landing_sigma_used_as_the_inherited_local_bandwidth;no_new_bandwidth_is_fit",
+    "model_prior_weight": 1.0,
+    "no_support_cutoff": true,
+    "outcome_valuation": "endpoint_only_using_seed0_R54_semantics:inverted_by_R54_quaternion_criterion_or_unaliased_endpoint_has_value_zero;alive_aliased_endpoint_j_has_y=F(j)+(1-F(j))*V_(h-1)(j)",
+    "mass_accounting": "report_alive_aliased_dead_and_alive_unaliased_kernel-weighted_mass_separately_and_require_they_sum_to_one",
+    "posterior": "for_each_member_m,Q_post_m=(Q_model_m+sum_n_K_n*y_n)/(1+sum_n_K_n);the_raw_kernel-weighted_empirical_outcome_is_reported_separately",
+    "reported_per_bridge_context": [
+      "kernel_support_sum_and_log_sum",
+      "maximum_kernel_weight",
+      "positive_weight_rows",
+      "effective_sample_size",
+      "nearest_standardized_kernel_distance",
+      "kernel_weighted_realized_first_arrival_value",
+      "kernel_weighted_realized_dead_rate",
+      "seed0_model_member_Q_and_dead_mass",
+      "model_minus_external_Q_gap",
+      "one-observation-prior_posterior_member_Q"
+    ],
+    "reported_aggregates": "for_all_nine_cases_the_eight_primary_cases_the_one_predeclared_negative_control_the_canonical_representative_trace_and_each_of_the_nine_predeclared_task-episode_roots_separately_with_both_all-exact-context_and_canonical_subsummaries_report_each_phase_separately;include_counts_with_external_kernel_mass_S_at_least_1_versus_below_1_and_among_S_at_least_1_counts_where_model_minus_external_Q_is_positive_and_where_the_prior-one_posterior_pessimistic_Q_is_below_the_model_pessimistic_Q",
+    "support_relative_to_prior_interpretation": "S_at_least_1_means_external_kernel_mass_exceeds_the_model-as-one_prior;it_is_not_a_sufficiency_threshold"
+  },
+  "internal_seed0_crosscheck": {
+    "enabled": false,
+    "reason": "seed0_validation_groups_selected_consequence_checkpoints_set_sigma_and_all_seed0_rows_enter_the_recorded_graph_so_they_are_not_external_held-out_evidence"
+  },
+  "interpretation_limits": [
+    "The nine roots are outcome-conditioned R55 first-flip decisions and cannot estimate population performance or calibration.",
+    "Seed1 support masses were inspected while designing this schema, so external endpoint calibration is exploratory rather than fully predeclared confirmatory evidence.",
+    "The primary lineage is the exact union of value-carrying maximizing actions and their exact limiting-member successor ties, not an occupancy distribution under an invented tie policy; all-member successors are descriptive only.",
+    "The two-factor seed1 calibration kernel measures consequence support in source-command input space. It is not the deployed three-factor online link-correction kernel because the external shards do not store intended destinations, and it does not execute a counterfactual policy."
+  ],
+  "outputs": {
+    "root": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_bridge_lineage_r60",
+    "preflight": "preflight.json",
+    "report": "report.json",
+    "artifact": "bridge_lineage_and_calibration.npz"
+  },
+  "pinned_inputs": {
+    "R59_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/R55_CONTINUATION_SOURCE_PROTOCOL_R59.json",
+      "sha256": "610ca2a97a4b6368bc1444c7d73f764b429ec4ca1183a5987e9c603700102d19"
+    },
+    "R59_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_continuation_source_r59/report.json",
+      "sha256": "7fe021c958459ef03a1d7aa75881964303f8c99621dde83605dfa34d93033489"
+    },
+    "R59_artifact": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_continuation_source_r59/continuation_sources.npz",
+      "sha256": "e8f40f4e62b25a50814f9270570585423c80ff790221086770bf3d91449f1434"
+    },
+    "R54_transition_metadata": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/posture_density_r54/metadata.json",
+      "sha256": "512c18689e4b73981584bb317c575203a6333bce92d99b8f6c0a62c2f572ef26"
+    },
+    "seed0_final_specification_audit": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/audit/final_specification.json",
+      "sha256": "a987df0dd2f952b8d9aa7b4ef9342fc99814b2c91fcdc2e5998262871b0a707b"
+    },
+    "seed0_consequence_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/consequence/summary.json",
+      "sha256": "e068ce322822e292b578f647776ef3f460fc50ff29c8a9cf49b7e4b69727d744"
+    },
+    "seed0_recorded_graph": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/runtime/recorded_transition_graph.npz",
+      "sha256": "124efaeb2938c2755e63836f9f8b9e18fe3cf65d9587eb9aed683a0f9aebed79"
+    },
+    "seed0_bridges": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/runtime/planner/bridges.npz",
+      "sha256": "f74a9ac9c71c7f0ea1b08da7d40a3312d36469751c741badf933945aa569c63c"
+    },
+    "seed0_bridges_metadata": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/runtime/planner/bridges.json",
+      "sha256": "8ea1bd4d30556ae5c749b7b48358d27c750d3603f527f66f4cb421429b2a3a5c"
+    },
+    "seed0_preparation_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/PREPARATION_ROUTING_ALIGNED_PROTOCOL_R47.json",
+      "sha256": "c2f2479f09733d8d56f4eccd8bc2417ae43a379f88ee85b3583f837f28f43e16"
+    },
+    "seed1_final_specification_audit": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed1_r47/audit/final_specification.json",
+      "sha256": "f4e786eb027264e2b70499e5e1fa0aaf900c12e96b585d470d57c3a8a5265551"
+    },
+    "seed1_acquisition_manifest": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed1_r47/collection/alignment/acquisition/manifest.json",
+      "sha256": "6430af0db4bfd57d50c035e9a9b8759ba4030ec3d049011ad9aff3466f764323"
+    },
+    "seed1_return_manifest": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed1_r47/collection/alignment/return/manifest.json",
+      "sha256": "1ecda83708b3dcc7d02d7d295d2d53a27253bdcfe3d3283742aef515c8df111c"
+    }
+  },
+  "acceptance": {
+    "all_pins_match": true,
+    "R59_population_and_table_order_match": true,
+    "full_graph_component_identity_is_bitwise": true,
+    "maximizing_action_Q_recovers_each_saved_full_value_bitwise": true,
+    "duplicate_bridge_equivalence_is_exact": true,
+    "seed1_manifests_and_every_part_hash_match": true,
+    "seed1_rows_total_12000": true,
+    "all_probability_and_calibration_outputs_finite_or_explicitly_null_when_kernel_support_underflows_to_zero": true,
+    "no_performance_gate": true
+  },
+  "acceptance_gate": null,
+  "model_parameters_changed": false,
+  "planner_choices_changed": false,
+  "training_performed": false,
+  "rollouts_performed": false,
+  "native_task_rows_loaded": false,
+  "native_task_coordinates_loaded": false,
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used": false,
+  "environment_reward_consumed": false,
+  "task_gradient_updates": 0,
+  "declared_deviations": [
+    {
+      "name": "posthoc_outcome_conditioned_population",
+      "scope": "diagnostic_only",
+      "reason": "R60 starts from the nine R59 first-flip decisions selected after R55 failures."
+    },
+    {
+      "name": "support_mass_inspected_before_protocol_freeze",
+      "scope": "evidence_status",
+      "reason": "Seed1 kernel support masses at the nine roots were inspected while selecting an executable cross-preparation diagnostic; endpoint outcomes and calibration summaries were not inspected before this protocol."
+    },
+    {
+      "name": "cross_preparation_consequence_kernel_calibration",
+      "scope": "diagnostic_only",
+      "reason": "Seed1 transitions are independent of seed0 artifacts and are compared in the consequence model's source-command input space through a two-factor kernel with seed0's frozen sigma. The shards do not contain pending intended destinations, so this is not claimed to reproduce the deployed three-factor online link kernel."
+    },
+    {
+      "name": "native_panel_already_accessed",
+      "scope": "evidence_status",
+      "reason": "No native or sealed hidden-goal row is loaded by R60; the roots are inherited from the self-drawn R44/R55 development panel."
+    }
+  ],
+  "oracle_inputs": [
+    "maze_geometry_used_only_by_the_preexisting_frozen_R44_development_panel_and_saved_geodesic_annotations"
+  ]
+}

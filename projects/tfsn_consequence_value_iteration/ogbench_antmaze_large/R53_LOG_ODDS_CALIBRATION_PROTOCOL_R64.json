@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_r53_log_odds_calibration_counterfactual_r64",
+  "status": "frozen_after_R63_global_miscalibration_branch_before_any_R64_root_rescoring",
+  "claim_level": "posthoc_failure_conditioned_offline_calibration_counterfactual_only",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_target_candidate_router_r55",
+  "risk_readout_under_diagnosis": "tfsn_ogbench_antmaze_large_posture_density_flip_readout_r53",
+  "parent_diagnostic": "tfsn_ogbench_antmaze_large_r53_heldout_calibration_r63",
+  "R63_result": {
+    "predeclared_branch": "global_miscalibration_calibrate_from_preparation",
+    "heldout_observed_to_predicted_ratio": 1.4544812091110642,
+    "heldout_group_bootstrap_ratio_interval_95": [
+      1.1122879082723123,
+      1.8187747170521285
+    ],
+    "planner_selected_observed_to_predicted_ratio": 1.9027416401290738,
+    "same_scale_support": false,
+    "interpretation": "preparation_commands_show_global_underestimation_but_planner_selection_adds_residual_underestimation"
+  },
+  "calibration": {
+    "population": "R63_exact_R47_heldout_upright_start_commands_only",
+    "labels": "R63_endpoint_inversion_labels",
+    "family": "single_log_odds_intercept",
+    "equation": "p_calibrated=alpha_times_p_divided_by_1_minus_p_plus_alpha_times_p",
+    "fit": "unique_nonnegative_alpha_whose_sum_of_calibrated_probabilities_equals_the_number_of_observed_inversions",
+    "solver": "deterministic_bisection_to_absolute_expected_count_error_at_most_1e-10",
+    "rank_preserving": "strictly_monotone_for_the_R53_ensemble_mean_calibration_score_and_within_each_member_when_applied_to_the_backup",
+    "feature_or_command_specific_parameters": false,
+    "native_rows_used_to_fit": false,
+    "R59_rows_used_to_fit": false
+  },
+  "transition_application": {
+    "scope": [
+      "model_bridge_actions_in_every_future_value_layer",
+      "model_failure_branch_of_recorded_actions_in_every_future_value_layer",
+      "all_current_root_candidates_including_the_exact_target"
+    ],
+    "memberwise": true,
+    "unsupported_mass": "unchanged",
+    "conditional_live_landing_distribution": "unchanged_and_rescaled_to_the_remaining_live_mass",
+    "dead_mass": "calibrated_member_probability_capped_only_by_one_minus_unsupported_mass",
+    "recorded_empirical_endpoint_branch": "unchanged",
+    "online_endpoint_evidence": "unchanged_and_mixed_with_the_calibrated_model_prior_by_the_frozen_R55_rule",
+    "absorbing_dead_value": 0.0
+  },
+  "root_counterfactual": {
+    "population": "the_same_nine_exactly_reproduced_R59_first_flip_root_decisions",
+    "primary": "the_eight_R59_continuation_dominant_cases",
+    "negative_control": "task_30_episode_0",
+    "original_R59_identity_required": true,
+    "replay": "saved_commands_only_to_recover_path_dependent_online_evidence;no_branching_execution",
+    "recompute": "all_horizon_layers_with_calibrated_bridge_and_recorded_model_dead_mass_then_all_current_candidate_scores_with_calibrated_dead_mass",
+    "reported": [
+      "original_selected_minus_target_gap",
+      "calibrated_selected_minus_target_gap",
+      "pairwise_reversal",
+      "calibrated_winner_kind",
+      "calibrated_winner_is_exact_target",
+      "calibrated_selected_and_target_dead_mass_by_member"
+    ]
+  },
+  "predeclared_gate": {
+    "reference": "R59_recorded_only_reversed_7_of_8_primary_selected_vs_target_comparisons",
+    "pass": "calibrated_dead_risk_reverses_at_least_7_of_8_primary_selected_vs_target_comparisons",
+    "pass_action": "permit_a_separate_router_revision_and_hard_panel_gate",
+    "fail_action": "do_not_integrate_calibration_and_step_back_from_flip_valuation_as_the_root_choice_cause",
+    "success_rate_is_not_estimated": true
+  },
+  "pinned_inputs": {
+    "R54_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/POSTURE_DENSITY_ROUTER_PROTOCOL_R54.json",
+      "sha256": "50a617aa6898923444870ecae6d5244a84e0002598b9d0f0d34ae3029030cdc9"
+    },
+    "R54_transition_metadata": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/posture_density_r54/metadata.json",
+      "sha256": "512c18689e4b73981584bb317c575203a6333bce92d99b8f6c0a62c2f572ef26"
+    },
+    "R59_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/R55_CONTINUATION_SOURCE_PROTOCOL_R59.json",
+      "sha256": "610ca2a97a4b6368bc1444c7d73f764b429ec4ca1183a5987e9c603700102d19"
+    },
+    "R59_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_continuation_source_r59/report.json",
+      "sha256": "7fe021c958459ef03a1d7aa75881964303f8c99621dde83605dfa34d93033489"
+    },
+    "R59_artifact": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_continuation_source_r59/continuation_sources.npz",
+      "sha256": "e8f40f4e62b25a50814f9270570585423c80ff790221086770bf3d91449f1434"
+    },
+    "R58_artifact": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_score_decomposition_r58/decision_decomposition.npz",
+      "sha256": "2c23db23faf24eb243ff85a9c4f30fd009d6632dc447da2bc055ac20614ecaa8"
+    },
+    "R63_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/R53_HELDOUT_CALIBRATION_PROTOCOL_R63.json",
+      "sha256": "e5886fea3120b093a4216d8067400abe3ede046f179c8568638a800fa4cb6b02"
+    },
+    "R63_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r53_heldout_calibration_r63/report.json",
+      "sha256": "e89cd8914105b7fc73c900fa498e56828b9842612c957c3d1ada8b0f83199d69"
+    },
+    "R63_predictions": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r53_heldout_calibration_r63/heldout_predictions.npz",
+      "sha256": "a43c5086dcf90cf512a68226ae3e5609602bbf895f4168b12860f62738629b34"
+    }
+  },
+  "declared_deviations": [
+    {
+      "name": "posthoc_failure_conditioned_population",
+      "reason": "The nine roots were selected by R58 after observed first flips; R64 can test an internal choice mechanism but cannot estimate performance.",
+      "scope": "diagnostic_only"
+    },
+    {
+      "name": "calibrated_risk_counterfactual",
+      "reason": "R64 changes the dead-risk readout only in offline values and never executes the resulting command.",
+      "scope": "diagnostic_only"
+    }
+  ],
+  "native_task_rows_loaded": false,
+  "sealed_hidden_goal_panel_loaded": false,
+  "model_parameters_changed": false,
+  "planner_choices_changed": false,
+  "training_performed": false,
+  "rollouts_performed": false,
+  "task_reward_used": false,
+  "task_gradient_updates": 0,
+  "oracle_inputs": [
+    "maze_geometry_used_only_by_the_preexisting_frozen_R44_development_panel_and_saved_geodesic_annotations"
+  ]
+}

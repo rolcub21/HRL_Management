@@ -5,12 +5,45 @@ import numpy as np
 from projects.tfsn_consequence_value_iteration.shared.stochastic_landing_backup import (
     LandingAlias,
     TorchStochasticFirstArrival,
+    ant_posture_alive_probability_density,
+    diagonal_gaussian_quaternion_inversion_probability,
     endpoint_posterior_expectation,
     quaternion_uprightness,
 )
 
 
 class StochasticLandingBackupTests(unittest.TestCase):
+    def test_density_readout_integrates_inverted_probability_mass(self):
+        mean = np.asarray([
+            [1.0, 0.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0, 0.0],
+        ])
+        std = np.full_like(mean, 0.01)
+        dead = diagonal_gaussian_quaternion_inversion_probability(
+            mean, std, points=32
+        )
+        self.assertLess(float(dead[0]), 0.01)
+        self.assertGreater(float(dead[1]), 0.99)
+
+    def test_density_readout_preserves_posture_mixture_mass(self):
+        weight = np.asarray([[[0.25, 0.75]]], np.float32)
+        mean = np.zeros((1, 1, 2, 5), np.float32)
+        mean[0, 0, 0, 1] = 1.0
+        mean[0, 0, 1, 2] = 1.0
+        std = np.full_like(mean, 0.01)
+        alive = ant_posture_alive_probability_density(
+            weight, mean, std, points=32
+        )
+        self.assertAlmostEqual(float(alive[0, 0]), 0.25, places=5)
+
+    def test_density_readout_is_half_for_isotropic_zero_mean_quaternion(self):
+        mean = np.zeros((1, 4), np.float32)
+        std = np.ones((1, 4), np.float32)
+        dead = diagonal_gaussian_quaternion_inversion_probability(
+            mean, std, points=32
+        )
+        self.assertAlmostEqual(float(dead[0]), 0.5, delta=0.1)
+
     def test_quaternion_inversion_is_absorbing_definition(self):
         upright = np.asarray([1.0, 0.0, 0.0, 0.0])
         upside_down = np.asarray([0.0, 1.0, 0.0, 0.0])

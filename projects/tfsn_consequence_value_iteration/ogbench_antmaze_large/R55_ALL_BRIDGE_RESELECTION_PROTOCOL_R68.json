@@ -1,0 +1,123 @@
+{
+  "protocol_id": "tfsn_ogbench_antmaze_large_r55_all_bridge_reselection_r68",
+  "schema_version": 1,
+  "status": "frozen_after_R67_before_any_R68_all_action_endpoint_correction",
+  "claim_level": "posthoc_failure_conditioned_offline_all_action_value_diagnostic_only",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_target_candidate_router_r55",
+  "preparation_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "diagnostic_question": "When every model bridge at every roadmap node is corrected with independent seed-1 executor endpoints and the Bellman maximization is repeated at every layer, does the exact target beat the saved waypoint at most R59 roots, or does reoptimization continue through other weakly supported bridges?",
+  "population": {
+    "primary": "the_same_eight_R59_continuation_dominant_first_flip_roots",
+    "negative_control": "the_same_R59_task_30_episode_0_non_continuation_dominant_root",
+    "outcome_conditioned": true
+  },
+  "bridge_training_data_provenance": {
+    "final_collection_commands": 36000,
+    "consequence_fit_training_commands": 32400,
+    "consequence_fit_validation_commands": 3600,
+    "bootstrap_commands": 24000,
+    "planner_directed_commands": 12000,
+    "planner_directed_acquisition_commands": 6000,
+    "planner_directed_return_commands": 6000,
+    "bootstrap_command_law": "uniform_over_exact_executor_goal_coordinates_observed_so_far",
+    "planner_directed_controller": "provisional_bootstrap_R40_stochastic_controller",
+    "final_model_fit": "one_grouped_90_10_refit_after_collection:32400_gradient-fit_commands_and_3600_validation/checkpoint-selection_commands_drawn_across_all_three_collection_phases",
+    "final_R55_recollection": false,
+    "offline_OGBench_transition_rows_used_for_consequence_fit": false,
+    "identified_alignment_gap": "the_final_R55_router_selects_from_a_model_fitted_mostly_on_bootstrap_commands_and_partly_on_commands_selected_by_a_provisional_R40_controller;there_is_no_on-policy_recollection_under_final_R55"
+  },
+  "all_action_correction": {
+    "external_evidence": "all_12000_seed1_R47_acquisition_and_return_command_endpoints",
+    "independence": "seed1_rows_are_absent_from_seed0_model_graph_sigma_bridges_and_recorded_edges",
+    "kernel": "K=exp(-0.5*(||phi(start)-phi(source)||^2/sigma^2+||executed_command-command||^2/sigma^2))",
+    "sigma": "seed0_frozen_landing_sigma",
+    "support_cutoff": null,
+    "top_k_cutoff": null,
+    "model_prior_weight": 1.0,
+    "external_endpoint_value": "zero_if_dead_or_unaliased_otherwise_first_arrival_contact_plus_no_contact_times_previous_layer_value_at_the_aliased_endpoint",
+    "posterior_member_value": "(model_member_Q+sum_n_K_n*y_n)/(1+sum_n_K_n)",
+    "pessimistic_bridge_value": "minimum_posterior_member_value",
+    "scope": "all_128_model_bridge_actions_at_every_node_at_every_layer_for_all_nine_roots",
+    "recorded_edges": "unchanged_frozen_R40_empirical_reliability_mixture",
+    "reselection": "maximize_over_all_corrected_model_bridges_and_all_recorded_edges_at_every_node_after_every_layer",
+    "root_comparison": "rescore_the_same_saved_R59_selected_waypoint_and_exact_target_using_the_fully_corrected_recursive_table;current_root_candidate_set_is_not_reoptimized",
+    "resumption": "atomically_checkpoint_each_complete_Bellman_layer_and_reuse_it_only_when_the_protocol_hash_and_array_contract_match"
+  },
+  "predeclared_reading": {
+    "endpoint_bias_sufficient": "at_least_7_of_8_primary_selected-waypoint-versus-target_comparisons_reverse",
+    "endpoint_bias_contributes": "the_corrected_gap_shrinks_in_at_least_6_of_8_primary_cases_but_fewer_than_7_reverse",
+    "pervasive_weak_support_after_reselection": "fewer_than_7_reverse_and_the_reselected_root-continuation_actions_remain_model_bridges_with_seed1_kernel_support_below_the_model-as-one_prior_in_at_least_half_of_their_represented_component_nodes",
+    "endpoint_bias_not_sufficient": "fewer_than_6_primary_gaps_shrink_and_the_weak-support_condition_is_not_met"
+  },
+  "fix_branch_after_R68": {
+    "if_endpoint_bias_sufficient_or_contributes": "replace_one-shot_provisional-controller_alignment_with_iterated_final-planner-aligned_collection_then_refit_bridges;do_not_add_a_router_rule",
+    "if_pervasive_weak_support_after_reselection": "expand_planner-directed_collection_support_under_the_final_candidate_distribution_before_refitting;do_not_correct_values_online from this diagnostic",
+    "if_endpoint_bias_not_sufficient": "close_the_bridge-data branch and return to the remaining target-side or execution failure groups"
+  },
+  "acceptance_gate": null,
+  "interpretation_limits": [
+    "The nine roots were selected after observed R55 failures and cannot estimate population performance.",
+    "Seed1 evidence was collected by provisional R40 rather than final R55; this diagnostic measures whether independent executor endpoints are sufficient to correct R55 values, not an on-policy final-R55 model.",
+    "The two-factor source-command kernel is diagnostic and lacks the pending-destination factor used by deployed online correction because the external shards do not record it.",
+    "The current root comparison retains the saved selected waypoint and exact-target commands; all continuation actions are reoptimized.",
+    "No corrected value from this diagnostic is available to the deployed planner."
+  ],
+  "declared_deviations": [
+    {
+      "name": "posthoc_failure_conditioned_population",
+      "scope": "diagnostic_only",
+      "reason": "The roots are the same first-flip decisions frozen by R59."
+    },
+    {
+      "name": "cross_preparation_endpoint_posterior",
+      "scope": "diagnostic_only",
+      "reason": "Independent seed1 outcomes alter every seed0 bridge value offline and are not a deployable source of evidence."
+    },
+    {
+      "name": "two_factor_external_kernel",
+      "scope": "diagnostic_only",
+      "reason": "Seed1 shards contain executed source and command but no pending intended destination."
+    }
+  ],
+  "oracle_inputs": [],
+  "pinned_inputs": {
+    "R47_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/PREPARATION_ROUTING_ALIGNED_PROTOCOL_R47.json",
+      "sha256": "c2f2479f09733d8d56f4eccd8bc2417ae43a379f88ee85b3583f837f28f43e16"
+    },
+    "R60_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/R55_BRIDGE_LINEAGE_PROTOCOL_R60.json",
+      "sha256": "ce998b1af735cf6333a04dcca6755b5728093a73901960569652013b54c590f1"
+    },
+    "R60_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_bridge_lineage_r60/report.json",
+      "sha256": "ba1141269e08fd074340fe406e2980cc0de3e0991c4f4d302e937ec5678a9236"
+    },
+    "R65_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_bridge_value_decomposition_r65/report.json",
+      "sha256": "6f578a27d02f62e9380ff3eac38b67af9b581c38360fce0bbed55dfaf5d57078"
+    },
+    "R67_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_double_estimation_target_r67/report.json",
+      "sha256": "0ab680ca07bc10108d0378850c07e6b9366dc8fda55b0333ad1c1681708279e6"
+    }
+  },
+  "outputs": {
+    "root": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_all_bridge_reselection_r68",
+    "preflight": "preflight.json",
+    "artifact": "all_bridge_reselection.npz",
+    "layer_checkpoints": "layers",
+    "report": "report.json"
+  },
+  "model_parameters_changed": false,
+  "planner_choices_changed": false,
+  "training_performed": false,
+  "rollouts_performed": false,
+  "native_task_rows_loaded": false,
+  "native_task_coordinates_loaded": false,
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used": false,
+  "task_gradient_updates": 0
+}

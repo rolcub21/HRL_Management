@@ -30,6 +30,30 @@ from projects.tfsn_consequence_value_iteration.shared.latent_detection import (
 )
 
 
+def recorded_primitive_radius(shards) -> tuple[float, float, int]:
+    """Recompute rho_min from recorded XY trajectories without reconstruction.
+
+    Keeping the original trajectories matters: turning step lengths into a
+    cumulative synthetic path and differencing them again adds floating-point
+    summation error, which is incompatible with the audit's exact estimator
+    identity check.
+    """
+    goal_chunks = []
+    for shard in shards:
+        with np.load(shard, allow_pickle=False) as stored:
+            state = np.asarray(stored["states"], np.float64)
+        goal_chunks.append(state[..., :2])
+    if not goal_chunks:
+        raise FileNotFoundError("preparation has no primitive trajectory shards")
+    primitive_goal = np.concatenate(goal_chunks, axis=0)
+    primitive = np.linalg.norm(
+        np.diff(primitive_goal, axis=-2), axis=-1
+    ).reshape(-1)
+    declared = 0.5 * float(np.median(primitive))
+    measured = float(primitive_step_radius(primitive_goal))
+    return measured, declared, int(len(primitive))
+
+
 def audit(args: argparse.Namespace) -> dict:
     protocol = load_preparation_contract(
         args.protocol, args.preparation_seed
@@ -47,6 +71,11 @@ def audit(args: argparse.Namespace) -> dict:
         "passage_metadata": artifact["runtime"] / "empirical_passage/metadata.json",
         "bridge_wall_audit": args.bridge_wall_audit,
     }
+    routing_aligned = "alignment_controller" in protocol
+    if routing_aligned:
+        required["final_stochastic_transitions"] = (
+            args.preparation / "final/stochastic_r40_r47/metadata.json"
+        )
     missing = [str(path) for path in required.values() if not path.is_file()]
     if missing:
         raise FileNotFoundError(f"R23 final preparation is incomplete: {missing}")
@@ -56,6 +85,10 @@ def audit(args: argparse.Namespace) -> dict:
         (artifact["runtime"] / "planner/bridges.json").read_text()
     )
     wall = json.loads(args.bridge_wall_audit.read_text())
+    stochastic = (
+        json.loads(required["final_stochastic_transitions"].read_text())
+        if routing_aligned else None
+    )
     with np.load(artifact["graph"], allow_pickle=False) as stored:
         nodes = np.asarray(stored["nodes"], np.float32)
         source = np.asarray(stored["source_index"], np.int32)
@@ -72,17 +105,9 @@ def audit(args: argparse.Namespace) -> dict:
         nodes[:, :2], source, endpoint, commands, sigma
     )
     diameter = float(exact_support_diameter(support))
-    primitive_chunks = []
-    for shard in sorted((args.preparation / "collection").glob("**/part_*.npz")):
-        with np.load(shard, allow_pickle=False) as stored:
-            state = np.asarray(stored["states"], np.float64)
-        primitive_chunks.append(np.linalg.norm(
-            np.diff(state[..., :2], axis=-2), axis=-1
-        ).reshape(-1))
-    primitive = np.concatenate(primitive_chunks)
-    synthetic = np.zeros((1, len(primitive) + 1, 1), np.float64)
-    synthetic[0, 1:, 0] = np.cumsum(primitive)
-    rho_min = float(primitive_step_radius(synthetic))
+    rho_min, declared_rho_min, primitive_steps = recorded_primitive_radius(
+        sorted((args.preparation / "collection").glob("**/part_*.npz"))
+    )
     checks = {
         "protocol_hash_matches_every_model_report": consequence["protocol_sha256"]
         == sha256(args.protocol),
@@ -103,7 +128,7 @@ def audit(args: argparse.Namespace) -> dict:
         == int(occupied)
         and np.array_equal(origin, hub_origin),
         "rho_min_is_half_median_primitive_displacement": (
-            rho_min == 0.5 * float(np.median(primitive))
+            rho_min == declared_rho_min
             and rho_min > 0.0
         ),
         "rho_max_is_exact_support_diameter": np.isfinite(diameter)
@@ -122,6 +147,18 @@ def audit(args: argparse.Namespace) -> dict:
             "native_evaluation_panel_accessed"
         ],
         "task_reward_is_unused": not protocol["task_reward_used"],
+        "R47_final_stochastic_transitions_match_final_model": (
+            not routing_aligned
+            or (
+                stochastic.get("passed") is True
+                and stochastic.get("runtime_stage") == "final"
+                and stochastic.get("protocol_sha256") == sha256(args.protocol)
+                and stochastic.get("runtime_graph_sha256")
+                == sha256(required["recorded_graph"])
+                and stochastic.get("runtime_consequence_sha256")
+                == sha256(required["consequence"])
+            )
+        ),
     }
     report = {
         "schema_version": 1,
@@ -149,6 +186,8 @@ def audit(args: argparse.Namespace) -> dict:
         "hub_count": int(len(hubs)),
         "alias_grid_origin_m": origin.tolist(),
         "rho_min_m": rho_min,
+        "rho_min_declared_half_median_m": declared_rho_min,
+        "primitive_adjacent_steps": primitive_steps,
         "rho_max_m": diameter,
         "reach_mean_displacement_m": reach["mean_displacement_m"].tolist(),
         "reach_covariance_m2": reach["covariance_m2"].tolist(),

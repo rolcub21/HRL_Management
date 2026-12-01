@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_hard_topological_routing_r44",
+  "status": "frozen_before_R44_panel_draw_and_outcomes",
+  "evaluation_revision": "tfsn_ogbench_antmaze_large_hard_topological_routing_r44",
+  "method_revision_under_test": "tfsn_ogbench_antmaze_large_explicit_unsupported_landing_r40",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "claim_level": "post_sealed_hard_topological_paired_routing_development_evidence",
+  "declared_deviations": [
+    {
+      "name": "native_panel_already_accessed",
+      "scope": "evidence_status",
+      "reason": "R44 is post-sealed development evidence. It reads neither native task rows nor the sealed hidden-goal panel."
+    },
+    {
+      "name": "geometry_selected_hard_routes",
+      "scope": "panel_representativeness",
+      "reason": "The panel deliberately stresses terminal maze regions and wall detours; it is a routing-component test, not an estimate of average OGBench task performance."
+    },
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The unchanged official CRL executor has 18 percent inverted ten-command chains versus the predeclared 5 percent screen."
+    }
+  ],
+  "oracle_inputs": [
+    "maze_geometry_used_only_to_draw_the_development_panel_and_compute_posthoc_progress"
+  ],
+  "component_question": "does_R40_at_least_match_direct_XY_on_self_drawn_routes_between_topological_terminal_cells_with_large_wall_detours",
+  "pinned_artifacts": {
+    "R40_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_PROTOCOL_R40.json",
+      "sha256": "a14b57490426dd74ec3cb566438ef4f45d637801bbca0db76baaa08bfe554c72"
+    },
+    "R40_transition_adoption": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/stochastic_landing_router_r40/transition_adoption.json",
+      "sha256": "5fed9c9af2aa5c5fa7a938263bd3312f23a5672f495e257364f91218d441c119"
+    },
+    "executor_freeze": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json",
+      "sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9"
+    },
+    "preparation_seed0_final_audit": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r23/audit/final_specification.json",
+      "sha256": "ff1b30ef79d622167ce4f41d66036751069362294cf7de2cda3bdc1c26ccf12c"
+    },
+    "R41_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/paired_routing_panel_r41/summary.json",
+      "sha256": "855b86e5e9ff0fc29fad73b9a7a2f1d520203454023ee4e15f1d58358ea40033"
+    },
+    "R43_hidden_regression": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hidden_r40_development_r43/summary.json",
+      "sha256": "4987ba7d289550513d5fa4a51cf55dc57740f9678d155d53873ba3be46c9b72b"
+    }
+  },
+  "panel": {
+    "base_routes": 20,
+    "directions_per_base_route": 2,
+    "tasks": 40,
+    "episodes_per_task": 4,
+    "endpoint_cell_definition": "a_free_maze_cell_is_terminal_when_its_four_neighbor_degree_is_one_or_when_its_degree_is_two_and_the_two_neighbors_are_orthogonal",
+    "selection_rule": "enumerate_every_unordered_pair_of_distinct_terminal_cells_rank_by_descending_geometry_only_detour_gap_then_descending_visibility_turns_then_descending_geodesic_length_then_lexicographic_cell_pair_select_the_first_20_and_include_both_directions",
+    "detour_gap_definition": "geometry_only_maze_geodesic_distance_minus_euclidean_distance_between_cell_centers",
+    "route_noise": "OGBench_standard_task_reset_noise_drawn_fresh_from_the_selected_start_and_goal_cells_for_each_episode",
+    "native_ogbench_task_rows_loaded": false,
+    "native_ogbench_task_coordinates_loaded": false,
+    "sealed_hidden_goal_panel_loaded": false,
+    "outcomes_observed_during_selection": false
+  },
+  "execution": {
+    "primitive_steps_per_episode": 1000,
+    "fixed_command_duration": 100,
+    "commands_per_episode": 10,
+    "commands_per_episode_derivation": "1000 / 100",
+    "evaluation_seed": 44000000,
+    "success_radius_m_evaluator_only": 0.5,
+    "success_radius_read_by_planner": false,
+    "task_reward_used": false,
+    "environment_reward_consumed": false,
+    "task_gradient_updates": 0,
+    "paired_reset_seeds": true,
+    "online_correction_scope": "reset_every_physical_episode"
+  },
+  "controllers": {
+    "R40": "explicit_unsupported_stochastic_first_arrival_router_with_full_landing_distribution",
+    "direct_XY": "same_frozen_official_CRL_checkpoint_commanded_to_the_noisy_supplied_XY_goal_for_every_100_step_command",
+    "same_executor": true,
+    "full_goal_observation_used": false
+  },
+  "inference": {
+    "paired_unit": "episode_with_identical_self_drawn_task_and_reset_seed",
+    "test": "exact_two_sided_McNemar_binomial_test_on_discordant_pairs",
+    "development_gate": "R40_only_paired_successes_at_least_direct_XY_only_paired_successes_over_all_160_episodes",
+    "topology_and_direction_subgroups": "descriptive_only",
+    "fixed_before_panel_draw": true
+  },
+  "native_evaluation_panel_accessed_before_revision": true,
+  "native_task_rows_loaded_by_r44": false,
+  "native_task_coordinates_loaded_by_r44": false,
+  "sealed_hidden_goal_panel_loaded_by_r44": false
+}

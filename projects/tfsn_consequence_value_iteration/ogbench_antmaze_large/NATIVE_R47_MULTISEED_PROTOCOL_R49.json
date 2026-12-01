@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_native_r47_multiseed_r49",
+  "status": "frozen_after_R48_development_gate_before_any_R47_native_outcome",
+  "evaluation_revision": "tfsn_ogbench_antmaze_large_native_r47_multiseed_r49",
+  "planner_revision": "tfsn_ogbench_antmaze_large_explicit_unsupported_landing_r40",
+  "preparation_revision": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "claim_level": "post_sealed_R47_three_preparation_seed_native_OGBench_supplied_goal_evaluation",
+  "declared_deviations": [
+    {
+      "name": "native_panel_previously_accessed",
+      "scope": "evidence_status",
+      "reason": "The native five and prior R31, R32, and R42 outcomes were already accessed. R49 is a declared post-sealed evaluation of the R47 preparation revision."
+    },
+    {
+      "name": "three_preparation_seeds_not_eight_training_seeds",
+      "scope": "replication",
+      "reason": "R49 evaluates three independently collected reward-free TF-SN preparations with the same frozen executor; reported OGBench baselines average eight learned-policy training seeds."
+    },
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The unchanged official CRL executor has 18 percent inverted ten-command chains versus the predeclared 5 percent screen."
+    },
+    {
+      "name": "component_mean_quadrature",
+      "scope": "consequence_integration",
+      "reason": "R40 uses weighted mixture-component-mean quadrature rather than within-component Gaussian integration."
+    }
+  ],
+  "oracle_inputs": [
+    "native_OGBench_supplied_goal_XY_as_required_by_the_official_task_protocol"
+  ],
+  "pinned_inputs": {
+    "R47_seed0_preparation_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/PREPARATION_ROUTING_ALIGNED_PROTOCOL_R47.json",
+      "sha256": "c2f2479f09733d8d56f4eccd8bc2417ae43a379f88ee85b3583f837f28f43e16"
+    },
+    "R47_multiseed_preparation_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/PREPARATION_ROUTING_ALIGNED_MULTISEED_PROTOCOL_R47.json",
+      "sha256": "a730223419c7b07df095533f7a6c875f5a6c3114425ef8cf96ae9302ec164694"
+    },
+    "R48_development_gate": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/routing_aligned_gate_r48/summary.json",
+      "sha256": "150f93165dccac8a9b6955c065c6c7c722389fc42ef6c51f7a24e68154bec4d5"
+    },
+    "R42_old_preparation_seed0_history": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r40_seed0_r42/summary.json",
+      "sha256": "9db22fce6fd309da587c0e785efe5a1b9c4d31aa14f6255a6f8cd43882d85d0b"
+    },
+    "R32_direct_CRL_native_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/direct_crl_native_r32/summary.json",
+      "sha256": "8bd2cf5a16059c29ea2b097e5cff43d671e62004178792923e5b8dda7a6c817b"
+    },
+    "executor_freeze": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json",
+      "sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9"
+    }
+  },
+  "preparations": {
+    "root_template": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed{seed}_r47",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "seed0_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/PREPARATION_ROUTING_ALIGNED_PROTOCOL_R47.json",
+    "seed1_and_seed2_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/PREPARATION_ROUTING_ALIGNED_MULTISEED_PROTOCOL_R47.json",
+    "required_final_records": [
+      "audit/final_specification.json",
+      "final/stochastic_r40_r47/metadata.json"
+    ],
+    "artifact_acceptance_rule": "each_final_record_must_pass_and_hash_the_declared_frozen_R47_protocol_for_its_seed"
+  },
+  "environment": {
+    "id": "antmaze-large-navigate-v0",
+    "package": "OGBench",
+    "version": "1.2.1",
+    "primitive_steps_per_episode": 1000,
+    "command_duration_primitive_steps": 100,
+    "commands_per_episode": 10,
+    "success_radius_m_evaluator_only": 0.5,
+    "success_radius_read_by_planner": false,
+    "success_event": "first_post_step_state_with_agent_XY_at_most_0p5_m_from_the_native_goal",
+    "episode_termination": "first_success_or_1000_primitive_steps",
+    "native_start_and_goal_noise_preserved_each_reset": true
+  },
+  "execution": {
+    "evaluation_seed": 31000000,
+    "commands_per_episode": 10,
+    "task_reward_used": false,
+    "environment_reward_consumed": false,
+    "task_gradient_updates": 0
+  },
+  "panel": {
+    "task_ids": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "episodes_per_task": 50,
+    "episodes_per_preparation_seed": 250,
+    "total_episodes": 750,
+    "task_aggregation": "arithmetic_mean_of_five_per_task_success_rates_within_each_preparation_seed",
+    "seed_aggregation": "arithmetic_mean_and_sample_standard_deviation_over_three_preparation_seed_success_rates",
+    "evaluation_seed": 31000000,
+    "reset_seed_rule": "31000000 + 100003 * zero_based_task_index + episode_index",
+    "same_native_reset_seeds_for_every_preparation_seed": true
+  },
+  "evaluation_independence": {
+    "online_endpoint_correction": "reset_before_every_physical_episode",
+    "planner_rng": "reset_to_the_episode_seed",
+    "executor_rng": "reset_to_the_episode_seed",
+    "cross_episode_learning": false,
+    "cross_preparation_seed_state": false,
+    "task_gradient_updates": 0
+  },
+  "historical_results": {
+    "R42_old_R23_preparation_seed0_success_rate": 0.76,
+    "R42_role": "development_history_only_not_an_R49_seed",
+    "R32_direct_CRL_success_rate": 0.78
+  },
+  "reporting": {
+    "report_each_preparation_seed_separately": true,
+    "report_mean_and_sample_standard_deviation": true,
+    "do_not_merge_R42_seed0_with_R49": true,
+    "native_panel_status": "previously_accessed_post_sealed_revision"
+  },
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used_by_planner_executor_or_models": false
+}

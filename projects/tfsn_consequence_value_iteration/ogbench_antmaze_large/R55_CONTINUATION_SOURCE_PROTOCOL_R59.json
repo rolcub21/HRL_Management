@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_r55_continuation_source_r59",
+  "audit_revision": "tfsn_ogbench_antmaze_large_r55_continuation_source_r59",
+  "status": "frozen_before_targeted_replay",
+  "claim_level": "post_sealed_development_failure_mechanism_diagnostic_only",
+  "diagnostic_question": "At the nine exactly reproduced R58 first-flip decisions, especially the eight whose selected-waypoint advantage was continuation-dominant, does the advantage come from omitting the exact-target action from future value recursion, from optimistic model-bridge continuation, or from neither structural source?",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_target_candidate_router_r55",
+  "preparation_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "preparation_seed": 0,
+  "source_diagnostic": {
+    "revision": "tfsn_ogbench_antmaze_large_r55_score_decomposition_r58",
+    "exact_replay_required": true,
+    "exactly_reproduced_episodes": 9,
+    "first_flip_decisions_attributed": 9,
+    "continuation_dominant_first_flip_decisions": 8
+  },
+  "selected_episode_keys": [
+    [7, 2],
+    [12, 1],
+    [14, 2],
+    [15, 0],
+    [20, 2],
+    [22, 3],
+    [30, 0],
+    [30, 2],
+    [33, 3]
+  ],
+  "primary_continuation_dominant_episode_keys": [
+    [7, 2],
+    [12, 1],
+    [14, 2],
+    [15, 0],
+    [20, 2],
+    [22, 3],
+    [30, 2],
+    [33, 3]
+  ],
+  "negative_control_episode_keys": [
+    [30, 0]
+  ],
+  "population_role": "the_same_nine_outcome_conditioned_R58_first_flip_decisions;the_eight_predeclared_R58_continuation_dominant_cases_are_primary_and_task_30_episode_0_is_retained_as_the_predeclared_non_continuation_dominant_negative_control;this_population_cannot_estimate_performance_or_population_calibration",
+  "state_recovery": {
+    "procedure": "repeat_R58_exact_saved_command_replay_on_the_same_nine_R55_episodes_to_recover_the_full_29D_decision_states_online_endpoint_evidence_and_primitive_trajectories",
+    "planner_role": "all_deployed_R55_candidate_scores_and_choices_must_reproduce_R58_exactly_before_any_structural_counterfactual_is_interpreted",
+    "device": "cuda_matching_the_original_R55_and_R58_evaluations",
+    "new_rollout_or_performance_estimate": false,
+    "branching_counterfactual_execution": false
+  },
+  "deployed_full_table": {
+    "symbol": "V",
+    "base": "V_0(i)=0",
+    "recursion": "the_unchanged_R54_R55_full_stochastic_first_arrival_backup_over_all_model_bridge_and_recorded_actions",
+    "goal_field": "the_exact_same_R55_node_field_F_for_the_current_recovered_goal",
+    "identity_requirement": "the_recomputed_float32_table_must_match_the_runtime_planner_values_table_before_any_counterfactual_result_is_written"
+  },
+  "recorded_only_table": {
+    "symbol": "R_rec",
+    "base": "R_rec_0(i)=0",
+    "action_population": "recorded_edges_only;all_model_bridge_actions_are_excluded",
+    "missing_source_value": 0.0,
+    "recursion": "R_rec_h(i)=max_over_recorded_edges_e_with_source_i_of_min_over_members_m_of_reliability_e_times_[F(endpoint_e)+(1-F(endpoint_e))*R_rec_h_minus_1(endpoint_e)]_plus_(1-reliability_e)_times_sum_over_landing_components_k_p_mek_times_[F(j_mek)+(1-F(j_mek))*R_rec_h_minus_1(j_mek)]",
+    "recorded_success_branch": "the_recorded_endpoint_with_frozen_recorded_edge_reliability",
+    "recorded_failure_branch": "the_same_frozen_R54_probabilistic_posture_density_landing_distribution_for_that_recorded_command",
+    "dead_and_unsupported_mass": "absorbing_zero_value",
+    "online_evidence_in_future_table": false,
+    "reason": "remove_model_bridge_continuation_without_changing_recorded_edge_semantics_or_the_current_decision_candidate_population"
+  },
+  "target_recursive_table": {
+    "symbol": "W",
+    "base": "W_0(i)=0",
+    "full_graph_backup": "for_each_h_recompute_the_unchanged_full_model_bridge_plus_recorded_action_backup_against_W_h_minus_1_and_call_the_result_G_h(i)",
+    "target_action": "T_h(i)=min_over_members_m_sum_over_landing_components_k_p_target_mik_times_[F(j_mik)+(1-F(j_mik))*W_h_minus_1(j_mik)]",
+    "recursion": "W_h(i)=max(G_h(i),T_h(i))",
+    "target_command": "the_exact_current_goal_xy_from_every_recorded_roadmap_node_i",
+    "target_outcomes": "the_same_frozen_R54_probabilistic_posture_density_consequence_readout_landing_alias_and_explicit_dead_and_unsupported_zero_value_semantics",
+    "online_evidence_in_future_table": false,
+    "reason_online_evidence_is_absent": "future_online_observations_are_path_dependent_and_do_not_exist_at_the_recovered_current_decision",
+    "no_distance_support_or_shortlist_cutoff": true
+  },
+  "current_decision_rescoring": {
+    "candidate_population": "the_exact_same_complete_R55_candidate_population_at_the_recovered_first_flip_decision",
+    "online_posterior": "apply_the_exact_current_R55_online_endpoint_posterior_correction_separately_for_each_candidate_while_substituting_only_the_requested_previous_horizon_value_layer",
+    "future_online_evidence": "none_in_V_R_rec_or_W",
+    "tables": [
+      "deployed_full_V",
+      "recorded_only_R_rec",
+      "target_recursive_W"
+    ],
+    "choice_execution": false,
+    "reported_for_every_candidate_and_member": [
+      "immediate_first_arrival_term",
+      "continuation_term",
+      "total_Q",
+      "live_mass",
+      "dead_mass",
+      "unsupported_mass"
+    ],
+    "reported_for_selected_and_exact_target": [
+      "pessimistic_score",
+      "limiting_member",
+      "selected_minus_target_score_gap",
+      "conditional_continuation_value",
+      "rank_under_each_table"
+    ]
+  },
+  "landing_component_source_trace": {
+    "candidate_rows": [
+      "R55_selected_candidate",
+      "exact_current_target_candidate"
+    ],
+    "ensemble_members": "all",
+    "spatial_components_per_member": "all_five_frozen_R54_components",
+    "top_k": null,
+    "mass_cutoff": null,
+    "reported_per_component": [
+      "predicted_landing_mean_xy",
+      "aliased_node_index",
+      "aliased_node_xy",
+      "live_mass",
+      "node_goal_field_F",
+      "deployed_full_previous_layer_value",
+      "recorded_only_previous_layer_value",
+      "target_recursive_previous_layer_value",
+      "continuation_contribution_under_each_table"
+    ],
+    "reported_current_online_evidence": "every_positive_similarity_endpoint_point_mass_without_a_reporting_cutoff",
+    "realized_selected_outcome": [
+      "endpoint_xy",
+      "endpoint_alias_valid",
+      "endpoint_node_index_if_valid",
+      "endpoint_inverted",
+      "realized_first_arrival_value_under_each_table"
+    ],
+    "target_counterfactual_execution": false
+  },
+  "acceptance": {
+    "R58_exact_replay_acceptance_is_repeated": true,
+    "deployed_full_table_matches_runtime_values": true,
+    "component_contributions_sum_to_each_prior_continuation_term": true,
+    "current_online_posterior_rescoring_reproduces_R58_deployed_corrected_terms": true,
+    "all_tables_are_bounded_between_zero_and_one": true,
+    "all_tables_are_nondecreasing_in_horizon": true,
+    "target_recursive_is_not_below_its_same_step_full_graph_backup": true,
+    "deployed_full_is_not_below_recorded_only": true,
+    "mismatch_policy": "abort_the_entire_diagnostic_before_writing_the_interpretive_report_or_decision_artifact;never_keep_a_partial_or_approximately_reproduced_population"
+  },
+  "predeclared_readings": {
+    "target_recursion_gap_reduction": "the_selected_minus_target_pessimistic_score_gap_under_W_is_strictly_smaller_than_the_deployed_gap_for_the_same_recovered_decision",
+    "target_recursion_reversal": "the_selected_minus_target_pessimistic_score_gap_under_W_is_at_most_zero",
+    "bridge_removal_gap_reduction": "the_selected_minus_target_pessimistic_score_gap_under_R_rec_is_strictly_smaller_than_the_deployed_gap_for_the_same_recovered_decision",
+    "bridge_removal_reversal": "the_selected_minus_target_pessimistic_score_gap_under_R_rec_is_at_most_zero",
+    "target_recursion_source_pattern": "report_how_often_target_recursion_reduces_or_reverses_the_gap_without_treating_the_count_as_a_gate",
+    "bridge_optimism_source_pattern": "report_how_often_removing_model_bridges_reduces_or_reverses_the_gap_without_treating_the_count_as_a_gate",
+    "neither_structural_source": "neither_counterfactual_reduces_the_positive_deployed_gap",
+    "negative_control_role": "task_30_episode_0_tests_whether_the_structural_readings_spuriously_attribute_the_one_R58_case_whose_advantage_was_not_continuation_dominant",
+    "causal_limit": "these_are_internal_structural_value_counterfactuals_on_an_outcome_conditioned_population_not_executed_policy_counterfactuals_or_performance_estimates"
+  },
+  "outputs": {
+    "preflight": "preflight.json",
+    "report": "report.json",
+    "decision_artifact": "continuation_sources.npz",
+    "report_written_only_after_all_acceptance_checks": true
+  },
+  "pinned_inputs": {
+    "R58_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/R55_SCORE_DECOMPOSITION_PROTOCOL_R58.json",
+      "sha256": "a056bc5d0bd666c1b250cfaae339fd067d98f7f82178282863d47ee9a7bdd3cb"
+    },
+    "R58_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_score_decomposition_r58/report.json",
+      "sha256": "90f4015964bdbff153424ae234baa269eeda2c2570d26cd615c3de8500d6327a"
+    },
+    "R58_decision_artifact": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_score_decomposition_r58/decision_decomposition.npz",
+      "sha256": "2c23db23faf24eb243ff85a9c4f30fd009d6632dc447da2bc055ac20614ecaa8"
+    },
+    "R55_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/TARGET_CANDIDATE_ROUTER_PROTOCOL_R55.json",
+      "sha256": "09dbc87a00e8cc00410f76f99a6db912275e479eea13ae2acb2d16b3b9d7eff3"
+    },
+    "R54_transition_metadata": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/posture_density_r54/metadata.json",
+      "sha256": "512c18689e4b73981584bb317c575203a6333bce92d99b8f6c0a62c2f572ef26"
+    },
+    "R47_final_specification_audit": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/audit/final_specification.json",
+      "sha256": "a987df0dd2f952b8d9aa7b4ef9342fc99814b2c91fcdc2e5998262871b0a707b"
+    },
+    "R47_consequence": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/consequence/consequence.pt",
+      "sha256": "954cf4f3df8056d64d0dda625fe4faf5aefa4d241ae2982f92411ae7daa57f21"
+    },
+    "R47_graph": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/runtime/recorded_transition_graph.npz",
+      "sha256": "124efaeb2938c2755e63836f9f8b9e18fe3cf65d9587eb9aed683a0f9aebed79"
+    },
+    "executor_freeze": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json",
+      "sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9"
+    }
+  },
+  "declared_deviations": [
+    {
+      "name": "posthoc_failure_conditioned_population",
+      "scope": "diagnostic_only",
+      "reason": "The nine cases were selected after the completed R55 failure catalog and exactly replayed by R58; R59 can localize an internal continuation source but cannot estimate performance or population frequency."
+    },
+    {
+      "name": "structural_value_counterfactuals",
+      "scope": "diagnostic_only",
+      "reason": "Recorded-only and target-recursive tables alter the internal continuation calculation but never select or execute a counterfactual command."
+    },
+    {
+      "name": "state_recovery_replay",
+      "scope": "diagnostic_only",
+      "reason": "The exact R58 saved-command replay is repeated only to recover path-dependent current online evidence and primitive outcomes; any mismatch aborts the complete diagnostic."
+    },
+    {
+      "name": "native_panel_already_accessed",
+      "scope": "evidence_status",
+      "reason": "R59 loads only the frozen self-drawn R44 development panel inherited through R58 and no native task rows or sealed hidden-goal rows."
+    }
+  ],
+  "oracle_inputs": [
+    "maze_geometry_used_only_by_the_preexisting_frozen_R44_development_panel_and_saved_geodesic_annotations"
+  ],
+  "acceptance_gate": null,
+  "model_parameters_changed": false,
+  "planner_choices_changed": false,
+  "training_performed": false,
+  "native_task_rows_loaded": false,
+  "native_task_coordinates_loaded": false,
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used": false,
+  "environment_reward_consumed": false,
+  "task_gradient_updates": 0
+}

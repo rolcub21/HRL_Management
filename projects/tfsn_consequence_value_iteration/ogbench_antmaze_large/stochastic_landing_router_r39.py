@@ -394,6 +394,16 @@ class StochasticLandingPlanner(r36.FirstArrivalDestinationPlanner):
         self.landing_alias = alias
         self.transition_report = transition_report
 
+    def _model_member_outcomes(self, states, commands, member):
+        """Deployment readout hook; R39/R40 retain component-mean semantics."""
+        return model_member_outcomes(
+            self.consequence,
+            self.landing_alias,
+            states,
+            commands,
+            member,
+        )
+
     def reset_online_correction_task(self):
         super().reset_online_correction_task()
         self.online_endpoints = []
@@ -504,9 +514,7 @@ class StochasticLandingPlanner(r36.FirstArrivalDestinationPlanner):
         )
         member_q, member_live, member_unsupported = [], [], []
         for member in range(len(self.consequence.members)):
-            outcome = model_member_outcomes(
-                self.consequence, self.landing_alias, source, commands, member
-            )
+            outcome = self._model_member_outcomes(source, commands, member)
             endpoint = first_arrival_endpoint_value(
                 self.node_field[outcome.node_index],
                 self.values[int(remaining) - 1, outcome.node_index],
@@ -703,13 +711,7 @@ def selected_command_landing_calibration(planner) -> dict:
     member_arrival, member_near_actual = [], []
     member_dead, member_error = [], []
     for member in range(len(planner.consequence.members)):
-        outcome = model_member_outcomes(
-            planner.consequence,
-            planner.landing_alias,
-            states,
-            commands,
-            member,
-        )
+        outcome = planner._model_member_outcomes(states, commands, member)
         endpoint_distance = np.linalg.norm(
             outcome.spatial_mean_xy - endpoints[:, None, :2], axis=2
         )

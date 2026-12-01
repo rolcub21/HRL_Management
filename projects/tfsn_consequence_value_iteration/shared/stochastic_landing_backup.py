@@ -14,10 +14,18 @@ the executor state schema, not an environment-specific planning rule.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 
 import numpy as np
 import torch
+from scipy.special import ndtri
 from scipy.spatial import cKDTree
+from scipy.stats import qmc
+
+from .settings import (
+    FIELD_EVALUATION_BATCH,
+    GAUSSIAN_CIRCLE_QUADRATURE_POINTS,
+)
 
 
 def quaternion_uprightness(quaternion: np.ndarray) -> np.ndarray:
@@ -62,6 +70,84 @@ def ant_posture_alive_probability(
     ).astype(np.float32)
 
 
+@lru_cache(maxsize=None)
+def sobol_standard_normal_quaternion(points: int) -> np.ndarray:
+    """Frozen deterministic standard-normal quadrature for quaternions."""
+    count = int(points)
+    exponent = int(round(np.log2(count)))
+    if count <= 0 or 2**exponent != count:
+        raise ValueError("quaternion Sobol point count must be a power of two")
+    uniform = qmc.Sobol(d=4, scramble=False).random_base2(exponent)
+    half = 0.5 / float(count)
+    value = ndtri(np.clip(uniform, half, 1.0 - half)).astype(np.float32)
+    value.setflags(write=False)
+    return value
+
+
+def diagonal_gaussian_quaternion_inversion_probability(
+    mean: np.ndarray,
+    std: np.ndarray,
+    *,
+    points: int = GAUSSIAN_CIRCLE_QUADRATURE_POINTS,
+    component_batch: int = FIELD_EVALUATION_BATCH,
+) -> np.ndarray:
+    """Integrate diagonal Gaussian mass in the inverted Ant region.
+
+    MuJoCo quaternions are ``[w, x, y, z]``.  Torso uprightness is nonpositive
+    exactly when ``x^2 + y^2 >= w^2 + z^2``.  The shared, unscrambled Sobol
+    rule makes this deterministic and uses the globally frozen Gaussian
+    quadrature count.
+    """
+    means = np.asarray(mean, np.float32)
+    stds = np.asarray(std, np.float32)
+    if means.shape != stds.shape or means.shape[-1] != 4:
+        raise ValueError("quaternion Gaussian parameters do not align")
+    if not np.isfinite(means).all() or not np.isfinite(stds).all():
+        raise ValueError("quaternion Gaussian parameters are non-finite")
+    if np.any(stds <= 0.0):
+        raise ValueError("quaternion Gaussian standard deviations must be positive")
+    original = means.shape[:-1]
+    means = means.reshape(-1, 4)
+    stds = stds.reshape(-1, 4)
+    normal = sobol_standard_normal_quaternion(int(points))
+    result = np.empty(len(means), np.float32)
+    batch = int(component_batch)
+    if batch <= 0:
+        raise ValueError("quaternion component batch must be positive")
+    for begin in range(0, len(means), batch):
+        stop = min(begin + batch, len(means))
+        sample = means[begin:stop, None] + stds[begin:stop, None] * normal[None]
+        inverted = (
+            np.square(sample[..., 1]) + np.square(sample[..., 2])
+            >= np.square(sample[..., 0]) + np.square(sample[..., 3])
+        )
+        result[begin:stop] = inverted.mean(axis=1, dtype=np.float64)
+    return result.reshape(original)
+
+
+def ant_posture_alive_probability_density(
+    posture_weight: np.ndarray,
+    posture_mean: np.ndarray,
+    posture_std: np.ndarray,
+    *,
+    points: int = GAUSSIAN_CIRCLE_QUADRATURE_POINTS,
+) -> np.ndarray:
+    """Conditional alive probability from full posture-component density."""
+    weight = np.asarray(posture_weight, np.float32)
+    mean = np.asarray(posture_mean, np.float32)
+    std = np.asarray(posture_std, np.float32)
+    if mean.ndim != 4 or mean.shape[-1] < 5 or std.shape != mean.shape:
+        raise ValueError("Ant posture density outcomes have another schema")
+    if weight.shape != mean.shape[:-1]:
+        raise ValueError("posture density weights and parameters do not align")
+    dead = diagonal_gaussian_quaternion_inversion_probability(
+        mean[..., 1:5], std[..., 1:5], points=int(points)
+    )
+    return np.clip(
+        (weight * (1.0 - dead)).sum(axis=2), 0.0, 1.0
+    ).astype(np.float32)
+
+
 @dataclass(frozen=True)
 class AliasedOutcomes:
     """Sparse component-mean outcome distribution for one ensemble member."""
@@ -103,6 +189,7 @@ def model_member_outcomes(
     states: np.ndarray,
     commands: np.ndarray,
     member: int,
+    posture_density_points: int | None = None,
 ) -> AliasedOutcomes:
     """Evaluate exact spatial/posture component means for one member."""
     states = np.asarray(states, np.float32).reshape(-1, 29)
@@ -120,12 +207,20 @@ def model_member_outcomes(
         features, int(member)
     )
     endpoint_xy = commands[:, None] + residual
-    posture_weight, posture_mean, _posture_std = model._posture_parameters(
+    posture_weight, posture_mean, posture_std = model._posture_parameters(
         features, endpoint_xy, int(member)
     )
-    alive_given_spatial = ant_posture_alive_probability(
-        posture_weight, posture_mean
-    )
+    if posture_density_points is None:
+        alive_given_spatial = ant_posture_alive_probability(
+            posture_weight, posture_mean
+        )
+    else:
+        alive_given_spatial = ant_posture_alive_probability_density(
+            posture_weight,
+            posture_mean,
+            posture_std,
+            points=int(posture_density_points),
+        )
     live = spatial_weight * alive_given_spatial
     dead = np.maximum(
         (spatial_weight * (1.0 - alive_given_spatial)).sum(axis=1), 0.0

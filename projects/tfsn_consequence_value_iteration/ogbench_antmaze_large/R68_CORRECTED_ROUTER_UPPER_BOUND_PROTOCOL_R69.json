@@ -1,0 +1,147 @@
+{
+  "protocol_id": "tfsn_ogbench_antmaze_large_r68_corrected_router_upper_bound_r69",
+  "schema_version": 1,
+  "status": "frozen_after_R68_before_any_R69_corrected_router_rollout",
+  "claim_level": "post_sealed_development_upper_bound_diagnostic_only",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_target_candidate_router_r55",
+  "preparation_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "diagnostic_question": "Does deploying R68's independent-endpoint correction throughout the frozen hard panel improve paired success and reduce flip collapses enough to justify one additional final-planner-aligned collection round?",
+  "population": {
+    "panel": "the_frozen_R44_forty_self_drawn_hard_topological_tasks",
+    "tasks": 40,
+    "episodes_per_task": 4,
+    "paired_episodes": 160,
+    "selection_outcome_free": true
+  },
+  "corrected_router": {
+    "base_router": "R55_exact_target_candidate_router",
+    "global_value_tables": "R68_no-cutoff_prior-one_seed1_endpoint_correction_of_all_128_model_bridges_at_every_node_and_Bellman_layer",
+    "goal_fields": "one_exact_table_for_each_of_the_160_frozen_noisy_episode_goals",
+    "current_state_candidate_outcomes": "unchanged_R55_R54_consequence_model_and_within_episode_online_endpoint_correction",
+    "recorded_edges": "unchanged_frozen_R40_empirical_reliability_mixture",
+    "external_evidence": "all_12000_seed1_R47_acquisition_and_return_command_endpoints",
+    "support_cutoff": null,
+    "top_k_cutoff": null,
+    "model_prior_weight": 1.0,
+    "online_correction_scope": "reset_every_physical_episode",
+    "values_recomputed_for_each_noisy_goal": true
+  },
+  "execution": {
+    "primitive_steps_per_episode": 1000,
+    "fixed_command_duration": 100,
+    "commands_per_episode": 10,
+    "evaluation_seed": 44000000,
+    "success_radius_m_evaluator_only": 0.5,
+    "paired_controllers": [
+      "R68_corrected_R55",
+      "unchanged_R55_replay"
+    ],
+    "paired_reset_seeds": true,
+    "task_reward_used": false,
+    "task_gradient_updates": 0
+  },
+  "predeclared_collection_decision": {
+    "clear_success_improvement": "R68_corrected_only_minus_R55_only_is_at_least_8_of_160_episodes",
+    "clear_flip_improvement": "R68_corrected_first_inversion_episode_count_is_at_most_75_percent_of_R55_and_at_least_2_episodes_lower",
+    "collect_if": "both_clear_success_improvement_and_clear_flip_improvement",
+    "if_collect": "run_exactly_one_additional_12000-command_final-R55-aligned_round_split_6000_acquisition_and_6000_return_then_refit_on_all_48000_commands",
+    "if_not_collect": "close_the_iterated-alignment_branch_without_collecting",
+    "round_stop_rule": "at_most_one_additional_final-planner-aligned_round;do_not_choose_further_rounds_after_observing_results",
+    "cross_domain_consequence": "if_adopted_the_48000-command_three-round_preparation_recipe_applies_to_every_reported_domain_and_seed"
+  },
+  "route_length_check": {
+    "source": "existing_frozen_R55_hard-panel_logs_only",
+    "strata": "sort_the_40_tasks_by_geometry-only_maze_geodesic_length_and_split_into_four_equal_ten-task_groups",
+    "estimand": "R55_success_minus_direct-CRL-success_in_each_length_stratum",
+    "HIQL_limitation": "HIQL_has_no_rollouts_on_the_self-drawn_hard_panel_and_only_an_aggregate_native_score_so_a_TF-SN-minus-HIQL_route-length_slope_is_not_identifiable"
+  },
+  "computational_settings": {
+    "case_batch": 16,
+    "node_batch": 16,
+    "resumption": "atomically_checkpoint_each_complete_Bellman_layer_inside_each_case_batch",
+    "role": "computational_only_and_does_not_change_any_value_or_action"
+  },
+  "interpretation_limits": [
+    "Seed1 endpoint outcomes are cross-preparation diagnostic evidence unavailable to the deployed seed0 planner, so R69 is an upper-bound diagnostic rather than a deployable method.",
+    "R68 correction is a nonparametric posterior over independent outcomes, not a literal refit; improvement supports the value of aligned collection but does not guarantee the same effect size after refitting.",
+    "The hard panel contains no HIQL episodes; only the R55-versus-direct route-length interaction can be computed from existing paired logs.",
+    "Native task rows and the sealed hidden-goal panel remain unloaded."
+  ],
+  "declared_deviations": [
+    {
+      "name": "cross_preparation_endpoint_oracle",
+      "scope": "diagnostic_only",
+      "reason": "Independent seed1 endpoints directly correct seed0 planning values and would not be available to a deployed seed0 method."
+    },
+    {
+      "name": "two_factor_external_kernel",
+      "scope": "diagnostic_only",
+      "reason": "Seed1 shards contain executed source and command but no pending intended destination."
+    },
+    {
+      "name": "post_sealed_development_panel",
+      "scope": "evidence_status",
+      "reason": "The native panel was previously opened; R69 reads only the frozen self-drawn hard panel."
+    }
+  ],
+  "oracle_inputs": [
+    "independent_seed1_command_endpoints_used_to_correct_seed0_router_values"
+  ],
+  "pinned_inputs": {
+    "R68_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/R55_ALL_BRIDGE_RESELECTION_PROTOCOL_R68.json",
+      "sha256": "ae7200fdb8a6dfd163cd5f9c2e0c3b91a6468706af1f62b8803d2368c9294be1"
+    },
+    "R68_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_all_bridge_reselection_r68/report.json",
+      "sha256": "64e8f97e2d7cdda3cd4be9bf45f245fb4843b79cd679092c7d5ad77f234245c4"
+    },
+    "R68_artifact": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_all_bridge_reselection_r68/all_bridge_reselection.npz",
+      "sha256": "bea8695f7a307b8b2d467882e778c569af308bbf9b70b15a5523bb844573fcaa"
+    },
+    "R55_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/TARGET_CANDIDATE_ROUTER_PROTOCOL_R55.json",
+      "sha256": "09dbc87a00e8cc00410f76f99a6db912275e479eea13ae2acb2d16b3b9d7eff3"
+    },
+    "R55_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/target_candidate_router_r55/summary.json",
+      "sha256": "86a5c94289351b2d36f1296e2569cf46721f8eeae32300a11702834813b8489a"
+    },
+    "R44_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/HARD_TOPOLOGICAL_ROUTING_PROTOCOL_R44.json",
+      "sha256": "1b36c516bc2beb237b7bebe7c80fdec197d9ef9c9bd73b35a9311bce340e915d"
+    },
+    "R44_panel": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hard_topological_routing_r44/panel.json",
+      "sha256": "07d94d287914180819cb269c8c250c84ad507c8b8c75052a159b4211f2719351"
+    },
+    "R60_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/R55_BRIDGE_LINEAGE_PROTOCOL_R60.json",
+      "sha256": "ce998b1af735cf6333a04dcca6755b5728093a73901960569652013b54c590f1"
+    },
+    "R47_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/PREPARATION_ROUTING_ALIGNED_PROTOCOL_R47.json",
+      "sha256": "c2f2479f09733d8d56f4eccd8bc2417ae43a379f88ee85b3583f837f28f43e16"
+    }
+  },
+  "outputs": {
+    "root": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r68_corrected_router_upper_bound_r69",
+    "preflight": "preflight.json",
+    "route_length": "route_length.json",
+    "tables": "tables",
+    "table_manifest": "table_manifest.json",
+    "rollouts": "rollouts",
+    "summary": "summary.json"
+  },
+  "model_parameters_changed": false,
+  "training_performed": false,
+  "collection_performed": false,
+  "native_task_rows_loaded": false,
+  "native_task_coordinates_loaded": false,
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used": false,
+  "task_gradient_updates": 0
+}

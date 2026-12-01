@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_incident_dead_outcome_head_r62",
+  "status": "frozen_after_R61_failed_gate_and_before_any_R62_training_or_prediction",
+  "claim_level": "posthoc_offline_incident_dead_outcome_head_development_gate_only",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_target_candidate_router_r55",
+  "preparation_revision": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "parent_revision": "tfsn_ogbench_antmaze_large_dead_outcome_head_r61",
+  "R61_diagnosis": "R61_learned_to_recognize_persistent_already_dead_states;68_percent_of_positive_rows_already_failed_to_progress_on_the_current_command_and_83_percent_started_inverted",
+  "single_change_from_R61": "censor_rows_whose_current_command_does_not_demonstrate_that_the_start_state_is_live_by_moving_beyond_rho_min",
+  "incident_dead_outcome": {
+    "live_start_evidence": "the_current_command_from_this_start_moves_strictly_farther_than_rho_min_in_XY",
+    "positive_label": "the_following_chained_command_moves_at_most_rho_min_in_XY",
+    "negative_label": "the_following_chained_command_moves_strictly_farther_than_rho_min_in_XY",
+    "current_command_at_or_below_rho_min": "censored_because_the_start_does_not_demonstrate_recoverability",
+    "last_command": "censored_because_no_following_command_observes_recoverability",
+    "chain_boundary": "censored",
+    "rho_min_source": "R47_final_specification_half_the_median_primitive_step_displacement",
+    "rho_min_m": 0.06959979127616428,
+    "orientation_or_torso_rule_used": false,
+    "task_reward_used": false
+  },
+  "inputs": "the_same_34D_reward_free_state_command_features_as_R61_and_the_factorized_consequence_model",
+  "training_population": {
+    "source": "all_three_R47_seed0_collection_phases_after_live_start_censoring",
+    "phases": ["bootstrap", "acquisition", "return"],
+    "planner_selected_commands_included": true,
+    "native_task_rows_used_for_training": false,
+    "split": "the_same_group_disjoint_per_phase_80_10_10_rule_and_seed_as_R61",
+    "split_seed": 61000
+  },
+  "model": {
+    "objective": "unweighted_Bernoulli_negative_log_likelihood",
+    "ensemble_members": 3,
+    "hidden_layers": 3,
+    "hidden_dimension": 256,
+    "activation": "ReLU",
+    "epochs": 200,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "checkpoint_selection": "lowest_validation_Bernoulli_NLL_per_member",
+    "prediction": "arithmetic_mean_of_three_member_probabilities_for_the_offline_gate",
+    "class_weighting": false,
+    "posthoc_probability_calibration": false
+  },
+  "offline_gate": {
+    "internal_test": "report_Brier_NLL_calibration_error_and_rank_AUC_on_the_untouched_R47_group_test_split_after_live_start_censoring",
+    "external_population": "the_exact_same_1172_R52_upright_start_chained_rows_used_by_R61",
+    "external_label": "the_exact_same_next_command_XY_displacement_at_most_rho_min_labels_used_by_R61",
+    "baseline": "R53_integrated_posture_dead_mass_on_the_identical_external_rows",
+    "four_primary_numbers": [
+      "absolute_calibration_error",
+      "rank_AUC",
+      "Brier_score",
+      "Bernoulli_NLL"
+    ],
+    "adopt_if": "the_R62_head_has_strictly_lower_absolute_calibration_error_and_strictly_higher_rank_AUC_than_R53_on_the_external_population",
+    "tie_policy": "a_tie_does_not_pass_and_R53_remains_the_readout",
+    "failed_gate": "do_not_integrate_the_head_into_the_router",
+    "passed_gate": "permit_a_separate_router_revision_that_replaces_only_dead_mass_readout_then_run_the_frozen_hard_panel"
+  },
+  "pinned_inputs": {
+    "R61_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/DEAD_OUTCOME_HEAD_PROTOCOL_R61.json",
+      "sha256": "a1b7d6e28dd0a408b114108b343eb0425d0c09c2df20d746b9852a22e11d8a92"
+    },
+    "R61_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/dead_outcome_head_r61/report.json",
+      "sha256": "4822d8138e8fabf75da8334faf256a498bd5439debfac97ba9d73545a5806ce9"
+    },
+    "R61_predictions": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/dead_outcome_head_r61/predictions.npz",
+      "sha256": "abc2b4f42e3d889735ecdfaf514825920e908cda7528c37b217acb00359b37d8"
+    },
+    "R47_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/PREPARATION_ROUTING_ALIGNED_PROTOCOL_R47.json",
+      "sha256": "c2f2479f09733d8d56f4eccd8bc2417ae43a379f88ee85b3583f837f28f43e16"
+    },
+    "R47_bootstrap_manifest": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/collection/bootstrap/manifest.json",
+      "sha256": "af384065eb396ce86d4d6df1617e6f921fb78197f0b0074402714a90102bde3a"
+    },
+    "R47_acquisition_manifest": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/collection/alignment/acquisition/manifest.json",
+      "sha256": "d20bc6182d43ca9cd0eb187018d249e843a82f3fec9bb273099298c3f8ae52f0"
+    },
+    "R47_return_manifest": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/collection/alignment/return/manifest.json",
+      "sha256": "29a31ee49ffc92e4c3fa1b107d54953be2fbc3171d15691d6cde046b683cf1d8"
+    },
+    "R47_final_specification": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/audit/final_specification.json",
+      "sha256": "a987df0dd2f952b8d9aa7b4ef9342fc99814b2c91fcdc2e5998262871b0a707b"
+    },
+    "R52_commands": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_flip_discrimination_r52/commands.npz",
+      "sha256": "069c397923729a844f87ebd104bc1e732ddfebf3e762b4458583eb19a4917595"
+    },
+    "R53_predictions": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/posture_density_flip_readout_r53/readout.npz",
+      "sha256": "ec22af6c26ee34769fe3eda180b598e5f85105d5a06687c2bc57360ffd9c8bfc"
+    }
+  },
+  "native_task_rows_already_opened": true,
+  "sealed_hidden_goal_panel_loaded": false,
+  "router_changed": false,
+  "rollouts_performed": false,
+  "task_reward_used": false,
+  "task_gradient_updates": 0,
+  "oracle_inputs": []
+}

@@ -62,3 +62,4 @@ and `8.909379090728017` metres of geodesic progress per 100 primitive steps.
 R40 must match or exceed both, keep all values in `[0, 1]`, and report starting
 value calibration.  Selected-command landing and unsupported-mass calibration
 are post-selection diagnostics and do not tune the gate.
+

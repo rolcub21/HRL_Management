@@ -1,0 +1,106 @@
+{
+  "protocol_id": "tfsn_ogbench_antmaze_large_r55_bridge_value_decomposition_r65",
+  "schema_version": 1,
+  "status": "frozen_after_R64_failed_before_any_R65_bridge_value_rescoring",
+  "claim_level": "posthoc_failure_conditioned_cross_preparation_offline_policy_value_diagnostic_only",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_target_candidate_router_r55",
+  "parent_diagnostics": [
+    "tfsn_ogbench_antmaze_large_r55_continuation_source_r59",
+    "tfsn_ogbench_antmaze_large_r55_bridge_lineage_r60",
+    "tfsn_ogbench_antmaze_large_r53_log_odds_calibration_counterfactual_r64"
+  ],
+  "diagnostic_question": "Does held-out endpoint evidence reduce the selected waypoint's bridge continuation enough at its first downstream action, or only after the same correction is propagated recursively through the exact R60 maximizing lineage?",
+  "population": {
+    "primary": "the_same_eight_R59_continuation_dominant_first_flip_roots",
+    "negative_control": "the_same_R59_task_30_episode_0_local_tie",
+    "outcome_conditioned": true
+  },
+  "counterfactuals": {
+    "local_one_step": "at_each_selected-candidate_root_node_replace_each_originally-maximizing_model-bridge_Q_by_the_R60_seed1-pooled_prior-one_posterior_pessimistic_Q;retain_originally-maximizing_recorded-edge_Q;take_the_maximum_over_that_frozen_maximizer_set;do_not_change_deeper_values",
+    "recursive_lineage": "from_layer_1_upward_revalue_only_the_exact_R60_primary maximizing-action lineage;model bridges use_the_seed1-pooled_two-factor-kernel_endpoint_posterior_evaluated_against_the_recursively_corrected_previous_layer;recorded_edges_use_the_frozen_R40_transition_semantics;untraced_nodes_keep_the_original_R55_full-graph_value",
+    "root_rescore": "substitute_the_local_or_recursive_values_into_the_selected_candidate's_saved_R59_landing_components_and_online-endpoint posterior;hold_the_exact-target_score_fixed_to_isolate_selected-waypoint_continuation_optimism",
+    "action_set": "the_exact_R60_original_full-graph_maximizers_only;this_is_policy-value_diagnosis_not_reoptimization",
+    "external_model_prior_weight": 1.0,
+    "external_phase": "pooled_seed1_acquisition_plus_return",
+    "support_cutoff": null,
+    "target_score_semantics": "fixed_original_R59_exact-target_score_in_the_primary_causal_comparison;an_additional_shared-traced-node_score_is_reported_descriptively",
+    "untraced_successor_semantics": "retain_original_R55_value_and_report_selected continuation-mass coverage"
+  },
+  "predeclared_reading": {
+    "local_reversals_at_least_7": "one-step_bridge_landing_error_at_the_first_continuation_action_is_sufficient",
+    "recursive_reversals_at_least_7_and_local_below_7": "bridge_landing_error_becomes_sufficient_only_through_recursive_compounding",
+    "recursive_reversals_between_1_and_6": "bridge_landing_error_contributes_but_does_not_fully_explain_the_R59_bridge-removal_effect",
+    "recursive_reversals_zero": "held-out_bridge_landing_correction_does_not_explain_the_waypoint_preference"
+  },
+  "reference_reversal_count": {
+    "R59_recorded_only_primary_reversals": 7,
+    "primary_roots": 8
+  },
+  "acceptance_gate": null,
+  "interpretation_limits": [
+    "The nine roots were selected after R55 first flips and cannot estimate population performance.",
+    "The recursive counterfactual evaluates the original maximizing-action lineage; it does not search nonmaximizing alternatives after values change.",
+    "Only exact limiting-member successors were recursively traced by R60. Untraced successors retain their original values, and coverage is reported.",
+    "The exact target is held fixed in the primary comparison so the result isolates optimism in the selected waypoint continuation rather than defining a deployable planner.",
+    "Seed1 evidence uses R60's two-factor consequence-input kernel, not the deployed three-factor online correction kernel."
+  ],
+  "declared_deviations": [
+    {
+      "name": "posthoc_failure_conditioned_population",
+      "reason": "The roots are the nine R59 decisions selected after observed R55 failures.",
+      "scope": "diagnostic_only"
+    },
+    {
+      "name": "frozen_maximizer_policy_evaluation",
+      "reason": "R65 recursively revalues only R60's exact original maximizing lineage so it can isolate the source of the saved continuation value without inventing a new deployed policy.",
+      "scope": "diagnostic_only"
+    },
+    {
+      "name": "asymmetric_root_comparison",
+      "reason": "The primary comparison changes selected-waypoint continuation while holding the exact-target score fixed; shared traced-node corrections are descriptive only.",
+      "scope": "causal_component_diagnostic"
+    }
+  ],
+  "pinned_inputs": {
+    "R59_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_continuation_source_r59/report.json",
+      "sha256": "7fe021c958459ef03a1d7aa75881964303f8c99621dde83605dfa34d93033489"
+    },
+    "R59_artifact": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_continuation_source_r59/continuation_sources.npz",
+      "sha256": "e8f40f4e62b25a50814f9270570585423c80ff790221086770bf3d91449f1434"
+    },
+    "R60_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/R55_BRIDGE_LINEAGE_PROTOCOL_R60.json",
+      "sha256": "ce998b1af735cf6333a04dcca6755b5728093a73901960569652013b54c590f1"
+    },
+    "R60_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_bridge_lineage_r60/report.json",
+      "sha256": "ba1141269e08fd074340fe406e2980cc0de3e0991c4f4d302e937ec5678a9236"
+    },
+    "R60_artifact": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_bridge_lineage_r60/bridge_lineage_and_calibration.npz",
+      "sha256": "ad374873fe94130ab21f5ecdad9ddd3d01d0ea90df9621badd0e1fc3ed46de3d"
+    }
+  },
+  "outputs": {
+    "root": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_bridge_value_decomposition_r65",
+    "preflight": "preflight.json",
+    "artifact": "bridge_value_decomposition.npz",
+    "report": "report.json"
+  },
+  "model_parameters_changed": false,
+  "planner_choices_changed": false,
+  "training_performed": false,
+  "rollouts_performed": false,
+  "native_task_rows_loaded": false,
+  "native_task_coordinates_loaded": false,
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used": false,
+  "task_gradient_updates": 0,
+  "oracle_inputs": [
+    "maze_geometry_used_only_by_the_preexisting_frozen_R44_development_panel_and_saved_geodesic_annotations"
+  ]
+}

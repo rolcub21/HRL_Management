@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_native_r47_seed0_failure_audit_r50",
+  "status": "posthoc_diagnosis_declared_after_R49_seed0_outcomes",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_explicit_unsupported_landing_r40",
+  "preparation_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "evaluation_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_native_r47_multiseed_r49",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "claim_level": "posthoc_seed0_native_failure_localization_only",
+  "declared_deviations": [
+    {
+      "name": "posthoc_after_R49_seed0_outcomes",
+      "reason": "R50 localizes the 36 already-observed seed-0 failures and is neither a prospective performance gate nor a method-selection result."
+    },
+    {
+      "name": "native_panel_previously_accessed",
+      "reason": "R50 reads only the already-saved R49 seed-0 trajectories; it does not reset the environment to a native task or execute a policy."
+    },
+    {
+      "name": "maze_geometry_used_for_diagnosis",
+      "reason": "Wall intersections, maze cells, and geodesic progress are posthoc labels only and were not planner, executor, or preparation inputs."
+    },
+    {
+      "name": "per_command_inversion_timing_unavailable",
+      "reason": "R49 saved episode-level selected-command inversion calibration but not full 29-dimensional states at every command boundary. R50 can label inversion-affected episodes but cannot claim that inversion preceded or caused the failure."
+    }
+  ],
+  "oracle_inputs": [
+    "native_goal_coordinates_already_present_in_saved_R49_logs",
+    "maze_geometry_for_posthoc_wall_intersection_cell_and_geodesic_labels_only"
+  ],
+  "question": "which_observed_signatures_account_for_the_36_remaining_R49_seed0_native_failures_after_R47_preparation",
+  "pinned_inputs": {
+    "R49_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/NATIVE_R47_MULTISEED_PROTOCOL_R49.json",
+      "sha256": "924ab5ed764b9a5bb6cbc57731334b879c306d5d05f404faf9c76294f2b1aae7"
+    },
+    "R49_seed0_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_multiseed_r49/seed0/summary.json",
+      "sha256": "9d8f69f38854608ec96a5d3f53d1e3092d47111f51d8c466103504c2c3c7b6b9"
+    },
+    "R49_seed0_task_1": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_multiseed_r49/seed0/task_001.json",
+      "sha256": "90ab676a32be0961db008cb2f94cedb3d36ca49216c328011415a58bebd80a31"
+    },
+    "R49_seed0_task_2": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_multiseed_r49/seed0/task_002.json",
+      "sha256": "d17427221f172a2731e9f59e7cce01da5d64632bcb02bbb85f25b87f37e4283f"
+    },
+    "R49_seed0_task_3": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_multiseed_r49/seed0/task_003.json",
+      "sha256": "ea7657fb685c2c9e6ff250b1536b9226702fe6dba8d7ad791731f6e237d1b285"
+    },
+    "R49_seed0_task_4": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_multiseed_r49/seed0/task_004.json",
+      "sha256": "a795ac383a1543e81bd1f8fef39926ed77921bc5c81d6b27a5de050791c363ed"
+    },
+    "R49_seed0_task_5": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_multiseed_r49/seed0/task_005.json",
+      "sha256": "b2da69827d4a6cc911621deed6f19ea759c0aba9595d0ff271afb46d8a2f461f"
+    },
+    "R47_seed0_consequence_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/consequence/summary.json",
+      "sha256": "e068ce322822e292b578f647776ef3f460fc50ff29c8a9cf49b7e4b69727d744"
+    },
+    "R48_development_gate": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/routing_aligned_gate_r48/summary.json",
+      "sha256": "150f93165dccac8a9b6955c065c6c7c722389fc42ef6c51f7a24e68154bec4d5"
+    }
+  },
+  "derived_scales": {
+    "destination_arrival_low_motion_revisit_and_precision_near_miss": "landing_sigma_from_the_pinned_R47_seed0_consequence_summary",
+    "native_success": "0p5_m_evaluator_only_radius_from_the_pinned_R49_protocol"
+  },
+  "failure_partitions": {
+    "inversion_affected": "saved_non_censored_selected_command_calibration_has_positive_observed_inversion_rate",
+    "precision_near_miss_without_observed_inversion": "no_observed_inversion_and_minimum_goal_distance_is_above_the_success_radius_and_at_most_landing_sigma",
+    "far_route_failure_without_observed_inversion": "no_observed_inversion_and_minimum_goal_distance_exceeds_landing_sigma"
+  },
+  "diagnostics": [
+    "wall_aware_signed_progress_per_command",
+    "selected_destination_arrival_at_landing_sigma",
+    "low_motion_and_endpoint_revisit_at_landing_sigma",
+    "negative_wall_aware_progress",
+    "straight_command_and_destination_wall_intersection",
+    "starting_first_arrival_value_separation",
+    "selected_landing_arrival_and_inversion_calibration",
+    "selected_unsupported_probability_mass",
+    "repeated_maze_cell_transition_families"
+  ],
+  "interpretation_constraints": {
+    "inversion_affected_is_not_a_causal_label": true,
+    "straight_segment_wall_intersection_does_not_mean_the_executor_cannot_route_around_the_wall": true,
+    "R48_extreme_scalar_bridge_result_is_context_only": true,
+    "no_new_evaluation": true,
+    "no_method_change": true
+  },
+  "preparation_seed": 0,
+  "expected_episodes": 250,
+  "expected_successes": 214,
+  "expected_failures": 36,
+  "native_task_rows_reopened": false,
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used": false
+}

@@ -44,9 +44,9 @@ from projects.tfsn_consequence_value_iteration.antmaze import (
     r74_reach_scale_route_correction as r74,
 )
 from projects.tfsn_consequence_value_iteration.ogbench_antmaze_large.preparation_r23.collect_bootstrap import (
-    atomic_json,
     atomic_npz,
     sha256,
+    write_or_resume_manifest,
 )
 from projects.tfsn_consequence_value_iteration.ogbench_antmaze_large.preparation_r23.contract import (
     load_preparation_contract,
@@ -395,18 +395,26 @@ def collect(args: argparse.Namespace) -> dict:
                 "commands": TASKS * COMMANDS,
                 "fixed_command_duration": 100,
                 "commands_per_physical_episode": HORIZON,
-                "alignment_controller": "provisional_bootstrap_R74_runtime",
+                "alignment_controller": getattr(
+                    planner,
+                    "alignment_controller_name",
+                    "provisional_bootstrap_R74_runtime",
+                ),
+                "alignment_transition_metadata": getattr(
+                    planner, "alignment_transition_metadata", None
+                ),
                 "synthetic_return_anchor": "uniform_over_occupied_sigma_cell_support" if phase == "return" else None,
                 "executor_checkpoint_sha256": freeze["checkpoint_sha256"],
                 "parts": parts,
                 "native_task_rows_accessed": False,
                 "native_task_goals_accessed": False,
                 "task_reward_used": False,
+                "hidden_goals_used": False,
                 "environment_reward_consumed": False,
                 "native_evaluation_panel_accessed": False,
                 "wall_clock_seconds_this_invocation": time.time() - started,
             }
-            atomic_json(directory / "manifest.json", report)
+            report = write_or_resume_manifest(directory / "manifest.json", report)
             reports[phase] = report
     finally:
         env.close()

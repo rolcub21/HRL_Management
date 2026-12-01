@@ -65,6 +65,15 @@ def audit(args: argparse.Namespace) -> dict:
         path_key: str(require_hash(protocol, path_key, hash_key))
         for path_key, hash_key in protocol_hashes
     }
+    diagnostic = protocol.get("diagnostic_basis")
+    if diagnostic is not None:
+        for path_key, hash_key in (
+            ("protocol", "protocol_sha256"),
+            ("report", "report_sha256"),
+        ):
+            resolved[f"diagnostic_basis.{path_key}"] = str(
+                require_hash(diagnostic, path_key, hash_key)
+            )
     if resolve(protocol["executor_freeze"]) != args.executor_freeze.resolve():
         raise RuntimeError("preparation protocol points to another executor freeze")
 
@@ -168,6 +177,19 @@ def audit(args: argparse.Namespace) -> dict:
         "executor_gate_failure_is_declared": any(
             item.get("name") == "executor_inversion_gate_not_met"
             for item in protocol["declared_deviations"]
+        ),
+        "routing_alignment_revision_is_pinned_when_declared": (
+            diagnostic is None
+            or (
+                protocol.get("alignment_controller", {}).get("revision")
+                == (
+                    "provisional_bootstrap_R40_stochastic_first_arrival_"
+                    "explicit_unsupported_zero"
+                )
+                and diagnostic.get(
+                    "confirmed_first_inversion_during_or_immediately_after_crossing"
+                ) == "13_of_14"
+            )
         ),
     }
     report = {

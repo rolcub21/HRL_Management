@@ -1,0 +1,144 @@
+{
+  "protocol_id": "tfsn_ogbench_antmaze_large_crossfit_bridge_router_r70",
+  "schema_version": 1,
+  "status": "frozen_after_R69_before_any_R70_training_table_or_rollout",
+  "claim_level": "post_sealed_development_deployable_within_preparation_crossfit",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "base_router_revision": "tfsn_ogbench_antmaze_large_target_candidate_router_r55",
+  "base_preparation_revision": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "method_revision": "tfsn_ogbench_antmaze_large_crossfit_bridge_router_r70",
+  "diagnostic_question": "Can within-preparation cross-fitting recover at least two thirds of R69's nine paired hard-panel gains without cross-seed evidence or additional collection?",
+  "crossfit": {
+    "folds": 3,
+    "fold_unit": "whole_collection_task_group_within_each_of_bootstrap_acquisition_and_return",
+    "fold_assignment": "independent_frozen_permutation_within_phase_then_round_robin_modulo_three",
+    "fold_seed": 70070000,
+    "members": "member_m_is_fit_without_outer_fold_m_and_corrected_only_by_realized_endpoints_in_outer_fold_m",
+    "inner_validation": "ten_percent_of_remaining_whole_task_groups_per_phase_selected_with_member-specific_frozen_seed_and_disjoint_from_outer_correction_fold",
+    "inner_validation_seed_base": 70071000,
+    "spatial_training_seed_base": 70072000,
+    "posture_training_seed_base": 70073000,
+    "combination": "minimum_across_the_three_cross-fitted_member_bridge_values_preserving_the_frozen_pessimistic_ensemble_semantics",
+    "commands": 36000,
+    "additional_collection_commands": 0,
+    "each_command_is_correction_evidence_for_exactly_one_member": true,
+    "each_command_is_excluded_from_the_model_it_corrects": true,
+    "each_command_is_model_fit_or_inner_validation_data_for_the_other_two_members": true
+  },
+  "shared_representation": {
+    "roadmap_nodes_recorded_edges_bridge_candidate_commands_and_landing_sigma": "frozen_full_seed0_R47_preparation",
+    "reason": "cross-fitting targets conditional bridge consequence values;the reward-free support representation and executor landing unit remain the declared R47 preparation",
+    "recorded_edges": "unchanged_R55_R54_empirical_reliability_mixture",
+    "current_state_target_candidate": "unchanged_R55_R54_full-data consequence prediction plus within-episode endpoint correction",
+    "bridge_actions_only": "cross-fitted member predictions plus that member's excluded-fold endpoint posterior"
+  },
+  "bridge_endpoint_posterior": {
+    "kernel": "exp(-0.5*(squared_XY_source_distance_plus_squared_XY_command_distance)/landing_sigma_squared)",
+    "model_prior_weight": 1.0,
+    "support_cutoff": null,
+    "top_k_cutoff": null,
+    "endpoint_value": "zero_if_dead_or_unaliased_otherwise_first_arrival_contact_plus_no_contact_times_previous_layer_value_at_aliased_endpoint",
+    "member_value": "model_member_Q_plus_kernel_weighted_excluded_fold_endpoint_values_divided_by_one_plus_kernel_support",
+    "pessimistic_bridge_value": "minimum_of_the_three_cross-fitted_member_values",
+    "values_recomputed_for_each_noisy_goal": true,
+    "horizon_commands": 10
+  },
+  "hard_panel_gate": {
+    "panel": "frozen_R44_forty_self_drawn_hard_topological_tasks",
+    "tasks": 40,
+    "episodes_per_task": 4,
+    "paired_episodes": 160,
+    "paired_baseline": "unchanged_R55_replay_on_identical_reset_seed_start_and_noisy_goal",
+    "primary_gate": "crossfit_only_minus_R55_only_is_at_least_6_of_160_episodes",
+    "rationale": "six_is_two_thirds_of_R69s_previously_observed_nine_episode_oracle_gain",
+    "flip_outcome": "reported_but_not_an_acceptance_gate_because_R69_showed_bridge_correction_was_a_routing_not_flip_lever",
+    "if_pass": "freeze_R70_then_build_the_same_crossfit_artifacts_inside_preparation_seeds_1_and_2_before_one_R70_native_multiseed_evaluation",
+    "if_fail": "close_crossfit_branch_and_keep_R47_R55_as_the_deployable_method"
+  },
+  "computational_settings": {
+    "epochs": 200,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "mixture_components": 5,
+    "ensemble_members": 3,
+    "case_batch": 16,
+    "node_batch": 16,
+    "layer_resumption": "atomically_checkpoint_each_complete_Bellman_layer",
+    "task_resumption": "atomically_checkpoint_each_complete_hard_panel_task"
+  },
+  "interpretation_limits": [
+    "R70 uses the already-consumed self-drawn hard panel for post-sealed method development and is not sealed evidence.",
+    "The full R47 roadmap and landing scale are shared across folds; only conditional consequence fitting and bridge outcome valuation are cross-fitted.",
+    "R69's 92.5 percent is an oracle upper bound using another preparation seed and is not a reportable TF-SN result.",
+    "HIQL has no outcomes on the self-drawn R44 panel, so R69 or R70 cannot be claimed to exceed HIQL on the same 160 episodes."
+  ],
+  "declared_deviations": [
+    {
+      "name": "post_sealed_development_panel",
+      "scope": "development_only",
+      "reason": "The native panel was opened before R70; R70 is gated only on the frozen self-drawn R44 panel before one revision-level native evaluation."
+    },
+    {
+      "name": "shared_unsupervised_support_representation",
+      "scope": "crossfit_boundary",
+      "reason": "The full R47 roadmap, candidate commands and landing unit are reused; outer folds isolate only endpoint-model fitting and bridge-value correction."
+    }
+  ],
+  "oracle_inputs": [],
+  "pinned_inputs": {
+    "R47_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/PREPARATION_ROUTING_ALIGNED_PROTOCOL_R47.json",
+      "sha256": "c2f2479f09733d8d56f4eccd8bc2417ae43a379f88ee85b3583f837f28f43e16"
+    },
+    "R47_seed0_final_audit": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/audit/final_specification.json",
+      "sha256": "a987df0dd2f952b8d9aa7b4ef9342fc99814b2c91fcdc2e5998262871b0a707b"
+    },
+    "R55_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/TARGET_CANDIDATE_ROUTER_PROTOCOL_R55.json",
+      "sha256": "09dbc87a00e8cc00410f76f99a6db912275e479eea13ae2acb2d16b3b9d7eff3"
+    },
+    "R55_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/target_candidate_router_r55/summary.json",
+      "sha256": "86a5c94289351b2d36f1296e2569cf46721f8eeae32300a11702834813b8489a"
+    },
+    "R44_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/HARD_TOPOLOGICAL_ROUTING_PROTOCOL_R44.json",
+      "sha256": "1b36c516bc2beb237b7bebe7c80fdec197d9ef9c9bd73b35a9311bce340e915d"
+    },
+    "R44_panel": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hard_topological_routing_r44/panel.json",
+      "sha256": "07d94d287914180819cb269c8c250c84ad507c8b8c75052a159b4211f2719351"
+    },
+    "R69_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/R68_CORRECTED_ROUTER_UPPER_BOUND_PROTOCOL_R69.json",
+      "sha256": "279f84bc273cb5bc89a2ea0939f3387735044d5984dd7410bd92cdc6b50187a2"
+    },
+    "R69_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r68_corrected_router_upper_bound_r69/summary.json",
+      "sha256": "ecaf7b2b402235941cac15de5cc881c0ffebf95220331322fc9ddc3b12ba2dfb"
+    }
+  },
+  "outputs": {
+    "root": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/crossfit_bridge_router_r70",
+    "preflight": "preflight.json",
+    "fold_manifest": "fold_manifest.npz",
+    "fold_report": "fold_manifest.json",
+    "models": "models",
+    "model_manifest": "model_manifest.json",
+    "transitions": "transitions",
+    "transition_manifest": "transition_manifest.json",
+    "tables": "tables",
+    "table_manifest": "table_manifest.json",
+    "rollouts": "rollouts",
+    "summary": "summary.json"
+  },
+  "collection_performed": false,
+  "additional_collection_commands": 0,
+  "native_task_rows_loaded": false,
+  "native_task_coordinates_loaded": false,
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used": false,
+  "task_gradient_updates": 0
+}

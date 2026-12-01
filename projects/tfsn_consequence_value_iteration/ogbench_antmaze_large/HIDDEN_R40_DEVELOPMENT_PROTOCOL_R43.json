@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_r40_hidden_goal_regression_r43",
+  "status": "frozen_before_R40_hidden_goal_regression_execution",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision": "tfsn_ogbench_antmaze_large_r40_hidden_goal_regression_r43",
+  "base_method_revision": "tfsn_ogbench_antmaze_large_explicit_unsupported_landing_r40",
+  "latent_method_reference": "projects/tfsn_consequence_value_iteration/R30_LATENT_RESOLUTION_METHOD_SPECIFICATION.md",
+  "latent_method_reference_sha256": "bf089d0400d87640f07acd5a3f367108e066e72c7f827458934eae6b25ae87e0",
+  "claim_level": "post_sealed_short_hidden_goal_development_regression",
+  "declared_deviations": [
+    {
+      "name": "native_panel_already_accessed",
+      "scope": "evidence_status",
+      "reason": "This is post-sealed development. The run reuses only the already-consumed self-drawn R30 development goals and loads neither native task rows nor the sealed hidden-goal panel."
+    },
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The unchanged official CRL executor has 18 percent inverted ten-command chains versus the predeclared 5 percent screen."
+    },
+    {
+      "name": "component_mean_quadrature",
+      "scope": "consequence_integration",
+      "reason": "R40 uses weighted mixture-component-mean quadrature rather than within-component Gaussian integration."
+    }
+  ],
+  "oracle_inputs": [],
+  "preparation_seed": 0,
+  "pinned_inputs": {
+    "R40_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_PROTOCOL_R40.json",
+      "sha256": "a14b57490426dd74ec3cb566438ef4f45d637801bbca0db76baaa08bfe554c72"
+    },
+    "R40_transition_adoption": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/stochastic_landing_router_r40/transition_adoption.json",
+      "sha256": "5fed9c9af2aa5c5fa7a938263bd3312f23a5672f495e257364f91218d441c119"
+    },
+    "R30_development_panel": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hidden_goal_development_r30/panel.json",
+      "sha256": "a31ccf41d2e47be3462801d308849753ad8e8bcde021dd49c3b36a7947ffc301"
+    },
+    "latent_scales": {
+      "path": "projects/tfsn_consequence_value_iteration/results/latent_resolution_r30/scales.json",
+      "sha256": "5d7b4d84ea176b1ee11226caf6fbe43209e3dd64eb74f6f9e1aa044247470959"
+    }
+  },
+  "panel": {
+    "tasks": 5,
+    "episodes_per_task": 5,
+    "source": "already_consumed_self_drawn_R30_development_panel",
+    "selection_rule": "reuse_the_five_R30_self_drawn_validation_start_goal_pairs_without_loading_native_or_sealed_hidden_tasks",
+    "native_ogbench_task_rows_loaded": false,
+    "sealed_hidden_goal_panel_loaded": false
+  },
+  "execution": {
+    "primitive_steps_per_episode": 1000,
+    "fixed_command_duration": 100,
+    "commands_per_episode": 10,
+    "commands_per_episode_derivation": "1000 / 100",
+    "evaluation_seed": 43010000,
+    "success_radius_m_evaluator_only": 0.5,
+    "success_radius_read_by_planner": false,
+    "task_reward_used": false,
+    "environment_reward_consumed": false,
+    "task_gradient_updates": 0,
+    "online_endpoint_correction_scope": "reset_per_task_and_persist_across_hidden_goal_episodes_within_that_task",
+    "hub_route_correction_scope": "reset_per_task_and_persist_across_hidden_goal_episodes_within_that_task"
+  },
+  "method_semantics": {
+    "supplied_goal_and_return_backup": "R40_probability_of_first_arrival_under_full_landing_distribution",
+    "hub_reachability_backup": "R40_probability_of_first_arrival_under_full_landing_distribution",
+    "inverted_and_unsupported_landing_value": 0.0,
+    "online_command_correction": "R40_realized_endpoint_point_mass",
+    "hub_route_correction": "R74_reach_covariance_generalized_route_outcome_posterior",
+    "hub_selection": "exact_global_argmax_by_coverage_upper_bound_branch_and_bound",
+    "hub_shortlist": null,
+    "hub_score_cutoff": null
+  },
+  "reporting": {
+    "acquisition": "first_contact_episode_and_acquisition_at_1_and_5",
+    "coverage": "new_1m_cells_and_zero_new_cell_fraction_for_each_episode",
+    "posterior_health": "feasible_candidate_count_and_marginal_evidence_after_every_negative_update_with_no_fallback_if_exhausted",
+    "miss_diagnostic": "minimum_evaluator_only_distance_to_hidden_goal_for_each_episode",
+    "return": "pooled_success_after_first_contact_and_mean_end_to_end_success",
+    "hub_routing": "stochastic_base_reach_route_corrected_reach_candidates_evaluated_and_solver_time"
+  },
+  "performance_gate": null,
+  "performance_gate_reason": "Short regression reports whether R40 broke hidden-goal acquisition, posterior health, coverage, or return without a post-hoc numeric threshold.",
+  "native_evaluation_panel_accessed": false,
+  "native_evaluation_panel_accessed_by_r43": false,
+  "sealed_hidden_goal_panel_accessed_by_r43": false,
+  "confirmation_panel_accessed": false
+}

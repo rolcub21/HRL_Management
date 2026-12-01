@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_posture_density_flip_readout_r53",
+  "claim_level": "posthoc_offline_readout_diagnostic_only",
+  "diagnostic_question": "Does integrating the frozen posture-mixture density over the inverted quaternion region improve calibration and discrimination on the exact R52 command population?",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_explicit_unsupported_landing_r40",
+  "preparation_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "parent_diagnostic_revision": "tfsn_ogbench_antmaze_large_r47_flip_discrimination_r52",
+  "readout_revision": "tfsn_ogbench_antmaze_large_posture_density_flip_readout_r53",
+  "prediction_population": "the_exact_1559_non_censored_selected_commands_recovered_and_frozen_by_R52",
+  "primary_population": "commands_whose_physical_start_state_is_upright",
+  "readout": "sum_over_spatial_and_conditional_posture_mixture_weights_of_each_diagonal_Gaussian_probability_mass_in_the_inverted_quaternion_region",
+  "inverted_region": "normalized_torso_up_dot_world_up_is_at_most_zero_equivalently_qx_squared_plus_qy_squared_is_at_least_qw_squared_plus_qz_squared",
+  "spatial_integration": "frozen_spatial_component_mean_quadrature_matching_R40",
+  "posture_integration": {
+    "method": "deterministic_unscrambled_Sobol_standard_normal_quasi_Monte_Carlo",
+    "dimensions": 4,
+    "points": 4096,
+    "endpoint_clipping": "clip_each_uniform_coordinate_to_half_a_point_mass_inside_zero_and_one_before_inverse_normal_CDF",
+    "common_points": "the_same_standard_normal_points_for_every_component_member_and_command",
+    "batch_components": 512
+  },
+  "comparison": {
+    "calibration": "absolute_observed_minus_predicted_rate_on_the_R52_upright_start_population",
+    "discrimination": "the_same_standard_rank_AUC_used_by_R52",
+    "both_improve": "adopt_probability_mass_readout_for_router_development",
+    "calibration_only_improves": "the_frozen_posture_model_lacks_risk_ranking_and_a_direct_discrete_flip_outcome_is_next",
+    "AUC_remains_near_R52": "do_not_claim_that_readout_alone_repairs_risk_discrimination"
+  },
+  "pinned_inputs": {
+    "R52_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/NATIVE_R47_FLIP_DISCRIMINATION_PROTOCOL_R52.json",
+      "sha256": "209fc1d6080dfd4038187a28d0204887d2f3173fab26c07397a4b27d91297446"
+    },
+    "R52_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_flip_discrimination_r52/report.json",
+      "sha256": "40b14d691410eff7f031dc7d138643cf4f366be22dfc43f59999258992488a60"
+    },
+    "R52_commands": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_flip_discrimination_r52/commands.npz",
+      "sha256": "069c397923729a844f87ebd104bc1e732ddfebf3e762b4458583eb19a4917595"
+    },
+    "R47_consequence": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/consequence/consequence.pt",
+      "sha256": "954cf4f3df8056d64d0dda625fe4faf5aefa4d241ae2982f92411ae7daa57f21"
+    }
+  },
+  "native_task_rows_already_opened": true,
+  "sealed_hidden_goal_panel_loaded": false,
+  "model_parameters_changed": false,
+  "router_changed": false,
+  "training_performed": false,
+  "task_reward_used": false,
+  "task_gradient_updates": 0,
+  "oracle_inputs": []
+}

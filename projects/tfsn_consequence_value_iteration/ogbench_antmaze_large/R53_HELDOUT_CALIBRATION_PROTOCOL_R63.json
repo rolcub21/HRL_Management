@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_r53_heldout_calibration_r63",
+  "status": "frozen_after_R62_failed_external_discrimination_gate_and_before_any_R63_heldout_prediction",
+  "claim_level": "posthoc_offline_R53_calibration_source_diagnostic_only",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_target_candidate_router_r55",
+  "risk_readout_under_diagnosis": "tfsn_ogbench_antmaze_large_posture_density_flip_readout_r53",
+  "preparation_revision": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "learned_head_branch_status": "closed_after_R61_and_R62_both_failed_to_improve_R53_rank_AUC_on_the_external_planner_command_population",
+  "single_question": "does_unchanged_R53_underestimate_endpoint_inversion_on_R47_consequence_validation_groups_or_only_after_planner_selection",
+  "population": {
+    "source": "the_exact_group_disjoint_validation_commands_saved_in_the_R47_final_consequence_checkpoint",
+    "phases": [
+      "bootstrap",
+      "acquisition",
+      "return"
+    ],
+    "expected_commands_before_upright_start_filter": 3600,
+    "primary_filter": "start_quaternion_is_not_in_the_same_inverted_region_used_by_R53",
+    "label": "endpoint_quaternion_is_in_the_same_inverted_region_used_by_R53",
+    "group_unit": "R47_collection_task_within_phase",
+    "native_task_commands_loaded": false,
+    "task_reward_used": false
+  },
+  "R53_readout": {
+    "model": "the_frozen_R47_factorized_consequence_ensemble",
+    "method": "integrate_each_posture_mixture_density_over_the_inverted_quaternion_region",
+    "integration": "identical_to_R53",
+    "ensemble_aggregation": "arithmetic_mean_of_three_members",
+    "parameters_changed": false
+  },
+  "uncertainty": {
+    "method": "nonparametric_bootstrap_of_complete_heldout_R47_task_groups",
+    "replicates": 10000,
+    "seed": 63000,
+    "interval": "equal_tailed_95_percent_interval",
+    "ratio": "observed_endpoint_inversions_divided_by_predicted_expected_endpoint_inversions"
+  },
+  "predeclared_branch": {
+    "planner_selected_reference_ratio": "R53_upright_start_observed_inversion_rate_divided_by_R53_upright_start_predicted_inversion_rate",
+    "global_miscalibration": "the_preparation_ratio_95_percent_interval_has_lower_bound_strictly_above_1",
+    "same_scale_support": "the_planner_selected_reference_ratio_lies_inside_the_preparation_ratio_95_percent_interval",
+    "selection_specific": "the_preparation_interval_contains_1_and_the_planner_selected_reference_ratio_is_strictly_above_its_upper_bound",
+    "inconclusive": "neither_global_miscalibration_nor_selection_specific_is_supported",
+    "next_if_global": "fit_a_rank_preserving_probability_calibration_on_the_R47_validation_groups_then_rescore_the_nine_R59_root_decisions_offline",
+    "next_if_selection_specific": "use_split_ensemble_cross_fitting_so_one_member_partition_selects_and_the_disjoint_partition_supplies_dead_risk_then_rescore_the_nine_R59_root_decisions_offline",
+    "next_if_inconclusive": "do_not_change_the_router_or_choose_between_calibration_and_split_ensemble"
+  },
+  "pinned_inputs": {
+    "R47_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/PREPARATION_ROUTING_ALIGNED_PROTOCOL_R47.json",
+      "sha256": "c2f2479f09733d8d56f4eccd8bc2417ae43a379f88ee85b3583f837f28f43e16"
+    },
+    "R47_bootstrap_manifest": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/collection/bootstrap/manifest.json",
+      "sha256": "af384065eb396ce86d4d6df1617e6f921fb78197f0b0074402714a90102bde3a"
+    },
+    "R47_acquisition_manifest": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/collection/alignment/acquisition/manifest.json",
+      "sha256": "d20bc6182d43ca9cd0eb187018d249e843a82f3fec9bb273099298c3f8ae52f0"
+    },
+    "R47_return_manifest": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/collection/alignment/return/manifest.json",
+      "sha256": "29a31ee49ffc92e4c3fa1b107d54953be2fbc3171d15691d6cde046b683cf1d8"
+    },
+    "R47_final_specification": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/audit/final_specification.json",
+      "sha256": "a987df0dd2f952b8d9aa7b4ef9342fc99814b2c91fcdc2e5998262871b0a707b"
+    },
+    "R47_consequence": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/consequence/consequence.pt",
+      "sha256": "954cf4f3df8056d64d0dda625fe4faf5aefa4d241ae2982f92411ae7daa57f21"
+    },
+    "R47_consequence_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/consequence/summary.json",
+      "sha256": "e068ce322822e292b578f647776ef3f460fc50ff29c8a9cf49b7e4b69727d744"
+    },
+    "R53_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/POSTURE_DENSITY_FLIP_READOUT_PROTOCOL_R53.json",
+      "sha256": "cdbef7f1783df6d2a14dc9d71557f6a897cf6a62ce03725646a9efca46ba368c"
+    },
+    "R53_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/posture_density_flip_readout_r53/report.json",
+      "sha256": "1c9e96e97fb153e039efbd403ccb8d4c36371ef05c9bf5325a5bf630c167a10a"
+    },
+    "R62_failed_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/incident_dead_outcome_head_r62/report.json",
+      "sha256": "54ffe68709a5a409ebc96f4258f5856b446ba4c83c879b39c0dda9f7917684e7"
+    }
+  },
+  "native_task_rows_already_opened_in_parent_R53": true,
+  "native_task_rows_loaded_in_R63": false,
+  "sealed_hidden_goal_panel_loaded": false,
+  "model_parameters_changed": false,
+  "router_changed": false,
+  "training_performed": false,
+  "rollouts_performed": false,
+  "task_reward_used": false,
+  "task_gradient_updates": 0,
+  "oracle_inputs": []
+}

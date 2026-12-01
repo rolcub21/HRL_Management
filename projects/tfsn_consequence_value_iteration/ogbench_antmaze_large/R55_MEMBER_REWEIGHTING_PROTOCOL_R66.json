@@ -1,0 +1,106 @@
+{
+  "protocol_id": "tfsn_ogbench_antmaze_large_r55_member_reweighting_r66",
+  "schema_version": 1,
+  "status": "frozen_after_R64_and_before_any_R66_reweighted_root_score_was_computed",
+  "claim_level": "posthoc_failure_conditioned_saved-command-replay_diagnostic_only",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_target_candidate_router_r55",
+  "parent_diagnostic": "tfsn_ogbench_antmaze_large_r55_continuation_source_r59",
+  "diagnostic_question": "Does endpoint evidence observed strictly before an R59 root identify consequence-ensemble members whose recursively aggregated values restore the exact target over the selected waypoint?",
+  "population": {
+    "all_roots": 9,
+    "primary_continuation_dominant_roots": 8,
+    "primary_roots_with_at_least_one_prior_landing": 5,
+    "primary_command_zero_negative_controls": 3,
+    "non_continuation_dominant_negative_control": 1,
+    "outcome_conditioned": true
+  },
+  "member_evidence": {
+    "prior": "equal_one_third_weight_per_frozen_consequence_ensemble_member_at_each_physical_reset",
+    "observation": "the_full_29D_endpoint_of_each_completed_command_strictly_before_the_current_decision",
+    "likelihood": "the_frozen_factorized_joint_density_p_member(endpoint_xy_minus_command_given_start_and_command)_times_p_member(endpoint_posture_given_start_command_and_realized_endpoint_xy)",
+    "current_command_outcome_used": false,
+    "future_outcomes_used": false,
+    "task_reward_used": false,
+    "native_or_hidden_goal_rows_used": false
+  },
+  "aggregation_counterfactuals": {
+    "uniform_mean_control": "replace_the_deployed_member_minimum_by_an_equal_weight_member_expectation_at_every_graph_backup_and_at_the_current_root_without_using_landing_evidence",
+    "correlation_tempered_primary": "for_n_prior_landings_set_log_weight_m_to_log_one_third_plus_the_mean_of_the_n_joint_log_likelihoods_then_normalize;the_entire_correlated_within_episode_history_has_total_likelihood_power_one",
+    "exact_bayes_sensitivity": "set_log_weight_m_to_log_one_third_plus_the_sum_of_all_prior_joint_log_likelihoods_then_normalize",
+    "recursive_use": "the_same_root-specific_member_weights_aggregate_every_model_bridge_and_recorded-model branch_at_every_remaining-command_layer_and_the_current_candidate_outcomes",
+    "recorded_empirical_branch": "unchanged_because_it_has_no_ensemble_member",
+    "online_endpoint_correction": "retain_the_deployed_R55_local_endpoint_posterior_then_aggregate_its_per-member_Q_with_the_declared_member_weights",
+    "action_set": "unchanged_R55_action_set",
+    "execution": false
+  },
+  "causal_comparisons": {
+    "primary": "correlation_tempered_selected-minus-target_gap_versus_uniform-mean_gap_on_the_five_evidence-eligible_primary_roots",
+    "command_zero_control": "correlation-tempered_and_exact-Bayes_weights_and_scores_must_equal_the_uniform-mean_control_when_no_prior_landing_exists",
+    "deployed_reference": "the_original_R59_pessimistic-minimum_selected-minus-target_gap_is_reported_but_is_not_the_evidence_causal_control"
+  },
+  "predeclared_reading": {
+    "strong_support": "correlation_tempering_reduces_the_selected-minus-target_gap_and_induces_a_target_pairwise_reversal_relative_to_a_positive_uniform-mean_gap_on_at_least_4_of_5_evidence-eligible_primary_roots",
+    "partial_support": "correlation_tempering_reduces_the_gap_on_at_least_4_of_5_but_induces_fewer_than_4_evidence-caused_reversals",
+    "aggregation_not_evidence": "uniform_mean_already_reverses_most_roots_and_reweighting_adds_fewer_than_4_gap_reductions",
+    "not_supported": "correlation_tempering_reduces_the_gap_on_fewer_than_4_of_5_evidence-eligible_primary_roots"
+  },
+  "acceptance_gate": null,
+  "interpretation_limits": [
+    "The nine roots were selected after R55 failures and cannot estimate performance.",
+    "A deep ensemble is not a literal posterior sample, so likelihood reweighting is a diagnostic aggregation counterfactual until a fresh development gate passes.",
+    "The same prior endpoints also enter R55's local similarity correction; retaining that correction can count one landing at both a local and a global level.",
+    "The exact-Bayes branch is a sensitivity analysis because within-episode landings are correlated.",
+    "Three primary roots occur before any landing and cannot legitimately benefit from within-episode evidence."
+  ],
+  "declared_deviations": [
+    {
+      "name": "posthoc_failure_conditioned_population",
+      "scope": "diagnostic_only",
+      "reason": "The roots are the same nine first-flip decisions frozen by R59."
+    },
+    {
+      "name": "saved_command_state_recovery_replay",
+      "scope": "diagnostic_only",
+      "reason": "The frozen R59 commands are replayed without branching only to recover full endpoint likelihoods available before each root."
+    },
+    {
+      "name": "ensemble_aggregation_counterfactual",
+      "scope": "diagnostic_only",
+      "reason": "Both the uniform-mean control and evidence-weighted branches replace R55's deployed member minimum; no counterfactual command is executed."
+    }
+  ],
+  "pinned_inputs": {
+    "R59_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/R55_CONTINUATION_SOURCE_PROTOCOL_R59.json",
+      "sha256": "610ca2a97a4b6368bc1444c7d73f764b429ec4ca1183a5987e9c603700102d19"
+    },
+    "R59_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_continuation_source_r59/report.json",
+      "sha256": "7fe021c958459ef03a1d7aa75881964303f8c99621dde83605dfa34d93033489"
+    },
+    "R59_artifact": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_continuation_source_r59/continuation_sources.npz",
+      "sha256": "e8f40f4e62b25a50814f9270570585423c80ff790221086770bf3d91449f1434"
+    }
+  },
+  "outputs": {
+    "root": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r55_member_reweighting_r66",
+    "preflight": "preflight.json",
+    "artifact": "member_reweighting.npz",
+    "report": "report.json"
+  },
+  "model_parameters_changed": false,
+  "planner_choices_changed": false,
+  "training_performed": false,
+  "branching_rollouts_performed": false,
+  "native_task_rows_loaded": false,
+  "native_task_coordinates_loaded": false,
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used": false,
+  "task_gradient_updates": 0,
+  "oracle_inputs": [
+    "maze_geometry_used_only_by_the_preexisting_frozen_R44_development_panel_and_saved_geodesic_annotations"
+  ]
+}

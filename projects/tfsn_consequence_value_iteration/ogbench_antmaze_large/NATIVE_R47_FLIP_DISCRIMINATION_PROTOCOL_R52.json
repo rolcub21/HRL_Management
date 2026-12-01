@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_r47_flip_discrimination_r52",
+  "claim_level": "posthoc_unconditioned_selected_command_diagnostic_only",
+  "diagnostic_questions": [
+    "Are predicted endpoint-inversion probabilities calibrated over every non-censored command selected in the complete R49 seed-0 native run?",
+    "Do predicted endpoint-inversion probabilities discriminate commands that newly invert from commands that remain upright?"
+  ],
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_explicit_unsupported_landing_r40",
+  "preparation_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "evaluation_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_native_r47_multiseed_r49",
+  "preparation_seed": 0,
+  "population": "all_1559_non_censored_selected_commands_from_all_250_R49_seed0_native_episodes_not_an_outcome_conditioned_subset",
+  "primary_population": "commands_whose_physical_start_state_is_upright_so_the_positive_label_is_a_new_endpoint_inversion",
+  "secondary_population": "all_non_censored_commands_with_endpoint_inversion_as_the_label_including_commands_that_start_inverted",
+  "prediction": "arithmetic_mean_of_the_frozen_three_member_consequence_ensemble_endpoint_dead_mass_matching_the_existing_R39_selected_command_calibration_diagnostic",
+  "observed_label": "endpoint_quaternion_uprightness_is_at_most_zero",
+  "calibration_bins": "ten_stable_equal_count_bins_sorted_by_predicted_risk_declared_before_command_level_scores_are_recovered",
+  "discrimination": "standard_rank_AUC_with_half_credit_for_tied_scores_and_no_posthoc_threshold",
+  "member_zero_diagnostic": "report_each_member_and_any_member_at_or_below_float32_machine_epsilon_without_changing_predictions",
+  "recovery_procedure": "replay_the_already_saved_R49_commands_from_their_pinned_reset_seeds_only_to_recover_full_29D_start_and_endpoint_states;do_not_replan_or_change_commands",
+  "replay_acceptance": "every_command_endpoint_contact_flag_and_primitive_step_count_must_match_the_saved_R49_row;the_success_censored_last_command_is_replayed_for_verification_but_excluded_from_scoring",
+  "interpretation": {
+    "near_chance_AUC": "orientation_model_lacks_useful_discrimination_on_planner_selected_commands",
+    "useful_AUC_with_systematic_calibration_gap": "orientation_model_ranks_risk_but_needs_calibration",
+    "all_command_AUC_without_upright_start_AUC": "apparent_discrimination_comes_from_recognizing_already_inverted_states_not_predicting_first_flips",
+    "no_method_or_performance_revision": true
+  },
+  "pinned_inputs": {
+    "R49_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/NATIVE_R47_MULTISEED_PROTOCOL_R49.json",
+      "sha256": "924ab5ed764b9a5bb6cbc57731334b879c306d5d05f404faf9c76294f2b1aae7"
+    },
+    "executor_freeze": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json",
+      "sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9"
+    },
+    "R47_seed0_final_audit": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/audit/final_specification.json",
+      "sha256": "a987df0dd2f952b8d9aa7b4ef9342fc99814b2c91fcdc2e5998262871b0a707b"
+    },
+    "R47_seed0_transitions": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/stochastic_r40_r47/metadata.json",
+      "sha256": "254016d1c519bce9d9df91e5467522dc1b77ff6f593e67896048463d96a828cb"
+    },
+    "R49_seed0_task_1": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_multiseed_r49/seed0/task_001.json",
+      "sha256": "90ab676a32be0961db008cb2f94cedb3d36ca49216c328011415a58bebd80a31"
+    },
+    "R49_seed0_task_2": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_multiseed_r49/seed0/task_002.json",
+      "sha256": "d17427221f172a2731e9f59e7cce01da5d64632bcb02bbb85f25b87f37e4283f"
+    },
+    "R49_seed0_task_3": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_multiseed_r49/seed0/task_003.json",
+      "sha256": "ea7657fb685c2c9e6ff250b1536b9226702fe6dba8d7ad791731f6e237d1b285"
+    },
+    "R49_seed0_task_4": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_multiseed_r49/seed0/task_004.json",
+      "sha256": "a795ac383a1543e81bd1f8fef39926ed77921bc5c81d6b27a5de050791c363ed"
+    },
+    "R49_seed0_task_5": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_multiseed_r49/seed0/task_005.json",
+      "sha256": "b2da69827d4a6cc911621deed6f19ea759c0aba9595d0ff271afb46d8a2f461f"
+    }
+  },
+  "native_task_rows_already_opened": true,
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used": false,
+  "task_gradient_updates": 0,
+  "oracle_inputs": []
+}

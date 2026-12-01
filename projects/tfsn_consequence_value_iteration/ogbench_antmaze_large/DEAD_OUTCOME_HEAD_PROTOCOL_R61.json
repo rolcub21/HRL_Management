@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_dead_outcome_head_r61",
+  "status": "frozen_before_training_or_reading_any_R61_predictions",
+  "claim_level": "posthoc_offline_dead_outcome_head_development_gate_only",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_target_candidate_router_r55",
+  "preparation_revision": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "diagnostic_basis": [
+    "R52_selected_command_flip_risk_is_underestimated_and_has_weak_discrimination",
+    "R53_integrated_posture_readout_improves_but_does_not_close_the_gap",
+    "R60_independent_bridge_evidence_has_9p9_percent_dead_mass_against_3p8_percent_predicted"
+  ],
+  "single_change": "train_a_discrete_dead_outcome_head_from_reward_free_R47_chains_without_changing_the_consequence_model_or_router",
+  "dead_outcome": {
+    "meaning": "the_current_command_lands_in_a_state_from_which_the_frozen_executor_makes_no_resolvable_task_space_progress_on_the_next_command",
+    "label": "euclidean_XY_displacement_during_the_next_command_is_at_most_rho_min",
+    "rho_min_source": "R47_final_specification_half_the_median_primitive_step_displacement",
+    "rho_min_m": 0.06959979127616428,
+    "last_command": "censored_because_no_following_command_observes_recoverability",
+    "chain_boundary": "censored",
+    "orientation_or_torso_rule_used": false,
+    "task_reward_used": false
+  },
+  "inputs": "the_same_34D_reward_free_state_command_features_as_the_factorized_consequence_model:29D_native_state,2D_absolute_command,2D_command_minus_XY,and_L1_command_distance",
+  "training_population": {
+    "source": "all_three_R47_seed0_collection_phases",
+    "phases": ["bootstrap", "acquisition", "return"],
+    "planner_selected_commands_included": true,
+    "native_task_rows_used_for_training": false,
+    "split": "within_each_phase_shuffle_whole_collection_task_groups_then_assign_first_10_percent_to_test_next_10_percent_to_validation_and_the_rest_to_training",
+    "split_seed": 61000
+  },
+  "model": {
+    "objective": "unweighted_Bernoulli_negative_log_likelihood",
+    "ensemble_members": 3,
+    "hidden_layers": 3,
+    "hidden_dimension": 256,
+    "activation": "ReLU",
+    "epochs": 200,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "checkpoint_selection": "lowest_validation_Bernoulli_NLL_per_member",
+    "prediction": "arithmetic_mean_of_three_member_probabilities_for_the_offline_gate",
+    "class_weighting": false,
+    "posthoc_probability_calibration": false
+  },
+  "offline_gate": {
+    "internal_test": "report_Brier_NLL_calibration_error_and_rank_AUC_on_the_untouched_R47_group_test_split",
+    "external_population": "R52_commands_with_an_observed_next_command_and_an_upright_current_start",
+    "external_label": "the_same_next_command_XY_displacement_at_most_rho_min_label",
+    "baseline": "R53_integrated_posture_dead_mass_on_the_identical_external_rows",
+    "adopt_if": "the_learned_head_has_strictly_lower_absolute_calibration_error_and_strictly_higher_rank_AUC_than_R53_on_the_external_population",
+    "failed_gate": "do_not_integrate_the_head_into_the_router",
+    "passed_gate": "permit_a_separate_router_revision_that_replaces_only_dead_mass_readout_then_run_the_frozen_hard_panel"
+  },
+  "pinned_inputs": {
+    "R47_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/PREPARATION_ROUTING_ALIGNED_PROTOCOL_R47.json",
+      "sha256": "c2f2479f09733d8d56f4eccd8bc2417ae43a379f88ee85b3583f837f28f43e16"
+    },
+    "R47_bootstrap_manifest": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/collection/bootstrap/manifest.json",
+      "sha256": "af384065eb396ce86d4d6df1617e6f921fb78197f0b0074402714a90102bde3a"
+    },
+    "R47_acquisition_manifest": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/collection/alignment/acquisition/manifest.json",
+      "sha256": "d20bc6182d43ca9cd0eb187018d249e843a82f3fec9bb273099298c3f8ae52f0"
+    },
+    "R47_return_manifest": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/collection/alignment/return/manifest.json",
+      "sha256": "29a31ee49ffc92e4c3fa1b107d54953be2fbc3171d15691d6cde046b683cf1d8"
+    },
+    "R47_final_specification": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/audit/final_specification.json",
+      "sha256": "a987df0dd2f952b8d9aa7b4ef9342fc99814b2c91fcdc2e5998262871b0a707b"
+    },
+    "R52_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_flip_discrimination_r52/report.json",
+      "sha256": "40b14d691410eff7f031dc7d138643cf4f366be22dfc43f59999258992488a60"
+    },
+    "R52_commands": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_flip_discrimination_r52/commands.npz",
+      "sha256": "069c397923729a844f87ebd104bc1e732ddfebf3e762b4458583eb19a4917595"
+    },
+    "R53_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/posture_density_flip_readout_r53/report.json",
+      "sha256": "1c9e96e97fb153e039efbd403ccb8d4c36371ef05c9bf5325a5bf630c167a10a"
+    },
+    "R53_predictions": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/posture_density_flip_readout_r53/readout.npz",
+      "sha256": "ec22af6c26ee34769fe3eda180b598e5f85105d5a06687c2bc57360ffd9c8bfc"
+    }
+  },
+  "native_task_rows_already_opened": true,
+  "sealed_hidden_goal_panel_loaded": false,
+  "model_parameters_changed_before_gate": false,
+  "router_changed": false,
+  "rollouts_performed": false,
+  "task_reward_used": false,
+  "task_gradient_updates": 0,
+  "oracle_inputs": []
+}

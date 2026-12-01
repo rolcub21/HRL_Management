@@ -53,6 +53,61 @@ def atomic_json(path: Path, value: dict) -> None:
     os.replace(temporary, path)
 
 
+def stable_manifest(value: dict) -> dict:
+    """Exclude invocation timing while comparing immutable collection facts."""
+    return {
+        key: item
+        for key, item in value.items()
+        if key != "wall_clock_seconds_this_invocation"
+    }
+
+
+CANONICAL_PHASE_MANIFEST_KEYS = frozenset({
+    "schema_version",
+    "method_revision",
+    "preparation_seed",
+    "phase",
+    "tasks",
+    "commands_per_task",
+    "commands",
+    "parts",
+    "executor_checkpoint_sha256",
+    "task_reward_used",
+    "hidden_goals_used",
+})
+
+
+def canonical_phase_manifest(value: dict) -> dict:
+    """Project a collection report onto the immutable runtime manifest core."""
+    return {key: value[key] for key in CANONICAL_PHASE_MANIFEST_KEYS}
+
+
+def write_or_resume_manifest(path: Path, report: dict) -> dict:
+    """Never rewrite a completed collection manifest on a resume.
+
+    ``prepare_stage.ensure_phase_manifests`` historically replaces the rich
+    collector report with an exact compact runtime schema.  Accept that one
+    schema only when every immutable field (including every ordered part hash)
+    agrees; retain strict comparison for rich collector manifests.
+    """
+    if path.is_file():
+        existing = json.loads(path.read_text())
+        existing_stable = stable_manifest(existing)
+        report_stable = stable_manifest(report)
+        exact_match = existing_stable == report_stable
+        compact_runtime_match = (
+            frozenset(existing_stable) == CANONICAL_PHASE_MANIFEST_KEYS
+            and CANONICAL_PHASE_MANIFEST_KEYS.issubset(report_stable)
+            and canonical_phase_manifest(existing_stable)
+            == canonical_phase_manifest(report_stable)
+        )
+        if not exact_match and not compact_runtime_match:
+            raise RuntimeError(f"completed collection manifest changed: {path}")
+        return existing
+    atomic_json(path, report)
+    return report
+
+
 def atomic_npz(path: Path, **arrays: np.ndarray) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
@@ -249,11 +304,12 @@ def collect(args: argparse.Namespace) -> dict:
         "native_task_rows_accessed": False,
         "native_task_goals_accessed": False,
         "task_reward_used": False,
+        "hidden_goals_used": False,
         "environment_reward_consumed": False,
         "native_evaluation_panel_accessed": False,
         "wall_clock_seconds_this_invocation": time.time() - started,
     }
-    atomic_json(shard_dir / "manifest.json", report)
+    report = write_or_resume_manifest(shard_dir / "manifest.json", report)
     print(json.dumps(report, indent=2, sort_keys=True))
     return report
 

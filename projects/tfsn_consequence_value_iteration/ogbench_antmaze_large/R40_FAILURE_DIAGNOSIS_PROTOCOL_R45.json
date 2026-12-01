@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_r40_failure_diagnosis_r45",
+  "status": "posthoc_diagnosis_declared_after_R44_outcomes",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_explicit_unsupported_landing_r40",
+  "claim_level": "posthoc_component_failure_diagnosis_only",
+  "declared_deviations": [
+    {
+      "name": "posthoc_after_R44_outcomes",
+      "reason": "R45 localizes already-observed R40 failures and is not a prospective performance gate."
+    },
+    {
+      "name": "maze_geometry_used_for_diagnosis",
+      "reason": "Wall intersections, maze cells, and geodesic progress are diagnostic labels only and were not planner inputs."
+    }
+  ],
+  "oracle_inputs": [
+    "maze_geometry_for_posthoc_wall_intersection_and_cell_localization_only"
+  ],
+  "question": "where_and_by_which_observed_mechanisms_did_R40_fail_on_the_R44_hard_topological_panel",
+  "inputs": {
+    "R44_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hard_topological_routing_r44/summary.json",
+      "sha256": "e2621cc4a4882871c0ff23a46edee1b47f4faf6a58ffa0bc079a769ac1c4dcbe"
+    },
+    "R44_panel": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hard_topological_routing_r44/panel.json",
+      "sha256": "07d94d287914180819cb269c8c250c84ad507c8b8c75052a159b4211f2719351"
+    },
+    "preparation_consequence_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r23/final/consequence/summary.json",
+      "sha256": "617be7fd0dc95e98e0dbbe6bf58be3b95fe5d447d37c74b560a2b39d44ee1af6"
+    }
+  },
+  "derived_scales": {
+    "endpoint_alias_and_low_motion_scale": "landing_sigma_from_the_frozen_seed0_preparation",
+    "near_miss_scale": "landing_sigma_from_the_frozen_seed0_preparation",
+    "success_scale": "R44_evaluator_only_success_radius"
+  },
+  "episode_partitions": {
+    "inversion_affected": "observed_inversion_rate_in_R44_selected_command_calibration_is_positive",
+    "precision_near_miss_without_observed_inversion": "no_observed_inversion_and_minimum_goal_distance_is_at_most_landing_sigma",
+    "far_route_failure_without_observed_inversion": "no_observed_inversion_and_minimum_goal_distance_exceeds_landing_sigma"
+  },
+  "command_diagnostics": [
+    "selected_destination_arrival_at_landing_sigma",
+    "endpoint_displacement_at_landing_sigma",
+    "endpoint_revisit_at_landing_sigma",
+    "negative_and_nonpositive_geodesic_progress",
+    "forward_progress_despite_destination_miss",
+    "straight_command_segment_crosses_a_wall",
+    "straight_selected_destination_segment_crosses_a_wall",
+    "repeated_start_cell_to_command_cell_and_selected_destination_cell_families"
+  ],
+  "no_new_evaluation": true,
+  "no_method_change": true,
+  "native_task_rows_loaded": false,
+  "native_task_coordinates_loaded": false,
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used": false
+}

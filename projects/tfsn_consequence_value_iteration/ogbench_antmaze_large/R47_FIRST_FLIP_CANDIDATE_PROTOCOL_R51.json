@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_r47_first_flip_candidate_replay_r51",
+  "claim_level": "posthoc_deterministic_diagnostic_replay_only",
+  "diagnostic_question": "Immediately before the first inversion in each R49 seed-0 inversion-affected failure, did R40 have a clearly safer candidate with similar first-arrival value, and how often did direct CRL invert in its failures on the same frozen reset bank?",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_explicit_unsupported_landing_r40",
+  "preparation_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "evaluation_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_native_r47_multiseed_r49",
+  "preparation_seed": 0,
+  "selected_tfsn_episodes": "all_30_R50_seed0_failures_with_at_least_one_observed_inverted_selected_command_endpoint",
+  "selected_direct_episodes": "all_failed_R32_direct_CRL_episodes_on_the_same_250_reset_seed_bank",
+  "candidate_risk_definition": "one_minus_corrected_live_mass_minus_corrected_unsupported_mass_for_each_consequence_ensemble_member",
+  "candidate_value_definition": "R40_corrected_member_first_arrival_probability_at_the_actual_remaining_command_horizon",
+  "candidate_families": [
+    "model_bridge",
+    "recorded_edge",
+    "alias_advance_with_row_level_model_or_recorded_kind",
+    "optional_online_positive_evidence"
+  ],
+  "selected_candidate_identity_rule": "exact_float32_command_match_then_minimum_absolute_difference_from_the_selected_pessimistic_value_without_filtering_on_the_human_readable_diagnostic_kind",
+  "clearly_safer_rule": "candidate_maximum_member_inversion_risk_is_strictly_below_selected_minimum_member_inversion_risk",
+  "similar_value_rule": "candidate_pessimistic_value_is_at_least_selected_pessimistic_value_minus_the_selected_candidate_member_value_span",
+  "rule_freeze_timing": "declared_before_the_replay_and_before_any_R51_candidate_table_was_observed",
+  "replay_acceptance": {
+    "tfsn": "every_command_and_endpoint_must_bitwise_match_the_saved_R49_episode_and_a_first_inversion_must_recur",
+    "direct_crl": "the_55_episodes_historically_recorded_as_R32_failures_are_replayed_from_their_pinned_reset_seeds;_current_outcome_and_minimum_distance_disagreements_are_measured_and_reported_not_treated_as_fatal",
+    "direct_crl_interpretation": "inversion_is_reported_both_over_all_55_historically_failed_episodes_and_conditionally_over_the_subset_that_remains_failed_in_the_current_replay;this_is_a_reproducibility_aware_diagnostic_not_a_new_direct_CRL_performance_estimate"
+  },
+  "interpretation": {
+    "model_side_evidence": "a_clearly_safer_similar_value_candidate_was_available_before_the_first_flip",
+    "executor_side_evidence": "no_such_candidate_was_available_before_the_first_flip_and_direct_CRL_failures_show_comparable_inversion",
+    "no_single_episode_is_causal_proof": true,
+    "no_method_or_performance_revision": true
+  },
+  "pinned_inputs": {
+    "R50_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/NATIVE_R47_FAILURE_AUDIT_PROTOCOL_R50.json",
+      "sha256": "ccec39ba702b1cf412a02fa21760e9c29f986b6b8f0b35949717a48696dd65a0"
+    },
+    "R50_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/native_r47_failure_audit_r50/report.json",
+      "sha256": "a1303c9698ae0a52321ce8386243f5e72c62cae071334fb5eb10b5df52540da6"
+    },
+    "R49_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/NATIVE_R47_MULTISEED_PROTOCOL_R49.json",
+      "sha256": "924ab5ed764b9a5bb6cbc57731334b879c306d5d05f404faf9c76294f2b1aae7"
+    },
+    "R32_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/DIRECT_CRL_NATIVE_PROTOCOL_R32.json",
+      "sha256": "0d7d88e95eed57a415b1cb4b6a60c926b6b15338ff61b392c86037fdba5693aa"
+    },
+    "R32_task_1": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/direct_crl_native_r32/task_001.json",
+      "sha256": "01bb5c5730d639517ec62e6c32913c0d50615883ee3424f7fcec4c4d68fd2b7d"
+    },
+    "R32_task_2": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/direct_crl_native_r32/task_002.json",
+      "sha256": "f083b7198ce43b97289ef7bc86ac50e781124bd62e5da0cfd62f89de89aabd93"
+    },
+    "R32_task_3": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/direct_crl_native_r32/task_003.json",
+      "sha256": "036e11708dcec2dc6703fc1cccb9d78f568506659d0e4fdeca55c4b9e4d6aa6f"
+    },
+    "R32_task_4": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/direct_crl_native_r32/task_004.json",
+      "sha256": "a25e4949ea93da956a2c5cf094093b720a8c196a7383e5d968beac5853384554"
+    },
+    "R32_task_5": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/direct_crl_native_r32/task_005.json",
+      "sha256": "23fabd5c4e0982c3b9483e566d237e5554491f1d5e4248b4add8709f38cd64b4"
+    },
+    "executor_freeze": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json",
+      "sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9"
+    },
+    "R47_seed0_final_audit": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/audit/final_specification.json",
+      "sha256": "a987df0dd2f952b8d9aa7b4ef9342fc99814b2c91fcdc2e5998262871b0a707b"
+    },
+    "R47_seed0_transitions": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/preparation_seed0_r47/final/stochastic_r40_r47/metadata.json",
+      "sha256": "254016d1c519bce9d9df91e5467522dc1b77ff6f593e67896048463d96a828cb"
+    }
+  },
+  "native_task_rows_already_opened": true,
+  "sealed_hidden_goal_panel_loaded": false,
+  "task_reward_used": false,
+  "task_gradient_updates": 0,
+  "oracle_inputs": []
+}

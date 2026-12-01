@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_seed0_r47",
+  "status": "frozen_after_R46_mechanism_confirmation_before_any_R47_collection_or_outcome",
+  "method_reference": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_REFERENCE_R40.md",
+  "method_reference_sha256": "1f621ba3f266f1d5b70207ebc50a5d14b2beb5f0cc7e6e5529b1457b60112bd8",
+  "settings_inventory": "projects/tfsn_consequence_value_iteration/shared/frozen_r74_settings.json",
+  "settings_inventory_sha256": "3e71c4ec479270994bcc47edaac025a8e4aeec9a838eb989c73a9e2a48ea1014",
+  "method_revision": "tfsn_ogbench_antmaze_large_r40_routing_aligned_preparation_r47",
+  "claim_level": "post_sealed_reward_free_ogbench_antmaze_large_seed0_preparation_development_only",
+  "declared_deviations": [
+    {
+      "name": "post_sealed_preparation_revision",
+      "scope": "evidence_status",
+      "reason": "The native supplied-goal panel was accessed before R47. R47 is developed and gated only on self-drawn development routes; every later native rerun must be reported as post-sealed revised-method evidence."
+    },
+    {
+      "name": "R46_wall_crossing_diagnosis_informed_alignment_controller",
+      "scope": "preparation_controller",
+      "reason": "R46 found that 13 of 14 first inversions occurred during or immediately after a planner-selected wall crossing. R47 changes only the reward-free aligned collection controller from provisional R74 binary-arrival routing to provisional R40 stochastic routing."
+    },
+    {
+      "name": "executor_inversion_gate_not_met",
+      "scope": "executor_only",
+      "reason": "The frozen official CRL executor has 18% inverted ten-command chains versus the predeclared 5% screen, but it dominates every audited replacement."
+    },
+    {
+      "name": "component_mean_quadrature",
+      "scope": "consequence_integration",
+      "reason": "The provisional R40 controller uses the frozen weighted mixture-component-mean quadrature and assigns unsupported and inverted landing mass value zero."
+    }
+  ],
+  "oracle_inputs": [
+    "maze_geometry_used_only_in_the_posthoc_R46_mechanism_diagnosis_that_motivated_this_revision"
+  ],
+  "parent_development_protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/DEVELOPMENT_PROTOCOL.json",
+  "parent_development_protocol_sha256": "67b7b63f4fa75c7aa7469ef4ed7d776409a31b60192c6c809e58c7437a2f3919",
+  "executor_freeze": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/EXECUTOR_FREEZE.json",
+  "executor_freeze_sha256": "e4dda67937f484c164a598fdfe50a4976d8e1e27a078126d908bd552873b92f9",
+  "executor_checkpoint_sha256": "3c8cdfcae99399d70ff5de0407f5b641b6b7fc8cb4c9d33ce8edb1326de187cd",
+  "diagnostic_basis": {
+    "protocol": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/R40_CROSSING_INVERSION_REPLAY_PROTOCOL_R46.json",
+    "protocol_sha256": "11043f14b21fc78f7151e34a485eb85969f99ddc5fc22fa8bb4c68825055a765",
+    "report": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r40_crossing_inversion_replay_r46/report.json",
+    "report_sha256": "7c49e8f7a751d3b067a799c8a4a464b75433ec09efd2c7bda82ca8bf6705fc39",
+    "confirmed_first_inversion_during_or_immediately_after_crossing": "13_of_14"
+  },
+  "benchmark": {
+    "package": "OGBench",
+    "version": "1.2.1",
+    "dataset": "antmaze-large-navigate-v0",
+    "observation_dimension": 29,
+    "action_dimension": 8,
+    "primitive_episode_steps": 1000,
+    "command_duration_primitive_steps": 100,
+    "commands_per_physical_episode": 10,
+    "commands_per_physical_episode_derivation": "1000 / 100",
+    "success_radius_role": "evaluator_only_and_unread_by_preparation"
+  },
+  "preparation_seed": 0,
+  "preparation_budget": {
+    "commands": 36000,
+    "bootstrap": {
+      "tasks": 320,
+      "commands_per_task": 75,
+      "commands": 24000,
+      "behavior": "uniform_over_exact_executor_goal_coordinates_observed_so_far"
+    },
+    "aligned_acquisition": {
+      "tasks": 80,
+      "commands_per_task": 75,
+      "commands": 6000,
+      "behavior": "provisional_bootstrap_R40_stochastic_hub_controller_with_all_negative_task_consequence_stream"
+    },
+    "aligned_return": {
+      "tasks": 80,
+      "commands_per_task": 75,
+      "commands": 6000,
+      "behavior": "provisional_bootstrap_R40_stochastic_supplied_goal_router_to_uniform_occupied_sigma_cell_support_anchor"
+    }
+  },
+  "new_domain_bootstrap_dependency": {
+    "reason": "R47 needs a consequence model before the deployed R40 stochastic router can choose reward-free alignment commands.",
+    "stage_1": "collect 24000 bootstrap commands and fit a provisional consequence model and graph using bootstrap data only",
+    "stage_2": "derive provisional R40 landing transitions from the bootstrap model and use that controller for exactly 6000 acquisition and 6000 return alignment commands",
+    "stage_3": "discard provisional fitted artifacts as evidence and refit every final model and planning artifact from all 36000 commands",
+    "provisional_runtime_counts_as_final_evidence": false,
+    "cross_domain_runtime_reuse": false
+  },
+  "alignment_controller": {
+    "revision": "provisional_bootstrap_R40_stochastic_first_arrival_explicit_unsupported_zero",
+    "same_backup_scope": [
+      "supplied_goal",
+      "return",
+      "hub_reachability"
+    ],
+    "unsupported_endpoint_value": 0.0,
+    "inverted_endpoint_value": 0.0,
+    "model_prior_weight": 1.0,
+    "landing_alias_truncation_sigmas": 3.0,
+    "landing_alias_truncation_source": "shared/method_manifest.json:categories.global_computational.situation_density_truncation_sigmas",
+    "geometry_visible_to_controller": false,
+    "task_reward_visible_to_controller": false
+  },
+  "reset_and_command_sources": {
+    "reset_xy": "deterministically sampled achieved XY from the audited reward-free OGBench training dataset; simulator posture comes from a fresh environment reset and only XY is placed",
+    "bootstrap_commands": "exact XY coordinates already present in the growing reward-free collection support",
+    "aligned_return_targets": "uniform over occupied sigma-cell support from the provisional bootstrap graph",
+    "native_task_rows_accessed": false,
+    "native_task_goals_accessed": false,
+    "maze_geometry_used_by_collection_or_planner": false
+  },
+  "derived_artifacts": [
+    "factorized_consequence_ensemble",
+    "landing_sigma",
+    "recorded_transition_graph",
+    "continuous_reach_covariance",
+    "mobility_model",
+    "exact_mixture_integrated_bridges",
+    "empirical_passage_geometry",
+    "occupied_sigma_cell_hub_bank",
+    "latent_rho_bounds"
+  ],
+  "bridge_wall_crossing_audit": {
+    "timing": "after_final_bridges",
+    "role": "diagnostic_only",
+    "geometry_visible_to_planner_or_training": false,
+    "reported_groups": [
+      "straight_line_crosses_wall",
+      "straight_line_does_not_cross_wall"
+    ],
+    "reported_statistics": [
+      "count",
+      "weight_mean",
+      "weight_median",
+      "weight_p90",
+      "fraction_at_least_0p5",
+      "fraction_at_least_0p7",
+      "fraction_at_least_0p9"
+    ],
+    "performance_threshold": null
+  },
+  "development_after_preparation": {
+    "first_gate": "R44_self_drawn_hard_topological_routing_panel",
+    "required_comparison": "R47_R40_at_least_direct_XY_on_paired_successes",
+    "required_diagnostics": [
+      "first_inversion_rate",
+      "planner_selected_crossing_calibration",
+      "progress_per_command"
+    ],
+    "native_panel_rerun_before_gate": false,
+    "sealed_hidden_panel_accessed": false
+  },
+  "native_evaluation_panel_accessed": false,
+  "task_reward_used": false,
+  "environment_reward_consumed": false,
+  "task_gradient_updates": 0,
+  "confirmation_panel_accessed": false
+}

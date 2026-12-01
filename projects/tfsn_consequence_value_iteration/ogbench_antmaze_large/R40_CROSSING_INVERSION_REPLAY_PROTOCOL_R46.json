@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "protocol_id": "tfsn_ogbench_antmaze_large_r40_crossing_inversion_replay_r46",
+  "status": "posthoc_mechanism_replay_after_R45",
+  "claim_level": "posthoc_component_mechanism_diagnosis_only",
+  "method_revision_under_diagnosis": "tfsn_ogbench_antmaze_large_explicit_unsupported_landing_r40",
+  "declared_deviations": [
+    {
+      "name": "posthoc_selected_failure_replay",
+      "reason": "Only R44 episodes already classified as inversion-affected by R45 are replayed; this is not a performance estimate or development gate."
+    },
+    {
+      "name": "maze_geometry_used_for_diagnosis",
+      "reason": "Straight wall intersection labels are computed after command selection and are never planner inputs."
+    }
+  ],
+  "oracle_inputs": [
+    "maze_geometry_for_posthoc_wall_intersection_labels_only"
+  ],
+  "pinned_inputs": {
+    "R45_report": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/r40_failure_diagnosis_r45/report.json",
+      "sha256": "42b92c33978e020ee7507b6ff725b006e327900ebc34093c3064f92cd1aa42f5"
+    },
+    "R44_summary": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hard_topological_routing_r44/summary.json",
+      "sha256": "e2621cc4a4882871c0ff23a46edee1b47f4faf6a58ffa0bc079a769ac1c4dcbe"
+    },
+    "R44_panel": {
+      "path": "projects/tfsn_consequence_value_iteration/results/ogbench_antmaze_large_r18/hard_topological_routing_r44/panel.json",
+      "sha256": "07d94d287914180819cb269c8c250c84ad507c8b8c75052a159b4211f2719351"
+    },
+    "R40_protocol": {
+      "path": "projects/tfsn_consequence_value_iteration/ogbench_antmaze_large/STOCHASTIC_LANDING_ROUTER_PROTOCOL_R40.json",
+      "sha256": "a14b57490426dd74ec3cb566438ef4f45d637801bbca0db76baaa08bfe554c72"
+    }
+  },
+  "episode_selection": "every_R45_failure_episode_with_positive_observed_inversion_rate",
+  "replay_contract": {
+    "same_R44_task": true,
+    "same_R44_reset_seed": true,
+    "same_R40_runtime": true,
+    "same_official_CRL_executor": true,
+    "full_29D_state_logged_every_primitive_step": true,
+    "first_inversion_definition": "first_primitive_state_with_quaternion_uprightness_at_most_zero",
+    "crossing_definition": "straight_segment_from_command_start_to_selected_command_or_destination_intersects_a_simulator_wall_box"
+  },
+  "no_method_change": true,
+  "task_reward_used": false,
+  "native_task_rows_loaded": false,
+  "native_task_coordinates_loaded": false,
+  "sealed_hidden_goal_panel_loaded": false
+}
